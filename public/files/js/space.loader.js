@@ -53,12 +53,25 @@ this.init=async function(){
   },'#b33');
   /* menu header photo */
   img.src='files/image/nophoto.png';
-  /* body header -- top left below logo -- loading */
+  /* body header -- top left below logo */
   bodyHeader.text('Loader');
+  /* ====================[ get user data ]==================== */
   let load=app.contentLoader(),
-  select=this.select,
-  user=await app.db.read('private/'+FBUSER.uid),
-  scopes=user.scope||['profile'];
+  defUser={
+    profile:FBUSER,
+    data:{created:Date.now()},
+  },
+  userPath='private/'+FBUSER.uid,
+  user=await app.db.read(userPath);
+  if(!user){
+    let resData=await app.db.write(userPath+'/data',defUser.data),
+    resProfile=await app.db.write(userPath+'/profile',defUser.profile);
+    user=await app.db.read(userPath);
+  }
+  let scopes=user.scope||['profile'];
+  env.user=user;
+  load.remove();
+  /* ====================[ end user data ]==================== */
   if(env.hasOwnProperty('isAdmin')){
     delete env.isAdmin;
   }
@@ -67,15 +80,12 @@ this.init=async function(){
     writable:false,
     configurable:true,
   });
-  env.user=user;
-  load.remove();
   /* menu header photo and upload */
   img.src=user.profile.photoURL||'files/image/nophoto.png';
   input.on('change',async function(){
     let file=this.files[0],
-      xontent=div(),
       loading=app.loader(),
-      res=await env.upload(file,xontent);
+      res=await env.upload(file);
     if(res){
       user.profile.photoURL=res;
       let save=await app.db.write('private/'+FBUSER.uid+'/profile',user.profile);
@@ -85,7 +95,8 @@ this.init=async function(){
     }
     loading.remove();
   });
-  /* body header */
+  /* body header -- top left below logo */
+  let select=this.select;
   bodyHeader.divisions=Object.values(scopes).sort();
   bodyHeader.dataset.division='loader';
   bodyHeader.dataset.open='0';

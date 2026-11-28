@@ -36,69 +36,11 @@ this.dashboard=async function(param){
     env.go(['zurmia','money']);
   });
   div('button').text('Ext-Web').appendTo(content).clickOn(async function(){
-    _this.externalPage('?app=start');
+    env.externalPage('?app=start','Starter');
   });
   
   /* user private data */
   this.pre('user private data',app.likeJSON(env.user,4));
-};
-/* external page */
-this.externalPage=function(url,title='Untitled'){
-  let id='website-frame',
-  loader=app.loader,
-  frame=document.querySelector('#'+id),
-  fc=document.querySelector('#'+id+'-close'),
-  fh=document.querySelector('#'+id+'-head');
-  if(frame){frame.remove(frame);}
-  if(fh){fh.remove(fh);}
-  if(fc){fc.remove(fc);}
-  if(typeof url!=='string'){
-    frame=document.createElement('div');
-  }else{
-    let load=loader();
-    frame=document.createElement('iframe');
-    frame.src=url;
-    frame.onload=function(){
-      load.remove();
-    };
-    frame.onerror=function(){
-      load.remove();
-    };
-  }
-  frame.id=id;
-  frame.classList.add(id);
-  document.body.append(frame);
-  fh=document.createElement('div');
-  fh.classList.add(id+'-head');
-  fh.id=id+'-head';
-  fh.dataset.title=title;
-  document.body.append(fh);
-  fc=document.createElement('div');
-  fc.classList.add(id+'-close');
-  fc.id=id+'-close';
-  fc.title='Close';
-  document.body.append(fc);
-  if(!document.body.classList.contains('dont-scroll')){
-    document.body.classList.add('dont-scroll');
-  }
-  let dt=document.querySelector('title');
-  if(dt){
-    let baseTitle=dt.innerText;
-    fc.dataset.title=baseTitle;
-    dt.innerText=title;
-  }
-  fc.content=frame;
-  fc.header=fh;
-  fc.docTitle=dt;
-  fc.onclick=function(e){
-    document.body.classList.remove('dont-scroll');
-    this.docTitle.innerText=this.dataset.title;
-    this.content.remove();
-    this.header.remove();
-    this.remove();
-  };
-  fc.close=fc.click;
-  return fc;
 };
 /* pre */
 this.pre=function(){

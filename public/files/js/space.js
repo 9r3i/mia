@@ -109,8 +109,70 @@ this.init=async function(){
   /* start the mia router */
   return app.init();
 };
+/* external page */
+this.externalPage=function(url,title='Untitled'){
+  let id='website-frame',
+  loader=this.app.loader,
+  isWebsite=true,
+  frame=document.querySelector('#'+id),
+  fc=document.querySelector('#'+id+'-close'),
+  fh=document.querySelector('#'+id+'-head');
+  if(frame){frame.remove(frame);}
+  if(fh){fh.remove(fh);}
+  if(fc){fc.remove(fc);}
+  if(typeof url!=='string'){
+    frame=document.createElement('div');
+    isWebsite=false;
+  }else{
+    let load=loader();
+    frame=document.createElement('iframe');
+    frame.src=url;
+    frame.onload=function(){
+      load.remove();
+    };
+    frame.onerror=function(){
+      load.remove();
+    };
+  }
+  frame.id=id;
+  frame.classList.add(id);
+  document.body.append(frame);
+  fh=document.createElement('div');
+  fh.classList.add(id+'-head');
+  fh.id=id+'-head';
+  fh.dataset.title=title;
+  document.body.append(fh);
+  fc=document.createElement('div');
+  fc.classList.add(id+'-close');
+  fc.id=id+'-close';
+  fc.title='Close';
+  document.body.append(fc);
+  if(!document.body.classList.contains('dont-scroll')){
+    document.body.classList.add('dont-scroll');
+  }
+  let dt=document.querySelector('title');
+  if(dt){
+    let baseTitle=dt.innerText;
+    fc.dataset.title=baseTitle;
+    dt.innerText=title;
+  }
+  fc.content=frame;
+  fc.header=fh;
+  fc.docTitle=dt;
+  fc.dataset.isWebsite=isWebsite?'true':'false';
+  fc.dataset.url=isWebsite?url:'';
+  fc.onclick=function(e){
+    document.body.classList.remove('dont-scroll');
+    this.docTitle.innerText=this.dataset.title;
+    this.content.remove();
+    this.header.remove();
+    this.remove();
+  };
+  fc.close=fc.click;
+  return fc;
+};
 /* upload */
-this.upload=function(file,content,esize=200){
+this.upload=function(file,esize=200){
   return new Promise(resolve=>{
     let imgx=new Image;
     imgx.onload=async function(){
@@ -123,12 +185,13 @@ this.upload=function(file,content,esize=200){
             ?(imgx.width-imgx.height)/2:0,
           sy=imgx.height>imgx.width
             ?(imgx.height-imgx.width)/2:0;
-      let canvas=document.createElement('canvas');
+      let canvas=document.createElement('canvas'),
+      content=document.createElement('div');
+      content.append(canvas);
       canvas.width=esize;
       canvas.height=esize;
       ctx=canvas.getContext('2d');
       ctx.drawImage(imgx,sx,sy,iw,ih,0,0,esize,esize);
-      content.append(canvas);
       let base64ImageData=canvas.toDataURL(),
       apikey='f03253cc7545c473174bb996f67fdcad',
       url='https://api.imgbb.com/1/upload?key='+apikey,
@@ -144,9 +207,9 @@ this.upload=function(file,content,esize=200){
       if(res.success){
         let url=res.data.url
           .replace(/\/i\.ibb\.co\//,'/i.ibb.co.com/');
-        return resolve(url);
+        return resolve(url,content);
       }else{
-        return resolve(false);
+        return resolve(false,content);
       }
     };
     imgx.src=URL.createObjectURL(file);
