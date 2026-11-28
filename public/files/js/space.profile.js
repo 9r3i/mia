@@ -12,14 +12,20 @@ this.dashboard=async function(param){
   /* get title and content element */
   let title=document.querySelector('.title'),
   content=document.querySelector('.content'),
-  div=app.element;
+  div=app.element,
+  _this=this;
   /* title */
   title.text('Dashboard');
   /* content */
-  app.pre('isAdmin:'+env.isAdmin).style.fontSize='0.7rem';
-  app.pre('path:'+env.path()).style.fontSize='0.7rem';
-  app.pre('param:'+param).style.fontSize='0.7rem';
-  app.pre('user',FBUSER).style.fontSize='0.7rem';
+  this.pre('isAdmin:'+env.isAdmin);
+  this.pre('path:'+env.path());
+  this.pre('param:'+param);
+  this.pre('user',FBUSER);
+  let wh=this.pre('width x height: '+window.innerWidth+'x'+window.innerHeight);
+  window.addEventListener('resize',function(){
+    wh.textContent='width x height: '+window.innerWidth+'x'+window.innerHeight;
+  },false);
+  
   /* dynamic */
   div('button').text('Dynamic').appendTo(content).clickOn(async function(){
     let path=['profile','temp','yang takkan pernah terlupakan selamanya'];
@@ -29,7 +35,81 @@ this.dashboard=async function(param){
   div('button').text('Zurmia Money').appendTo(content).clickOn(async function(){
     env.go(['zurmia','money']);
   });
+  div('button').text('Ext-Web').appendTo(content).clickOn(async function(){
+    _this.externalPage('?app=start');
+  });
+  
+  /* user private data */
+  this.pre('user private data',app.likeJSON(env.user,4));
 };
+/* external page */
+this.externalPage=function(url,title='Untitled'){
+  let id='website-frame',
+  loader=app.loader,
+  frame=document.querySelector('#'+id),
+  fc=document.querySelector('#'+id+'-close'),
+  fh=document.querySelector('#'+id+'-head');
+  if(frame){frame.remove(frame);}
+  if(fh){fh.remove(fh);}
+  if(fc){fc.remove(fc);}
+  if(typeof url!=='string'){
+    frame=document.createElement('div');
+  }else{
+    let load=loader();
+    frame=document.createElement('iframe');
+    frame.src=url;
+    frame.onload=function(){
+      load.remove();
+    };
+    frame.onerror=function(){
+      load.remove();
+    };
+  }
+  frame.id=id;
+  frame.classList.add(id);
+  document.body.append(frame);
+  fh=document.createElement('div');
+  fh.classList.add(id+'-head');
+  fh.id=id+'-head';
+  fh.dataset.title=title;
+  document.body.append(fh);
+  fc=document.createElement('div');
+  fc.classList.add(id+'-close');
+  fc.id=id+'-close';
+  fc.title='Close';
+  document.body.append(fc);
+  if(!document.body.classList.contains('dont-scroll')){
+    document.body.classList.add('dont-scroll');
+  }
+  let dt=document.querySelector('title');
+  if(dt){
+    let baseTitle=dt.innerText;
+    fc.dataset.title=baseTitle;
+    dt.innerText=title;
+  }
+  fc.content=frame;
+  fc.header=fh;
+  fc.docTitle=dt;
+  fc.onclick=function(e){
+    document.body.classList.remove('dont-scroll');
+    this.docTitle.innerText=this.dataset.title;
+    this.content.remove();
+    this.header.remove();
+    this.remove();
+  };
+  fc.close=fc.click;
+  return fc;
+};
+/* pre */
+this.pre=function(){
+  let pre=app.pre.apply(app,arguments);
+  pre.style.fontSize='0.6rem';
+  pre.style.border='0.01rem solid #ccc';
+  pre.style.borderLeft='0.3rem solid #fd5';
+  pre.style.padding='0.3rem';
+  return pre;
+};
+/* temp */
 this.temp=async function(param='empty'){
   /* get title and content element */
   let title=document.querySelector('.title'),
@@ -43,28 +123,28 @@ this.temp=async function(param='empty'){
   loader.remove();
   /*  */
   /* content */
-  app.pre('isAdmin:'+env.isAdmin);
-  app.pre('path:'+env.path());
-  app.pre('param:'+param);
-  app.pre('user',FBUSER);
-  app.pre('private',private);
+  this.pre('isAdmin:'+env.isAdmin);
+  this.pre('path:'+env.path());
+  this.pre('param:'+param);
+  this.pre('user',FBUSER);
+  this.pre('private',private);
   
   /* write profile *
-  app.pre(await app.db.write('private/'+FBUSER.uid+'/profile',FBUSER));
+  this.pre(await app.db.write('private/'+FBUSER.uid+'/profile',FBUSER));
   //*/
   
   /* write scope */
-  app.pre('scope',await app.db.write('admin/'+FBUSER.uid+'/scope',[
+  this.pre('scope',await app.db.write('admin/'+FBUSER.uid+'/scope',[
     'profile',
   ]));
   //*/
   
   /* public */
   let read=await app.db.read('public');
-  app.pre('public',app.likeJSON(read,4));
+  this.pre('public',app.likeJSON(read,4));
   
   /* *
-  app.pre(await app.db.write('public/posts',[
+  this.pre(await app.db.write('public/posts',[
     {id:1,title:'judul',content:'content',date:'2025-06-09'},
     {id:2,title:'judul',content:'content',date:'2025-11-19'},
     {id:3,title:'judul',content:'content',date:'2026-06-29'},

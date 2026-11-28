@@ -6,8 +6,11 @@ const query=_query,
 this.init=async function(){
   /* main, header, menu, body, content */
   let div=app.element,
+    img=new Image,
+    input=div('input',{'class':'file-upload',type:'file',accept:'image/*'}),
+    photoWrap=div('div',{'class':'photo-wrap'},[img,input]),
     menuButton=div('div',{'class':'menu-button'},[div(),div(),div()]),
-    menuHeader=div('div',{'class':'menu-header'}),
+    menuHeader=div('div',{'class':'menu-header'},[photoWrap]),
     menu=div('div',{'class':'menu menu-hide'},[menuHeader]),
     header=div('header',{
       'class':'header',
@@ -22,7 +25,8 @@ this.init=async function(){
     body=div('div',{'class':'body chat-bg'},[
       bodyHeader,bodyContent,bodyClear
     ]),
-    main=div('main',{id:'main'},[header,body]).appendTo(document.body);
+    main=div('main',{id:'main'},[header,body]).appendTo(document.body),
+    viewport=div('div',{'class':'viewport-too-small'}).appendTo(document.body);
   /* menu button */
   menuButton.menu=menu;
   menuButton.clickOn(function(){
@@ -47,18 +51,40 @@ this.init=async function(){
     if(!yes){return;}
     await app.db.logout();
   },'#b33');
+  /* menu header photo */
+  img.src='files/image/nophoto.png';
   /* body header -- top left below logo -- loading */
   bodyHeader.text('Loader');
   let load=app.contentLoader(),
   select=this.select,
-  scopes=await app.db.read([
-    'private',FBUSER.uid,'scope'
-  ].join('/'))||['profile'];
+  user=await app.db.read('private/'+FBUSER.uid),
+  scopes=user.scope||['profile'];
+  if(env.hasOwnProperty('isAdmin')){
+    delete env.isAdmin;
+  }
   Object.defineProperty(env,'isAdmin',{
-    value:await app.db.read('access')||false,
+    value:user.access||false,
     writable:false,
+    configurable:true,
   });
+  env.user=user;
   load.remove();
+  /* menu header photo and upload */
+  img.src=user.profile.photoURL||'files/image/nophoto.png';
+  input.on('change',async function(){
+    let file=this.files[0],
+      xontent=div(),
+      loading=app.loader(),
+      res=await env.upload(file,xontent);
+    if(res){
+      user.profile.photoURL=res;
+      let save=await app.db.write('private/'+FBUSER.uid+'/profile',user.profile);
+      if(save){
+        img.src=res;
+      }
+    }
+    loading.remove();
+  });
   /* body header */
   bodyHeader.divisions=Object.values(scopes).sort();
   bodyHeader.dataset.division='loader';
@@ -141,7 +167,9 @@ this.init=async function(){
     menus=[...dashMenu,...menus];
   }
   for(let mn of menus){
-    this.addMenu(
+    let mnold=document.querySelector('[data-namespace="'+mn.namespace+'"]');
+    if(mnold){continue;}
+    let mno=this.addMenu(
       typeof mn.name==='string'?mn.name
         :typeof mn.namespace==='string'?mn.namespace:'-',
       typeof mn.icon==='string'?mn.icon:'thumb-tack',
@@ -152,6 +180,7 @@ this.init=async function(){
       },
       typeof mn.color==='string'?mn.color:'#ddd'
     );
+    mno.dataset.namespace=mn.namespace;
   }
   menu.append(logoutMenu);
   /* section -- @require: function/method dashboard */

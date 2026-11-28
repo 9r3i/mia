@@ -11,6 +11,7 @@ function Space(){
 /* space environment */
 this.title='__space';
 this.version='v1.0.0';
+this.listening=false;
 /* scope */
 this.scopes=['profile','user','account','zurmia'];
 /* path */
@@ -19,20 +20,46 @@ this.path=function(){
 };
 /* callback */
 this.callback=async function(query,app,env){
-  app.db.userinfo(async user=>{
+  document.body.innerHTML='';
+  if(!this.listening){
+    this.listening=true;
+    app.contentLoader();
+    return;
+  }
+  if(FBUSER.uid){
+    /* loader page */
+    let loader=new SpaceLoader(query,app,env);
+    return await loader.init();
+  }else{
+    /* login page */
+    let login=new SpaceLogin(query,app,env);
+    return await login.init();
+  }
+};
+/* listener */
+this.listener=async function(){
+  this.app.db.userinfo(async user=>{
+    let url=location.hash.substr(1),
+    parse=this.app.parseURL(url),
+    query=parse.query;
     document.body.innerHTML='';
     if(user){
-      FBUSER.uid=user.uid;  
+      FBUSER.uid=user.uid;
       FBUSER.email=user.email;
       FBUSER.displayName=user.displayName;
       FBUSER.photoURL=user.photoURL;
       FBUSER.emailVerified=user.emailVerified;
       /* loader page */
-      let admin=new SpaceLoader(query,app,env);
-      return await admin.init();
+      let loader=new SpaceLoader(query,this.app,this);
+      return await loader.init();
     }else{
+      FBUSER.uid=null;
+      FBUSER.email=null;
+      FBUSER.displayName=null;
+      FBUSER.photoURL=null;
+      FBUSER.emailVerified=null;
       /* login page */
-      let login=new SpaceLogin(query,app,env);
+      let login=new SpaceLogin(query,this.app,this);
       return await login.init();
     }
   });
@@ -46,7 +73,7 @@ this.go=function(path=[],query={}){
   urlPath=path.join('/');
   this.app.routes.push([
     urlPath,
-    path[0],
+    this.title+'\\'+path[0],
     this.callback,
     this,
   ]);
@@ -75,9 +102,64 @@ this.init=async function(){
   app.boot=new boot(app.host);
   /* prepare database firebase */
   app.db=new Firebase(this.fbsecret());
-  /* start the mia */
+  /* inject the mia app to this object */
   this.app=app;
+  /* start listening */
+  this.listener();
+  /* start the mia router */
   return app.init();
+};
+/* upload */
+this.upload=function(file,content,esize=200){
+  return new Promise(resolve=>{
+    let imgx=new Image;
+    imgx.onload=async function(){
+      let ratio=imgx.width>imgx.height
+               ?imgx.height/imgx.width
+               :imgx.width/imgx.height,
+          iw=imgx.width>imgx.height?ratio*imgx.width:imgx.width,
+          ih=imgx.height>imgx.width?ratio*imgx.height:imgx.height,
+          sx=imgx.width>imgx.height
+            ?(imgx.width-imgx.height)/2:0,
+          sy=imgx.height>imgx.width
+            ?(imgx.height-imgx.width)/2:0;
+      let canvas=document.createElement('canvas');
+      canvas.width=esize;
+      canvas.height=esize;
+      ctx=canvas.getContext('2d');
+      ctx.drawImage(imgx,sx,sy,iw,ih,0,0,esize,esize);
+      content.append(canvas);
+      let base64ImageData=canvas.toDataURL(),
+      apikey='f03253cc7545c473174bb996f67fdcad',
+      url='https://api.imgbb.com/1/upload?key='+apikey,
+      imageData=base64ImageData
+        .replace('data:image/png;base64,',''),
+      fdata=new FormData;
+      fdata.append('image',imageData);
+      let res=await fetch(url,{
+        method:'POST',
+        body:fdata,
+      }).then(r=>r.json()).catch(e=>false);
+      canvas.remove();
+      if(res.success){
+        let url=res.data.url
+          .replace(/\/i\.ibb\.co\//,'/i.ibb.co.com/');
+        return resolve(url);
+      }else{
+        return resolve(false);
+      }
+    };
+    imgx.src=URL.createObjectURL(file);
+  });
+}
+/* pre */
+this.pre=function(){
+  let pre=this.app.pre.apply(this.app,arguments);
+  pre.style.fontSize='0.5rem';
+  pre.style.border='0.01rem solid #ccc';
+  pre.style.borderLeft='0.3rem solid #fd5';
+  pre.style.padding='0.3rem';
+  return pre;
 };
 /* onFunctionReady */
 this.onFunctionReady=function(fn){
