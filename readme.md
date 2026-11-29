@@ -44,8 +44,9 @@ bash server.sh
 # Versions
 * mia:version (server) 1.2.0 (Node.js)
 * mia:version (server) 2.1.0 (PHP)
-* mia:version (client) 1.9.0 (Browser)
+* mia:version (client) 1.9.1 (Browser)
 * firebase web sdk (client) 13.4.0
+* mia\space:version 1.0.0-1 (framework)
 * starter v26.11.27.0515
 
 # Sample
