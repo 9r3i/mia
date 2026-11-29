@@ -1,4 +1,8 @@
 /* space.profile.js */
+GLOBALS.space.push(...[
+  'profile/dashboard',
+  'profile/temp',
+]);
 function SpaceProfile(_query,_app,_env){
 const query=_query,
   app=_app,
@@ -21,6 +25,7 @@ this.dashboard=async function(param){
   this.pre('path:'+env.path());
   this.pre('param:'+param);
   this.pre('user',FBUSER);
+  this.pre('GLOBALS',GLOBALS);
   let wh=this.pre('width x height: '+window.innerWidth+'x'+window.innerHeight);
   window.addEventListener('resize',function(){
     wh.textContent='width x height: '+window.innerWidth+'x'+window.innerHeight;

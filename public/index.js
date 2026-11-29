@@ -48,6 +48,7 @@ const GLOBALS={
   ],
   unloaded:[],
   unloadedText:'',
+  space:[],
 };
 /* anonymous async function */
 (async function(){
@@ -197,6 +198,7 @@ function fileContent(appname='start'){
       'css/segoeuil.css',
       'css/firasans.css',
       'css/neuropol.css',
+      'css/views.font.css',
       'css/menu-header.bg.css',
       'css/fontawesome-webfont.css',
       'css/chat.bg.css',
@@ -209,6 +211,7 @@ function fileContent(appname='start'){
       'js/space.login.js',
       'js/space.loader.js',
       'js/space.profile.js',
+      'js/space.user.js',
       'js/space.zurmia.js',
       'js/space.js',
     ],

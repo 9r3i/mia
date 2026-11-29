@@ -10,7 +10,7 @@ const FBUSER={
 function Space(){
 /* space environment */
 this.title='__space';
-this.version='v1.0.0';
+this.version='1.0.0';
 this.listening=false;
 /* scope */
 this.scopes=['profile','user','account','zurmia'];
@@ -21,8 +21,8 @@ this.path=function(){
 /* callback */
 this.callback=async function(query,app,env){
   document.body.innerHTML='';
-  if(!this.listening){
-    this.listening=true;
+  if(!env.listening){
+    env.listening=true;
     app.contentLoader();
     return;
   }
@@ -39,6 +39,9 @@ this.callback=async function(query,app,env){
 /* listener */
 this.listener=async function(){
   this.app.db.userinfo(async user=>{
+    if(!this.listening){
+      this.listening=true;
+    }
     let url=location.hash.substr(1),
     parse=this.app.parseURL(url),
     query=parse.query;
@@ -89,8 +92,10 @@ this.init=async function(){
   }
   /* push the pages */
   let app=new mia(GLOBALS.host),
-  scopes=this.scopes.map(v=>v+'/dashboard');
-  for(let path of ['',...this.scopes,...scopes]){
+  scopes=this.scopes.map(v=>v+'/dashboard'),
+  globalSpace=GLOBALS.space||[],
+  paths=['',...this.scopes,...scopes,...globalSpace];
+  for(let path of paths){
     app.routes.push([
       path,
       this.title+(path?'\\'+path.replace('/','\\'):''),
@@ -218,7 +223,7 @@ this.upload=function(file,esize=200){
 /* pre */
 this.pre=function(){
   let pre=this.app.pre.apply(this.app,arguments);
-  pre.style.fontSize='0.5rem';
+  pre.style.fontSize='0.6rem';
   pre.style.border='0.01rem solid #ccc';
   pre.style.borderLeft='0.3rem solid #fd5';
   pre.style.padding='0.3rem';

@@ -1,4 +1,5 @@
 /* space.template.js */
+GLOBALS.space.push(...['template/dashboard']);
 function SpaceTemplate(_query,_app,_env){
 const query=_query,
   app=_app,

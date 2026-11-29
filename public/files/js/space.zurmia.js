@@ -1,4 +1,8 @@
 /* space.zurmia.js */
+GLOBALS.space.push(...[
+  'zurmia/dashboard',
+  'zurmia/money',
+]);
 function SpaceZurmia(_query,_app,_env){
 const query=_query,
   app=_app,
@@ -65,19 +69,20 @@ this.money=async function(param){
   let loader=app.contentLoader(),
   pathMoney='private/'+FBUSER.uid+'/data/money',
   initData={
-    ayyub:[30000],
-    isa:[30000],
-    malik:[30000],
-    rifa:[30000],
-    ulfa:[30000],
-    zayd:[30000],
+    ayyub:[50000],
+    isa:[50000],
+    malik:[50000],
+    rifa:[50000],
+    ulfa:[50000],
+    zayd:[50000],
     zzz:[-10000],
   },
-  //write=await app.db.write(pathMoney,initData),
   dataMoney=await app.db.read(pathMoney);
+  if(!dataMoney){
+    let write=await app.db.write(pathMoney,initData);
+    dataMoney=await app.db.read(pathMoney);
+  }
   loader.remove();
-  /*  */
-  /*  */
   /* content */
   let table=app.table().appendTo(content),
   keys=Object.keys(dataMoney),
@@ -156,7 +161,6 @@ this.money=async function(param){
     res=await app.db.write(pathMoney,dataMoney);
     app.go(env.path());
   });
-  //app.pre(pathMoney,dataMoney);
 };
 this.getTotal=function(data){
   let total=0;

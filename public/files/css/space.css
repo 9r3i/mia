@@ -383,6 +383,7 @@ button i,.button i{
 }
 .header:before{
   text-align:right;
+  font-family:'Views';
   font-size:10px;
   text-shadow:1px 1px 1px #999;
   margin-right:52px;
@@ -760,7 +761,7 @@ button i,.button i{
   color:#999;
 }
 /* ----- media screen ----- */
-@media screen and (max-width:250px){
+@media screen and (max-width:300px){
   .viewport-too-small{display:flex;}
 }
 
@@ -964,6 +965,54 @@ button i,.button i{
   background-color:rgba(32,32,32,0.9);
 }
 
+/* =====================[ user-each ]===================== */
+.user-each{
+  margin:0rem 0rem 0.5rem;
+  padding:0.5rem;
+  border:0.05rem solid #ccc;
+  background-color:#fff;
+  min-height:5rem;
+  overflow:hidden;
+  border-left:0.3rem solid #ccc;
+}
+.user-admin{
+  border-left:0.3rem solid #fd5;
+}
+.user-each img{
+  width:4rem;
+  height:4rem;
+  border:0rem none;
+  border-radius:4rem;
+  float:right;
+}
+.user-each .user-email:before{
+  margin-right:0.5rem;
+  color:#555;
+}
+.user-admin .user-email:before{
+  color:#db3;
+}
+.user-each .user-buttons{
+  margin-top:0.5rem;
+}
+.user-each .user-buttons button{
+  margin:0rem 0.5rem 0.5rem 0rem;
+}
+.user-each .user-scope{
+  margin-top:0.3rem;
+}
+.user-each .user-scope div{
+  display:inline-block;
+  color:#fff;
+  background-color:#b73;
+  margin:0rem 0.1rem 0.1rem 0rem;
+  padding:0.1rem 0.5rem;
+  border-radius:1rem 0rem 1rem 0rem;
+  text-transform:capitalize;
+  font-size:0.7rem;
+}
+/* =====================[  ]===================== */
+/* =====================[  ]===================== */
 /* =====================[  ]===================== */
 /* =====================[  ]===================== */
 /* =====================[  ]===================== */
