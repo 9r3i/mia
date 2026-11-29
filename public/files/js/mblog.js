@@ -166,10 +166,6 @@ this.routers=[
         '<a target="_blank" href="https://relfo.vercel.app/9r3i/9r3i.github.io/7.0.0/">G-Blog</a>',
       ].join(' -- ')
       +'<br />'
-      +[
-      ].join(' -- ')
-      +'<br />'
-      +'<br />'
       +env.target(app)
       +'Size of localStorage: '+(lsSize/1024).toFixed(2)+' KB<br />'
       +env.text+'<br />'+env.gas()
@@ -234,8 +230,6 @@ this.routers=[
         'One file app like mhtml',
         'boot.js and idb.js as iboot.js',
         'Assessment app',
-        'ChatSSE',
-        '',
       ];
       for(let i of list){
         let li=app.element('li').text(i).appendTo(ul);
