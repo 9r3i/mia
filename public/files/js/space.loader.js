@@ -96,12 +96,15 @@ this.init=async function(){
     loading.remove();
   });
   /* body header -- top left below logo */
-  let select=this.select;
+  let select=this.select,
+  audioFileClose=app.host+'files/audio/tennis.mp3',
+  audioFileOpen=app.host+'files/audio/xp-pop-up.mp3';
   bodyHeader.divisions=Object.values(scopes).sort();
   bodyHeader.dataset.division='loader';
   bodyHeader.dataset.open='0';
   bodyHeader.clickOn(async function(){
     if(this.dataset.open=='1'){return;}
+    app.audioPlay(audioFileOpen);
     this.dataset.width=(this.offsetWidth)+'px';
     this.style.width=(this.offsetWidth)+'px';
     await app.sleep(100);
@@ -116,7 +119,8 @@ this.init=async function(){
       this.style.removeProperty('width');
       return;
     }
-    let divisions={};
+    let divisions={},
+    dclass='select-options-'+this.divisions.length;
     for(let divis of this.divisions){
       divisions[divis]=divis.split(/[^a-z]+/i).map(v=>{
         if(v.length<1){return '';}
@@ -124,11 +128,14 @@ this.init=async function(){
       }).join('');
     }
     let sel=select(divisions,this.dataset.division,'division');
+    sel.opts.classList.add(dclass);
     this.innerHTML='';
     this.append(sel);
     sel.focus();
     sel.onblur=async e=>{
-      await app.sleep(100);
+      app.audioPlay(audioFileClose);
+      sel.close();
+      await app.sleep(200);
       this.style.width=this.dataset.width;
       this.dataset.open='0';
       this.innerText=this.dataset.text;
@@ -138,6 +145,8 @@ this.init=async function(){
     sel.onchange=function(){
       app.go(this.value);
     };
+    await app.sleep(200);
+    sel.open();
   });
   /* app section or division */
   let path=this.getPath(),
@@ -229,6 +238,7 @@ this.select=function(data={},selected='',name=''){
       'class':'select-option',
       'data-value':key,
       'data-text':value,
+      'tabindex':'0',
     }).text(value).appendTo(opts);
     opt.main=main;
     opt.init=init;
@@ -259,6 +269,14 @@ this.select=function(data={},selected='',name=''){
     init.text('...');
   }
   opts.classList.add('select-options-hide');
+  main.init=init;
+  main.opts=opts;
+  main.open=function(){
+    this.init.click();
+  };
+  main.close=function(){
+    this.opts.classList.add('select-options-hide');
+  };
   return main;
 };
 /* get path */

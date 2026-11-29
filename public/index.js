@@ -213,6 +213,7 @@ function fileContent(appname='start'){
       'js/space.profile.js',
       'js/space.user.js',
       'js/space.zurmia.js',
+      'js/space.account.js',
       'js/space.js',
     ],
     start:[

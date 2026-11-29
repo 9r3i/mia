@@ -967,7 +967,7 @@ this.__proto__.element=function(name='div',attr={},children=[]){
   };
   main.clickOn=function(cb){
     if(typeof cb==='function'){
-      this.addEventListener('click',cb,false);
+      this.onclick=cb;
     }return this;
   };
   main.on=function(ev,cb){
