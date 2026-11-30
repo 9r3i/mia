@@ -138,7 +138,6 @@ const GLOBALS={
     return;
   }
   /* starter */
-  if(true){return;}
   if(starter){
     if(starter.type=='class'){
       let obj=new window[starter.name](

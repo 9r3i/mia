@@ -1,6 +1,6 @@
 /* boot.js */
 ;function boot(host){
-this.version='1.1.0';
+this.version='1.2.0';
 this.interval=5;
 this.host=typeof host==='string'?host
   :'https://raw.githubusercontent.com/9r3i/mia/master/';
@@ -61,6 +61,8 @@ this.load=async function(f,b){
     return this.exec(c,'module',f);
   }else if(f.match(/\.js$/)){
     return this.exec(c,'script',f);
+  }else if(f.match(/\.json$/)){
+    return this.exec(c,'json',f);
   }return c;
 };
 /* execute string -- @return: object of element */
@@ -69,6 +71,7 @@ this.exec=function(s,t,i){
     script:['script','text/javascript'],
     module:['script','module'],
     style:['style','text/css'],
+    json:['script','application/json'],
   },
   u=typeof t==='string'&&w.hasOwnProperty(t)?w[t]:w.script,
   c=document.createElement(u[0]);
