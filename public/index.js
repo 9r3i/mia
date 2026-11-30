@@ -46,7 +46,10 @@ const GLOBALS={
     'test',
     'test2',
     'space',
+    'blog',
   ],
+  loaded:{},
+  loadedTotal:0,
   unloaded:[],
   unloadedText:'',
   space:[],
@@ -113,6 +116,7 @@ const GLOBALS={
   window.loaded={};
   for(let path in loaded){
     window.loaded[path]=loaded[path]!==false;
+    GLOBALS.loaded[path]=loaded[path]!==false;
     if(loaded[path]!==false){
       success++;
     }else{
@@ -120,6 +124,7 @@ const GLOBALS={
       unloaded.push(path);
     }
   }
+  GLOBALS.loadedTotal=success;
   span.innerText='Completed ('+success+'/'
     +Object.keys(loaded).length+') --> Processing...';
   /* failed info */
@@ -215,6 +220,7 @@ function fileContent(appname='start'){
       'js/space.profile.js',
       'js/space.user.js',
       'js/space.zurmia.js',
+      'js/space.blog.js',
       'js/space.account.js',
       'js/space.js',
     ],
@@ -315,6 +321,9 @@ function fileContent(appname='start'){
       'css/bubble-shattered.css',
       'js/bubble-shattered.js',
     ],
+    blog:[
+      'js/blog.js',
+    ],
   },
   starts={
     mblog:{
@@ -355,6 +364,13 @@ function fileContent(appname='start'){
     space:{
       type:'class',
       name:'Space',
+      param:null,
+      init:'init',
+      iparam:null,
+    },
+    blog:{
+      type:'class',
+      name:'blog',
       param:null,
       init:'init',
       iparam:null,

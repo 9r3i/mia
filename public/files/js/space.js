@@ -28,7 +28,7 @@ Object.defineProperty(this,'version',{
 this.title='__space';
 this.listening=false;
 /* scope */
-this.scopes=['profile','user','account','zurmia'];
+this.scopes=['profile','user','account','zurmia','blog'];
 /* path */
 this.path=function(){
   return location.hash.substr(1).split('?')[0];
@@ -191,6 +191,25 @@ this.externalPage=function(url,title='Untitled'){
   fc.close=fc.click;
   return fc;
 };
+/* upload direct */
+this.uploadDirect=async function(file){
+  let imageData=await this.app.reader(file);
+  imageData=imageData.replace(/^data:image\/\w+;base64,/,'');
+  let apikey='f03253cc7545c473174bb996f67fdcad',
+  url='https://api.imgbb.com/1/upload?key='+apikey,
+  fdata=new FormData;
+  fdata.append('image',imageData);
+  let res=await fetch(url,{
+    method:'POST',
+    body:fdata,
+  }).then(r=>r.json()).catch(e=>false);
+  if(res&&res.success){
+    return res.data.url
+      .replace(/\/i\.ibb\.co\//,'/i.ibb.co.com/');
+  }else{
+    return false;
+  }
+}
 /* upload */
 this.upload=function(file,esize=200){
   return new Promise(resolve=>{

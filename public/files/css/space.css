@@ -38,6 +38,8 @@ html{
   padding:0rem;
   -webkit-overscroll-behavior:none;
   overscroll-behavior:none;
+  -webkit-text-size-adjust:100%;
+  text-size-adjust:100%;
 }
 body{
   margin:0rem;
@@ -123,6 +125,13 @@ progress[value]::-moz-progress-bar{
   font-family:'Segoe UI Lite' !important;
   font-size:1rem !important;
   font-weight:normal !important;
+  -webkit-text-size-adjust:100%;
+  text-size-adjust:100%;
+  -webkit-appearance:none;
+  appearance:none;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  transform:translateZ(0); 
 }
 .login pre{
   font-size:0.8rem;
@@ -1075,6 +1084,67 @@ button i,.button i{
   border-radius:2rem 0rem 2rem 0rem;
   text-transform:capitalize;
   font-size:0.9rem;
+}
+
+/* =====================[ post ]===================== */
+.post{
+  margin:0rem 0rem 0.5rem;
+  padding:0.5rem;
+  border:0.05rem solid #ccc;
+  background-color:#fff;
+  min-height:5rem;
+  overflow:hidden;
+  border-left:0.3rem solid #ccc;
+}
+.post .post-buttons{
+  margin-top:0.5rem;
+}
+.post .post-buttons button{
+  margin:0rem 0.5rem 0.5rem 0rem;
+}
+.post .post-title{
+  margin:0rem 0rem 0.5rem;
+}
+.post .post-time{
+  font-size:0.8rem;
+  color:#555;
+}
+.post .post-picture{
+  background-size:cover;
+  background-position:center;
+  float:right;
+  display:inline-block;
+  border-radius:5rem;
+  width:5rem;
+  height:5rem;
+}
+
+/* =====================[ editor ]===================== */
+.editor{
+  margin:0rem;
+}
+.editor input,
+.editor .editor-row{
+  margin-bottom:1rem;
+}
+.editor textarea{
+  min-height:5lh;
+  max-height:10lh;
+  field-sizing:content;
+  margin-bottom:1rem;
+}
+.editor input[type="date"],
+.editor input[type="time"]{
+  width:50%;
+}
+.editor pre{
+  font-size:0.7rem;
+  white-space:pre-wrap;
+  background-color:#fee;
+  word-break:normal;
+}
+.editor .other-button{
+  margin-left:1rem;
 }
 
 /* =====================[  ]===================== */
