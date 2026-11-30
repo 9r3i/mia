@@ -95,7 +95,7 @@ const GLOBALS={
   logo=fhost+icon;
   let {progress,span}=splashContent(logo);
   /* load files */
-  let loaded=await app.bulk(files,e=>{
+  let loaded=await app.bulk(files,async e=>{
     if(!progress||!span){return;}
     if(e.total&&e.total>0){
       progress.setAttribute('max',e.total);
@@ -105,7 +105,7 @@ const GLOBALS={
     }else{
       span.innerText=Math.floor(e.loaded/1024)+'KB - Loading...';
     }
-  }),
+  },true),
   success=0,
   failed=0,
   unloaded=[];
@@ -138,6 +138,7 @@ const GLOBALS={
     return;
   }
   /* starter */
+  if(true){return;}
   if(starter){
     if(starter.type=='class'){
       let obj=new window[starter.name](

@@ -1,10 +1,11 @@
 /* boot.js */
 ;function boot(host){
-this.version='1.0.0';
+this.version='1.1.0';
+this.interval=5;
 this.host=typeof host==='string'?host
-  :'https://raw.githubusercontent.com/9r3i/.bug/master/';
+  :'https://raw.githubusercontent.com/9r3i/mia/master/';
 /* load files -- @return: object */
-this.bulk=async function(a,b){
+this.bulk=async function(a,b,s=false){
   a=Array.isArray(a)?a:[];
   b=typeof b==='function'?b:function(){};
   let h={
@@ -15,21 +16,38 @@ this.bulk=async function(a,b){
   },
   c=0,
   d=Math.floor(1/a.length*100),
-  r={};
+  r={},
+  z=0;
   b(h);
   for(let i of a){
-    r[i]=await this.load(i,e=>{
+    r[i]=await this.load(i,s?null:e=>{
       if(e.total&&e.total>0){
-        h.loaded=(d*c)+Math.floor(e.loaded/e.total*d);
+        let j=(d*c)+Math.floor(e.loaded/e.total*d),
+        k=d*(c+1);
+        h.loaded=Math.min(j,k);
         b(h);
       }
     });
     c++;
-    h.loaded=d*c;
+    if(s){
+      z=await this.progressSlide(e=>{
+        h.loaded=e;
+        b(h);
+      },z,d*c);
+    }else{
+      h.loaded=d*c;
+      b(h);
+    }
+  }
+  if(s&&z<h.total){
+    z=await this.progressSlide(e=>{
+      h.loaded=e;
+      b(h);
+    },z,h.total);
+  }else{
+    h.loaded=h.total;
     b(h);
   }
-  h.loaded=h.total;
-  b(h);
   return r;
 };
 /* load a file -- @return: mixed (object, string, bool) */
@@ -90,5 +108,25 @@ this.fetch=async function(u,b){
     },
   }));
   return await z.text()||false;
+};
+/* progressSlide */
+this.progressSlide=function(pg,start,end){
+  return new Promise(resolve=>{
+    return this.progressSlideCB(pg,resolve,start,end);
+  });
+};
+/* progressSlideCB */
+this.progressSlideCB=function(pg,cb,start=0,end=10,i=0){
+  pg=typeof pg==='function'?pg:function(){};
+  cb=typeof cb==='function'?cb:function(){};
+  i=i==0?start:i;
+  if(i>=end){
+    return cb(i);
+  }
+  i++;
+  pg(i);
+  let to=setTimeout(e=>{
+    this.progressSlideCB(pg,cb,start,end,i);
+  },this.interval);
 };
 };
