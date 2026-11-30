@@ -17,6 +17,7 @@ this.dashboard=async function(param){
   loader=app.contentLoader(),
   posts=await app.db.read(path);
   loader.remove();
+  posts=Object.values(posts);
   /* title */
   title.text('Dashboard');
   /* content */
@@ -26,12 +27,20 @@ this.dashboard=async function(param){
     title=div('div',{'class':'post-title'}).text(post.title),
     picture=div('div',{'class':'post-picture'}),
     time=div('div',{'class':'post-time'}).text(app.parseDatetime(post.date+' '+post.time)),
+    view=div('button',{'class':'button-tosca','data-id':post.id}).text('View'),
     edit=div('button',{'class':'button-blue','data-id':post.id}).text('Edit'),
     del=div('button',{'class':'button-red','data-id':post.id}).text('Delete'),
-    buttons=div('div',{'class':'post-buttons'},[edit,del]),
+    buttons=div('div',{'class':'post-buttons'},[view,edit,del]),
     el=div('div',{'class':'post'},[picture,title,time,buttons])
       .appendTo(content);
     picture.style.backgroundImage='url("'+post.picture+'")';
+    view.clickOn(function(){
+      let isLocal=/^localhost|127\.0\.0\.1$/.test(location.hostname),
+      url=isLocal
+        ?'?app=blog#post/'+this.dataset.id
+        :'https://9r3i.github.io/#post/'+this.dataset.id;
+      window.open(url,'_blank');
+    });
     edit.clickOn(function(){
       app.go('blog/edit?id='+this.dataset.id);
     });
@@ -42,6 +51,7 @@ this.dashboard=async function(param){
       key=posts.findIndex(v=>v.id==this.dataset.id);
       delete posts[key];
       posts=Object.values(posts);
+      posts.sort((a,b)=>a.id-b.id);
       await app.db.write(path,posts);
       loader.remove();
       app.go('blog');
@@ -55,8 +65,14 @@ this.edit=async function(param){
   div=app.element,
   path='public/posts',
   loader=app.contentLoader(),
-  posts=await app.db.read(path),
-  def={
+  posts=await app.db.read(path);
+  loader.remove();
+  if(!posts){
+    content.test('Failed to get data.');
+    return;
+  }
+  posts=Object.values(posts);
+  let def={
     id:this.lastID(posts,true),
     title:'',
     content:'',
@@ -67,8 +83,7 @@ this.edit=async function(param){
   },
   id=query.hasOwnProperty('id')?query.id:def.id,
   ikey=posts.findIndex(v=>v.id==id),
-  post=(posts||[]).find(v=>v.id==id)||def;
-  loader.remove();
+  post=posts.find(v=>v.id==id)||def;
   /* title */
   title.text((ikey>=0?'Edit':'New')+' Post #'+post.id);
   /* content */
@@ -116,12 +131,14 @@ this.edit=async function(param){
     save.text('Saving...');
     let data=app.formSerialize();
     data.id=parseInt(data.id,10);
-    let key=posts.findIndex(v=>v.id===data.id);
+    let key=posts.findIndex(v=>v.id==data.id);
     if(key>=0){
       posts[key]=data;
     }else{
       posts.push(data);
     }
+    posts=Object.values(posts);
+    posts.sort((a,b)=>a.id-b.id);
     let res=await app.db.write(path,posts),
     pre=div('pre').text(res?'Saved.':'Failed to save data.');
     form.insertBefore(pre,save);

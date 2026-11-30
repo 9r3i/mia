@@ -3,7 +3,6 @@ const FBUSER={
   uid:null,
   email:null,
 },
-MIA=new mia,
 HOSTS=[
   'http://127.0.0.1:9301/', // --> 0
   'http://127.0.0.1:9301/files/', // --> 1
@@ -96,7 +95,7 @@ PAGES=[
   }
   /* pre */
   app.pre({
-    loaded:window.loaded,
+    loaded:GLOBALS.loaded,
     path:location.pathname,
     query:app.parseQuery(location.search.substr(1)),
     powered:{
@@ -204,17 +203,18 @@ PAGES=[
 /* ===================[ initialize ]=================== */
 
 /* anonymously initialize */
-;(async function(app){
+;async function start(){
   //if(true){return;}
   document.body.innerHTML='';
+  let app=new mia;
   app.loader();
   /* get ready */
   let ready=await onFunctionReady('listen');
   document.body.innerHTML='';
   app.pre({ready});
+    app.alert(GLOBALS.unloadedText);
   /* unloaded */
   if(GLOBALS.unloaded.length>0){
-    app.alert(GLOBALS.unloadedText);
     return;
   }
   /* initialize */
@@ -226,7 +226,7 @@ PAGES=[
     app.init();
   }
   /* end of statement */
-})(MIA);
+};
 
 /* =====================[ blog ]===================== */
 
