@@ -47,6 +47,7 @@ PAGES=[
     {ns:'force',name:'Firesite',icon:'image/force.png'},
     {ns:'firebase',name:'Firebase Test',icon:'image/firebase.png'},
     {ns:'test',name:'Just Test',icon:''},
+    {ns:'test2',name:'Test Loader',icon:''},
     {ns:'space',name:'Space',icon:'image/space.png'},
   ],
   aloaded=[],

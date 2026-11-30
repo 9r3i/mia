@@ -20,7 +20,7 @@ this.pre=function(){
   pre.style.padding='0.3rem';
   return pre;
 };
-/* temp */
+/* dashboard */
 this.dashboard=async function(param='empty'){
   /* get title and content element */
   let title=document.querySelector('.title'),

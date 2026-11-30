@@ -14,7 +14,7 @@ loader=`<div class="loader-wrapper"><div class="loader">
   <div class="loader-square"></div>
 </div></div>`,
 button=document.createElement('button');
-button.innerText='Bubble';
+button.innerText='Start';
 button.onclick=function(){
   document.body.innerHTML=loader;
 };

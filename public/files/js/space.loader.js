@@ -62,7 +62,8 @@ this.init=async function(){
     data:{created:Date.now()},
   },
   userPath='private/'+FBUSER.uid,
-  user=await app.db.read(userPath);
+  user=await app.db.read(userPath),
+  isAdmin=await app.db.read('access')||false;
   if(!user){
     let resData=await app.db.write(userPath+'/data',defUser.data),
     resProfile=await app.db.write(userPath+'/profile',defUser.profile);
@@ -76,7 +77,7 @@ this.init=async function(){
     delete env.isAdmin;
   }
   Object.defineProperty(env,'isAdmin',{
-    value:user.access||false,
+    value:isAdmin,
     writable:false,
     configurable:true,
   });

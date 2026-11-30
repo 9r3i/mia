@@ -11,18 +11,35 @@ this.menus=[
   {namespace:'dashboard',name:'Dashboard',icon:'dashboard'},
   {namespace:'money',name:'Money',icon:'money'},
 ];
-this.dashboard=async function(param){
+/* dashboard */
+this.dashboard=async function(param='empty'){
   /* get title and content element */
   let title=document.querySelector('.title'),
   content=document.querySelector('.content'),
   div=app.element;
   /* title */
   title.text('Dashboard');
+  /* width height */
+  let wh=this.pre('width x height: '+window.innerWidth+'x'+window.innerHeight);
+  window.addEventListener('resize',function(){
+    wh.textContent='width x height: '+window.innerWidth+'x'+window.innerHeight;
+  },false);
   /* content */
-  app.pre('isAdmin:'+env.isAdmin);
-  app.pre('path:'+env.path());
-  app.pre('param:'+param);
-  app.pre('user',FBUSER);
+  this.pre('isAdmin: '+env.isAdmin);
+  this.pre('path: '+env.path());
+  this.pre('param: '+param);
+  this.pre('FBUSER',FBUSER);
+  this.pre('GLOBALS',GLOBALS);
+  /* private/user */
+  this.pre('private/user',app.likeJSON(env.user,4));
+  
+  /* shared */
+  let shared=await app.db.read('shared');
+  this.pre('shared',app.likeJSON(shared,4));
+  
+  /* public */
+  let public=await app.db.read('public');
+  this.pre('public',app.likeJSON(public,4));
   
   /* dynamic */
   div('button').text('Dynamic').appendTo(content).clickOn(async function(){
@@ -30,17 +47,20 @@ this.dashboard=async function(param){
     path=path.map(v=>encodeURIComponent(v));
     env.go(path);
   });
-  div('button').text('Money').appendTo(content).clickOn(async function(){
+  
+  /* verify */
+  div('button').text('Verify').appendTo(content).clickOn(async function(){
+    env.go(['damai.cinta.mu']);
+  });
+  //*/
+  
+  div('button').text('Zurmia Money').appendTo(content).clickOn(async function(){
     env.go(['zurmia','money']);
   });
-  
-  /* read private data */
-  let private=await app.db.read('private/'+FBUSER.uid);
-  app.pre('private',app.likeJSON(private,4));
-  
-  /* read public data */
-  let public=await app.db.read('public');
-  app.pre('public',app.likeJSON(public,4));
+  div('button').text('Ext-Web').appendTo(content).clickOn(async function(){
+    app.audioPlay(app.host+'files/audio/xp-balloon.mp3');
+    env.externalPage('?app=start','Starter');
+  });
   
   /* button font */
   div('button').text('Font').appendTo(content).clickOn(async function(){
@@ -58,6 +78,7 @@ this.dashboard=async function(param){
   });
   //*/
 };
+/* money */
 this.money=async function(param){
   /* get title and content element */
   let title=document.querySelector('.title'),
@@ -67,7 +88,7 @@ this.money=async function(param){
   title.text('Money');
   /* load data money */
   let loader=app.contentLoader(),
-  pathMoney='private/'+FBUSER.uid+'/data/money',
+  pathMoney='shared/money',
   initData={
     ayyub:[50000],
     isa:[50000],
@@ -162,12 +183,22 @@ this.money=async function(param){
     app.go(env.path());
   });
 };
+/* get total */
 this.getTotal=function(data){
   let total=0;
   for(let v of data){
     total+=v;
   }
   return total;
+};
+/* pre */
+this.pre=function(){
+  let pre=app.pre.apply(app,arguments);
+  pre.style.fontSize='0.7rem';
+  pre.style.border='0.01rem solid #ccc';
+  pre.style.borderLeft='0.3rem solid #fd5';
+  pre.style.padding='0.3rem';
+  return pre;
 };
 };
 

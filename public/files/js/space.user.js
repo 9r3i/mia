@@ -28,6 +28,7 @@ this.dashboard=async function(param){
   }
   for(let uid in private){
     let user=private[uid],
+    isAdmin=uid==env.user.profile.uid,
     scopes=user.scope||['profile'],
     photo=div('img',{src:user.profile.photoURL||defPhoto}),
     email=div('div',{'class':'user-email fa fa-envelope'})
@@ -41,7 +42,7 @@ this.dashboard=async function(param){
     }),
     buttons=div('div',{'class':'user-buttons'},[edit]),
     each=div('div',{
-      'class':'user-each'+(user.access?' user-admin':''),
+      'class':'user-each'+(isAdmin?' user-admin':''),
       'data-uid':uid,
       'data-email':user.profile.email,
     },[photo,email,scope,buttons]).appendTo(content);
