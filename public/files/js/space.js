@@ -6,11 +6,26 @@ const FBUSER={
   displayName:null,
   photoURL:null,
 };
-/* space as class */
+/* space as class
+ * started at november 27th 2026
+ */
 function Space(){
+/* set to true before compile to appbase */
+this.production=false;
+/* the version code */
+Object.defineProperty(this,'versionCode',{
+  value:100,
+  writable:false,
+  configurable:false,
+});
+/* the version */
+Object.defineProperty(this,'version',{
+  value:this.versionCode.toString().split('').join('.'),
+  writable:false,
+  configurable:false,
+});
 /* space environment */
 this.title='__space';
-this.version='1.0.0';
 this.listening=false;
 /* scope */
 this.scopes=['profile','user','account','zurmia'];

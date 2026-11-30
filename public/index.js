@@ -44,6 +44,7 @@ const GLOBALS={
     'silsilah',
     'firebase',
     'test',
+    'test2',
     'space',
   ],
   unloaded:[],
@@ -308,6 +309,10 @@ function fileContent(appname='start'){
     ],
     test:[
       'js/test.js',
+    ],
+    test2:[
+      'css/bubble-shattered.css',
+      'js/bubble-shattered.js',
     ],
   },
   starts={

@@ -120,6 +120,9 @@ progress[value]::-moz-progress-bar{
 }
 .login input{
   margin-bottom:1rem;
+  font-family:'Segoe UI Lite' !important;
+  font-size:1rem !important;
+  font-weight:normal !important;
 }
 .login pre{
   font-size:0.8rem;

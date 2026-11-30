@@ -1,0 +1,229 @@
+.loader-wrapper {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: black;
+}
+.loader {
+  --sizeVar: 10vmax;
+  position: relative;
+  width: var(--sizeVar);
+  height: var(--sizeVar);
+  animation: loaderRotate 2000ms ease-in-out infinite;
+}
+.loader::before {
+  content: "";
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  top: -50%;
+  left: -50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.2) 0%,
+    rgba(255, 255, 255, 0) 70%
+  );
+}
+.loader-square {
+  position: absolute;
+  width: 45%;
+  height: 45%;
+  background-color: #f25022;
+  transform-origin: center;
+  animation: squareAnim 4000ms cubic-bezier(1, 0, 0, 1) infinite,
+    squareBlink 1000ms ease-in-out infinite;
+  box-shadow: 0 0 8px #f25022aa, 0 0 32px #f2502277;
+}
+.loader-square:nth-of-type(2) {
+  background-color: #7fba02;
+  box-shadow: 0 0 8px #7fba02aa, 0 0 32px #7fba0277;
+  animation-delay: -1000ms, -75ms;
+}
+.loader-square:nth-of-type(3) {
+  background-color: #ffb902;
+  box-shadow: 0 0 8px #ffb902aa, 0 0 32px #ffb90277;
+  animation-delay: -2000ms, -150ms;
+}
+.loader-square:nth-of-type(4) {
+  background-color: #01a4ef;
+  box-shadow: 0 0 8px #01a4efaa, 0 0 32px #01a4ef77;
+  animation-delay: -3000ms, -225ms;
+}
+
+@keyframes squareAnim {
+  0% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(120%, 0);
+  }
+  50% {
+    transform: translate(120%, 120%);
+  }
+  75% {
+    transform: translate(0, 120%);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+@keyframes squareBlink {
+  0% {
+    filter: brightness(110%);
+  }
+  20% {
+    filter: brightness(110%);
+  }
+  50% {
+    filter: brightness(80%);
+  }
+  80% {
+    filter: brightness(110%);
+  }
+  100% {
+    filter: brightness(110%);
+  }
+}
+@keyframes loaderRotate {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(0.7);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+
+
+
+
+
+
+/* =======----========---------==----=======---------= */
+.bubble-container {
+  position: relative;
+  width: 150px;
+  height: 150px;
+  cursor: pointer;
+}
+
+/* Base bubble styling applied to all shards */
+.shard {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 30% 30%,
+    rgba(255, 255, 255, 0.8),
+    rgba(135, 206, 250, 0.4) 60%,
+    rgba(0, 191, 255, 0.6)
+  );
+  box-shadow: inset 0 0 15px rgba(255, 255, 255, 0.6);
+  transition: transform 0.2s ease;
+}
+
+/* Slice the circle into 4 shards using clip-path */
+.shard-1 { clip-path: polygon(50% 50%, 0 0, 100% 0); }
+.shard-2 { clip-path: polygon(50% 50%, 100% 0, 100% 100%); }
+.shard-3 { clip-path: polygon(50% 50%, 100% 100%, 0 100%); }
+.shard-4 { clip-path: polygon(50% 50%, 0 100%, 0 0); }
+
+/* Trigger shatter animations on hover */
+.bubble-container:hover .shard-1 {
+  animation: shatter-top 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.bubble-container:hover .shard-2 {
+  animation: shatter-right 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.bubble-container:hover .shard-3 {
+  animation: shatter-bottom 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.bubble-container:hover .shard-4 {
+  animation: shatter-left 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Keyframes for outward explosion */
+@keyframes shatter-top {
+  0% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+    opacity: 1;
+  }
+  20% {
+    transform: translate(0, -10px) rotate(-5deg) scale(1.05);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-15px, -80px) rotate(-35deg) scale(0.4);
+    opacity: 0;
+  }
+}
+
+@keyframes shatter-right {
+  0% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+    opacity: 1;
+  }
+  20% {
+    transform: translate(10px, 0) rotate(5deg) scale(1.05);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(85px, -10px) rotate(40deg) scale(0.4);
+    opacity: 0;
+  }
+}
+
+@keyframes shatter-bottom {
+  0% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+    opacity: 1;
+  }
+  20% {
+    transform: translate(0, 10px) rotate(5deg) scale(1.05);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(20px, 85px) rotate(30deg) scale(0.4);
+    opacity: 0;
+  }
+}
+
+@keyframes shatter-left {
+  0% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+    opacity: 1;
+  }
+  20% {
+    transform: translate(-10px, 0) rotate(-5deg) scale(1.05);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-80px, 15px) rotate(-45deg) scale(0.4);
+    opacity: 0;
+  }
+}
+
+@keyframes bubble-pop {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  40% {
+    transform: scale(1.25);
+    opacity: 0.8;
+    border-width: 1px;
+  }
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
