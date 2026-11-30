@@ -35,13 +35,14 @@ button.warning{
 .views-list div{
   padding:10px;
   clear:both;
-  height:33px;
+  min-height:33px;
   border-bottom:1px dotted #ddd;
+  text-align:left;
+  vertical-align:top;
 }
 .views-list div img{
   border:1px solid #ddd;
   border-radius:2px;
-  float:left;
   max-width:50vw;
 }
 .views-list div button{

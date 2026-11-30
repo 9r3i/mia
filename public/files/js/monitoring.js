@@ -57,8 +57,8 @@ function viewAll(users){
     but.dataset.user=user;
     but.dataset.monitor='true';
     but.onclick=refreshOne;
-    div.appendChild(img);
     div.appendChild(but);
+    div.appendChild(img);
     res.appendChild(div);
   }
   return res;

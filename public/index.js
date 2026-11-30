@@ -95,6 +95,7 @@ const GLOBALS={
   logo=fhost+icon;
   let {progress,span}=splashContent(logo);
   /* load files */
+  app.interval=2;
   let loaded=await app.bulk(files,async e=>{
     if(!progress||!span){return;}
     if(e.total&&e.total>0){
