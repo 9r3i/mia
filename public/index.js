@@ -45,6 +45,7 @@ const GLOBALS={
     'firebase',
     'test',
     'test2',
+    'test3',
     'space',
     'blog',
   ],
@@ -316,8 +317,12 @@ function fileContent(appname='start'){
       'js/test.js',
     ],
     test2:[
-      'css/bubble-shattered.css',
-      'js/bubble-shattered.js',
+      'css/xp-loader.css',
+      'js/xp-loader.js',
+    ],
+    test3:[
+      'css/bubble.css',
+      'js/bubble.js',
     ],
     blog:[
       'js/blog.js',

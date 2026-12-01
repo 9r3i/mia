@@ -50,6 +50,7 @@ PAGES=[
     {ns:'firebase',name:'Firebase Test',icon:'image/firebase.png'},
     {ns:'test',name:'Just Test',icon:''},
     {ns:'test2',name:'Test Loader',icon:''},
+    {ns:'test3',name:'Test Bubble',icon:''},
     {ns:'space',name:'Space',icon:'image/space.png'},
     {ns:'blog',name:'Blog',icon:'image/user.png'},
   ],

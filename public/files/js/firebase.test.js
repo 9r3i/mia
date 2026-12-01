@@ -27,7 +27,8 @@ const FBUSER={
     return;
   }
   document.body.innerHTML='ok -- '+ready+' -- '+(typeof Firebase);
-  let cnf='eyJhcGlLZXkiOiJBSXphU3lET0FNMnB4bEZnai1mZUdhbHBlZjhHMEl0dEktYklXeTQiLCJhdXRoRG9tYWluIjoiaGVscGVyLTYyZmEwLmZpcmViYXNlYXBwLmNvbSIsImRhdGFiYXNlVVJMIjoiaHR0cHM6Ly9oZWxwZXItNjJmYTAtZGVmYXVsdC1ydGRiLmFzaWEtc291dGhlYXN0MS5maXJlYmFzZWRhdGFiYXNlLmFwcCIsInByb2plY3RJZCI6ImhlbHBlci02MmZhMCIsInN0b3JhZ2VCdWNrZXQiOiJoZWxwZXItNjJmYTAuZmlyZWJhc2VzdG9yYWdlLmFwcCIsIm1lc3NhZ2luZ1NlbmRlcklkIjoiMzEyNjUxMTQ5NjQ0IiwiYXBwSWQiOiIxOjMxMjY1MTE0OTY0NDp3ZWI6MzVhZGFiZDYyZDI5MDRjNmNjNWZlOSIsIm1lYXN1cmVtZW50SWQiOiJHLVNXNkVLMTFDSjYifQ==',
+  //let cnf='eyJhcGlLZXkiOiJBSXphU3lET0FNMnB4bEZnai1mZUdhbHBlZjhHMEl0dEktYklXeTQiLCJhdXRoRG9tYWluIjoiaGVscGVyLTYyZmEwLmZpcmViYXNlYXBwLmNvbSIsImRhdGFiYXNlVVJMIjoiaHR0cHM6Ly9oZWxwZXItNjJmYTAtZGVmYXVsdC1ydGRiLmFzaWEtc291dGhlYXN0MS5maXJlYmFzZWRhdGFiYXNlLmFwcCIsInByb2plY3RJZCI6ImhlbHBlci02MmZhMCIsInN0b3JhZ2VCdWNrZXQiOiJoZWxwZXItNjJmYTAuZmlyZWJhc2VzdG9yYWdlLmFwcCIsIm1lc3NhZ2luZ1NlbmRlcklkIjoiMzEyNjUxMTQ5NjQ0IiwiYXBwSWQiOiIxOjMxMjY1MTE0OTY0NDp3ZWI6MzVhZGFiZDYyZDI5MDRjNmNjNWZlOSIsIm1lYXN1cmVtZW50SWQiOiJHLVNXNkVLMTFDSjYifQ==',
+  let cnf='eyJhcGlLZXkiOiJBSXphU3lEVzFvdEQ5WDY0VzFyNWtZZFVqODdpWTYtNXpMTEgxN0EiLCJhdXRoRG9tYWluIjoibG9naW5zcGFjZXguZmlyZWJhc2VhcHAuY29tIiwiZGF0YWJhc2VVUkwiOiJodHRwczovL2xvZ2luc3BhY2V4LWRlZmF1bHQtcnRkYi5hc2lhLXNvdXRoZWFzdDEuZmlyZWJhc2VkYXRhYmFzZS5hcHAiLCJwcm9qZWN0SWQiOiJsb2dpbnNwYWNleCIsInN0b3JhZ2VCdWNrZXQiOiJsb2dpbnNwYWNleC5hcHBzcG90LmNvbSIsIm1lc3NhZ2luZ1NlbmRlcklkIjoiODU3OTI2NjE1NjM3IiwiYXBwSWQiOiIxOjg1NzkyNjYxNTYzNzp3ZWI6ZGZkY2RjODY0M2Y5MzQ1MThlY2FkYyIsIm1lYXN1cmVtZW50SWQiOiJHLUdSVlIxSEZLUkIifQ==',
   fb=new Firebase(cnf);
   fb.userinfo(async user=>{
     pro('ok2');
@@ -53,8 +54,8 @@ const FBUSER={
     }
     pro('ok3');
   });
-  let read=await fb.read('data');
-  pro(likeJSON(read,4));
+  //let read=await fb.read('public');
+  //pro(likeJSON(read,4));
   /**
   pro(await fb.write('data/'+FBUSER.uid+'/posts',[
     {id:1,title:'judul',content:'content',date:'2025-06-09'},

@@ -33,13 +33,15 @@ this.dashboard=async function(param='empty'){
   /* private/user */
   this.pre('private/user',app.likeJSON(env.user,4));
   
-  /* shared */
+  /* shared *
   let shared=await app.db.read('shared');
   this.pre('shared',app.likeJSON(shared,4));
+  //*/
   
-  /* public */
+  /* public *
   let public=await app.db.read('public');
   this.pre('public',app.likeJSON(public,4));
+  //*/
   
   /* dynamic */
   div('button').text('Dynamic').appendTo(content).clickOn(async function(){

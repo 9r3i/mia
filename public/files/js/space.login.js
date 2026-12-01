@@ -58,6 +58,14 @@ this.init=async function(){
       submit.text('Redirecting...');
     });
     gLogin.clickOn(async function(){
+      if(true){
+        let search=location.search.substr(1),
+        searchQuery=app.parseQuery(search);
+        searchQuery.loginWithGoogle='true';
+        let loginURL=app.buildQuery(searchQuery);
+        location.replace('?'+loginURL);
+        return;
+      }
       return app.db.loginGoogle(async function(r){
         app.alert(r);
       },async function(e){

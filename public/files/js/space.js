@@ -105,13 +105,39 @@ this.init=async function(){
     document.body.innerHTML='error --> '+(typeof Firebase);
     return;
   }
+  /* inject the mia app to this object */
+  this.app=new mia(GLOBALS.host);
+  /* wildcard for login with google */
+  let search=location.search.substr(1),
+  searchQuery=this.app.parseQuery(search);
+  if(searchQuery.hasOwnProperty('loginWithGoogle')
+    &&FBUSER.uid===null){
+    let fb=new Firebase(this.fbsecret()),
+    span=document.querySelector('span');
+    if(span){span.innerText='Waiting...';}
+    fb.userinfo(async user=>{
+      if(user){
+        delete searchQuery.loginWithGoogle;
+        location.replace('?'+this.app.buildQuery(searchQuery));
+      }
+    });
+    await fb.loginGoogle(r=>{
+      delete searchQuery.loginWithGoogle;
+      location.replace('?'+this.app.buildQuery(searchQuery));
+    },e=>{
+      let res=JSON.stringify(e,null,4),
+      pre=this.app.element('pre').content(res);
+      document.body.innerHTML='';
+      document.body.append(pre);
+    });
+    return;
+  }
   /* push the pages */
-  let app=new mia(GLOBALS.host),
-  scopes=this.scopes.map(v=>v+'/dashboard'),
+  let scopes=this.scopes.map(v=>v+'/dashboard'),
   globalSpace=GLOBALS.space||[],
   paths=['',...this.scopes,...scopes,...globalSpace];
   for(let path of paths){
-    app.routes.push([
+    this.app.routes.push([
       path,
       this.title+(path?'\\'+path.replace('/','\\'):''),
       this.callback,
@@ -119,15 +145,13 @@ this.init=async function(){
     ]);
   }
   /* prepare boot loader */
-  app.boot=new boot(app.host);
+  this.app.boot=new boot(this.app.host);
   /* prepare database firebase */
-  app.db=new Firebase(this.fbsecret());
-  /* inject the mia app to this object */
-  this.app=app;
+  this.app.db=new Firebase(this.fbsecret());
   /* start listening */
   this.listener();
   /* start the mia router */
-  return app.init();
+  return this.app.init();
 };
 /* external page */
 this.externalPage=function(url,title='Untitled'){
