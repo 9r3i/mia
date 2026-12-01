@@ -1,28 +1,7 @@
-<!DOCTYPE html><html lang="en-US" dir="ltr"><head>
-  <meta http-equiv="content-type" content="text/html;charset=utf-8" />
-  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
-  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
-  <title>9r3i\hunter</title>
-  <meta name="keywords" content="9r3i, niner, hunter" />
-  <meta name="description" content="the sly eagle doesn't kill at whim" />
-  <meta name="robots" content="follow,index" />
-  <meta name="author" content="9r3i" />
-  <meta name="uri" content="https://github.com/9r3i" />
-<script type="text/javascript" id="virtual.js"></script>
-<script type="text/javascript">
-/* error message -- for development only */
-window.addEventListener('error',function(e){
-  let errorText=[
-    e.message,
-    'URL: ' + e.filename,
-    'Line: ' + e.lineno + ', Column: ' + e.colno,
-    'Stack: ' + (e.error && e.error.stack || '(no stack trace)')
-  ].join('\n');
-  alert(errorText);
-  console.error(errorText);
-});//*/
-/* anonymous async function */
-(async function(){
+/* gaino blog async function */
+async function gainoBlog(){
+  /* prepare the field */
+  await prepareField();
   /* clear the storage -- for development only --
    * uncomment this if there's something wrong with script
    * it's gonna wipe all of virtual files that've been stored on storage
@@ -104,9 +83,27 @@ window.addEventListener('error',function(e){
   app.files[vname]=VIRTUAL_HOST;
   await app.update(vname);
   /* end-of-script */
-})();
-</script>
-<style type="text/css">
+}
+function prepareField(){
+  let tagVirtual=document.createElement('script'),
+  tagStyle=document.createElement('style');
+  tagVirtual.id='virtual.js';
+  tagVirtual.type='text/javascript';
+  tagStyle.textContent=splashCSS();
+  document.head.append(tagVirtual);
+  document.head.append(tagStyle);
+  document.body.innerHTML=splashHTML();
+}
+function splashHTML(){
+  return `
+<div class="index-splash">
+<span>Connecting...</span>
+<progress max="100"></progress>
+</div>
+  `;
+}
+function splashCSS(){
+  return `
 body{
   margin:0px;
   padding:0px;
@@ -138,10 +135,5 @@ body{
   50%{opacity:0.3;}
   100%{opacity:1;}
 }
-</style>
-</head><body>
-<div class="index-splash">
-<span>Connecting...</span>
-<progress max="100"></progress>
-</div>
-</body></html>
+  `;
+}

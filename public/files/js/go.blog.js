@@ -6,6 +6,7 @@
     author: '9r3i',
     tags: ['Bully', 'Perundungan']
   });
+  console.log(sia);
   return await sia.go('blog');
 })();
 class Aing{
@@ -101,3 +102,11 @@ class Aing{
     };
   }
 }
+
+  let sia=new Aing({
+    title: 'Bahaya Bullying',
+    content: 'Bullying bisa menyebabkan kematian.',
+    author: '9r3i',
+    tags: ['Bully', 'Perundungan']
+  });
+  console.log(sia);

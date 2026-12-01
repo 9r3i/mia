@@ -348,13 +348,15 @@ function fileContent(appname='start'){
     },
     gaino:{
       type:'function',
-      name:'replaceURL',
-      param:GLOBALS.host+'blog/gaino/',
+      name:'openURL',
+      param:'https://relfo.vercel.app/9r3i/gaino.js/1.3.1/',
+      param2:'_blank',
     },
     force:{
       type:'function',
-      name:'replaceURL',
-      param:GLOBALS.host+'blog/force/',
+      name:'openURL',
+      param:'https://relfo.vercel.app/9r3i/force/1.5.0/',
+      param2:'_blank',
     },
     tree:{
       type:'class',
@@ -397,6 +399,10 @@ function fileContent(appname='start'){
   starter=starts.hasOwnProperty(appname)?starts[appname]:null,
   files=libs.hasOwnProperty(appname)?libs[appname]:[];
   return {files,appname,icon,starter};
+}
+/* open url */
+function openURL(url,target='_self'){
+  window.open(url,target);
 }
 /* replace url */
 function replaceURL(url){
