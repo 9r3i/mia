@@ -66,10 +66,11 @@ this.init=async function(){
         location.replace('?'+loginURL);
         return;
       }
-      return app.db.loginGoogle(async function(r){
-        app.alert(r);
+      let loginGoogle=app.db.loginGoogle;
+      return loginGoogle(async function(r){
+        await app.alert(r);
       },async function(e){
-        app.alert(e);
+        await app.alert(e);
       },false);
     });
 };

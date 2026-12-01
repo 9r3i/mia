@@ -613,6 +613,10 @@ body{margin:0rem;}
   <script src="index.js" id="index.js" data-app="start"></script>
 </head><body>
 </body></html>
+
+or
+
+<script src="https://9r3i.github.io/mia/public/index.js" id="index.js" data-app="start"></script>
 `;
 
 
