@@ -15,6 +15,8 @@ this.dashboard=async function(param){
   div=app.element,
   path='public/posts',
   loader=app.contentLoader(),
+  localPosts=await app.get('files/db/posts.json'),
+  write=await app.db.write(path,Object.values(app.parseJSON(localPosts))),
   posts=await app.db.read(path);
   loader.remove();
   posts=Object.values(posts);

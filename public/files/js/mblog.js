@@ -394,7 +394,7 @@ this.routers=[
       eachs.push(obp);
       /* image renderer */
       let img=new Image;
-      img.src=GLOBALS.host+post.picture;
+      img.src=post.picture;
       img.dataset.pid=post.id;
       img.dataset.thumb=GLOBALS.host+'files/image/thumb.jpg';
       img.onerror=function(){
@@ -505,7 +505,7 @@ this.routers=[
       GLOBALS.content.append(button);
     }
     let img=new Image;
-    img.src=GLOBALS.host+def.picture;
+    img.src=def.picture;
     img.onerror=async e=>{
       await app.sleep(100);
       picture.parentNode.classList.remove('post-content-image-margin');
@@ -973,7 +973,7 @@ this.routers=[
       ]).appendTo(GLOBALS.content);
       /* image renderer */
       let img=new Image;
-      img.src=GLOBALS.host+post.picture;
+      img.src=post.picture;
       img.dataset.pid=post.id;
       img.dataset.thumb=GLOBALS.host+'files/image/thumb.jpg';
       img.onerror=function(){

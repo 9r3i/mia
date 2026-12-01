@@ -23,7 +23,10 @@ CONFIG={
 },
 PAGES=[
 /* home page route */
-['','Home',async function(query,app,env){
+[
+  '',
+  'Home',
+  async function(query,app,env){
   document.body.innerHTML='';
   let content=app.element('div',{'class':'content'}),
   main=app.element('div',{id:'main'},[content])
@@ -145,7 +148,10 @@ PAGES=[
   }
 ],
 /* test page route */
-['test','Test',async function(query,app,env){
+[
+  'test',
+  'Test',
+  async function(query,app,env){
   document.body.innerHTML='';
   app.pre(APPNAME+'\\test');
   let content=app.element('div',{'class':'content'}),
@@ -212,9 +218,9 @@ PAGES=[
   let ready=await onFunctionReady('listen');
   document.body.innerHTML='';
   app.pre({ready});
-    app.alert(GLOBALS.unloadedText);
   /* unloaded */
   if(GLOBALS.unloaded.length>0){
+    app.alert(GLOBALS.unloadedText);
     return;
   }
   /* initialize */
