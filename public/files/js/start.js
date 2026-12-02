@@ -54,6 +54,7 @@ PAGES=[
     {ns:'test4',name:'Test Four',icon:''},
     {ns:'space',name:'Space',icon:'image/space.png'},
     {ns:'blog',name:'Blog',icon:'image/user.png'},
+    {ns:'mapp',name:'Mobile App',icon:''},
   ],
   aloaded=[],
   grid=app.element('div',{'class':'grid'}).appendTo(content);

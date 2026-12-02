@@ -69,7 +69,7 @@ this.start=function(){
 this.requestListener=async function(req,res){
   let parsed=this.parseURL(req.url),
   file=parsed.file.match(/\/$/)
-    ?parsed.file+'/index.html':parsed.file,
+    ?parsed.file+'index.html':parsed.file,
   accessed=await this.fs
     .access(this.root+file,this.fso.constants.F_OK)
     .then(e=>e?false:true)

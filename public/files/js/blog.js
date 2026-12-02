@@ -206,20 +206,20 @@ this.locodeStyle=function(){
 .locode-section{
   display:block;
   position:relative;
-  padding:10px;
-  margin:0px;
+  padding:0.5rem;
+  margin:0rem;
   overflow:auto;
   background-color:#2b2b2b;
   color:#ccc;
   font-family:consolas, monospace;
-  font-size:11px;
+  font-size:0.8rem;
   white-space:pre;
-  border:1px dotted #333;
+  border:0.01 dotted #333;
 }
 .locode-section span,
 .locode-section a{
   font-family:consolas, monospace;
-  font-size:11px;
+  font-size:0.8rem;
   font-weight:normal;
   font-style:normal;
 }

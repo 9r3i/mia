@@ -49,6 +49,7 @@ const GLOBALS={
     'test4',
     'space',
     'blog',
+    'mapp',
   ],
   loaded:{},
   loadedTotal:0,
@@ -223,6 +224,12 @@ function fileContent(appname='start'){
       'js/space.blog.js',
       'js/space.account.js',
       'js/space.js',
+    ],
+    mapp:[
+      'css/app.css',
+      'js/app.html.js',
+      'js/app.js',
+      'js/app.start.js',
     ],
     start:[
       'css/consola.css',
