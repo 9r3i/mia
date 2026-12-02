@@ -3,13 +3,14 @@ function blog(){
 this.version='1.0.0';
 this.host='https://loginspacex-default-rtdb.asia-southeast1.firebasedatabase.app/public/posts.json';
 this.data=null;
+/* initialize */
 this.init=async function(){
   let error={error:true},
   loader=document.createElement('div'),
   text='Loading...',
   progress=document.createElement('progress'),
   style=document.createElement('style');
-  style.textContent=this.style();
+  style.textContent=this.style()+this.locodeStyle();
   document.head.append(style);
   document.body.innerHTML='';
   loader.classList.add('loader');
@@ -31,6 +32,7 @@ this.init=async function(){
   };
   this.route();
 };
+/* route */
 this.route=async function(){
   document.body.innerHTML='';
   let path=location.hash.substr(1),
@@ -53,7 +55,7 @@ this.route=async function(){
     date=new Date(data.date+' '+data.time),
     main=document.createElement('div');
     h1.innerHTML=data.title;
-    content.innerHTML=data.content;
+    content.innerHTML=this.replacement(data.content);
     picture.style.backgroundImage='url("'+data.picture+'")';
     time.innerHTML='Authored by '+data.author+' on '+date.toLocaleDateString('en-US',options);
     back.innerHTML='Back';
@@ -71,6 +73,7 @@ this.route=async function(){
     back.onclick=function(){
       history.go(-1);
     };
+    this.locodeDetect();
     return;
   }
   if(path!=''){
@@ -103,6 +106,76 @@ this.route=async function(){
     };
   }
 };
+/* replacement */
+this.replacement=function(text){
+  return text;
+};
+/* from locode js */
+this.locodeDetect=function(){
+  let sel=document.querySelectorAll('code.language-js'),
+  i=sel.length;
+  if(i<1){return;}
+  while(i--){
+    let selk=sel[i],
+    id='locode-'+Math.ceil(Date.now()*Math.random()),
+    parent=selk.parentNode,
+    elk=document.createElement('div'),
+    loc=this.locodeJS(selk.textContent);
+    elk.classList.add('locode-section');
+    elk.id=id;
+    elk.innerHTML=loc;
+    parent.replaceWith(elk);
+  }
+};
+/* from locode js */
+this.locodeJS=function(str){
+  let html=str,
+  ps='(\'[^\']*(\\\\\'[^\']*)+\'|\'[^\']*\'|"[^"]*(\\\\"[^"]*)+"|"[^"]*")',
+  pf='((\\.)\?[a-z_][a-z0-9_]+)',
+  pv='([a-z_][a-z0-9_]*(\\.))',
+  pc='(\\/\\*([^\\*]*[^\\/]*)\\*\\/|\\/\\/[^\\r\\n]*\\r\\n)',
+  reg=new RegExp('('+pc+'|'+ps+'|'+pf+'|'+pv+')','ig');
+  return html.replace(reg,function(m){
+    if(m.match(new RegExp(pc,'ig'))){
+      return m.replace(new RegExp(pc,'ig'),function(m){
+        return '<span class="locode-comment">'+m+'</span>';
+      });
+    }else if(m.match(new RegExp(ps,'ig'))){
+      return m.replace(new RegExp(ps,'ig'),function(m){
+        return '<span class="locode-string">'+m+'</span>';
+      });
+    }else if(m.match(new RegExp(pv,'ig'))){
+      return m.replace(new RegExp(pv,'ig'),function(m){
+        return '<span class="locode-variable">'+m+'</span>';
+      });
+    }else if(m.match(new RegExp(pf,'ig'))){
+      let k=['async','await','break','case','catch','class','const','continue','debugger','default','delete','do','else','enum','export','extends','false','finally','for','function','if','implements','import','in','instanceof','interface','let','new','null','package','private','protected','public','return','super','switch','static','this','throw','try','true','typeof','var','void','while','with','yield',
+      ],
+      f=["close","stop","focus","blur","open","alert","confirm",
+        "prompt","print","postMessage","captureEvents",
+        "releaseEvents","getSelection","getComputedStyle",
+        "matchMedia","moveTo","moveBy","resizeTo","resizeBy",
+        "scroll","scrollTo","scrollBy","requestAnimationFrame",
+        "cancelAnimationFrame","getDefaultComputedStyle",
+        "scrollByLines","scrollByPages","sizeToContent",
+        "updateCommands","find","dump","setResizable",
+        "requestIdleCallback","cancelIdleCallback","btoa","atob",
+        "setTimeout","clearTimeout","setInterval","clearInterval",
+        "queueMicrotask","createImageBitmap","fetch",
+        "addEventListener","removeEventListener",
+        "dispatchEvent","require","__dirname",
+      ];
+      return m.replace(new RegExp(pf,'ig'),function(m){
+        if(k.indexOf(m)>=0){
+          return '<span class="locode-keyword">'+m+'</span>';
+        }else if(m.substr(0,1)=='.'||f.indexOf(m)>=0){
+          return '<span class="locode-function">'+m+'</span>';
+        }else{return m;}
+      });
+    }else{return m;}
+  });
+};
+/* inline style */
 this.style=function(){
   return `
 *,*:before,*:after{}
@@ -124,6 +197,60 @@ pre{white-space:pre-wrap;font-size:0.8rem;}
 .loader progress{position:absolute;margin-top:5rem;}
 .loader span{animation:bounce 1s infinite;animation-delay:calc(var(--char-index) * 0.05s);color:#15b;}
 @keyframes bounce{0%{font-size:2rem;opacity:0.3;}100%{font-size:3rem;opacity:1;}}
+`;
+};
+/* locode style */
+this.locodeStyle=function(){
+  return `
+/* locode.css */
+.locode-section{
+  display:block;
+  position:relative;
+  padding:10px;
+  margin:0px;
+  overflow:auto;
+  background-color:#2b2b2b;
+  color:#ccc;
+  font-family:consolas, monospace;
+  font-size:11px;
+  white-space:pre;
+  border:1px dotted #333;
+}
+.locode-section span,
+.locode-section a{
+  font-family:consolas, monospace;
+  font-size:11px;
+  font-weight:normal;
+  font-style:normal;
+}
+.locode-keyword{
+  color:#7b3;
+  font-weight:bold;
+}
+.locode-comment{
+  color:#777;
+  font-style:italic;
+}
+.locode-variable{
+  color:#59d;
+  font-weight:bold;
+}
+.locode-statement{
+  color:#b37;
+  font-weight:bold;
+}
+.locode-string{
+  color:#fb1;
+}
+.locode-param{
+  color:#7b3;
+}
+.locode-function{
+  color:#dd3;
+}
+.locode-htmltag{
+  color:#37b;
+}
 `;
 };
 }

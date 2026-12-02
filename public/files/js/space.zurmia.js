@@ -19,6 +19,10 @@ this.dashboard=async function(param='empty'){
   div=app.element;
   /* title */
   title.text('Dashboard');
+  /* money */
+  div('button').text('Zurmia Money').appendTo(content).clickOn(async function(){
+    env.go(['zurmia','money']);
+  });
   /* width height */
   let wh=this.pre('width x height: '+window.innerWidth+'x'+window.innerHeight);
   window.addEventListener('resize',function(){
@@ -160,9 +164,20 @@ this.money=async function(param){
     }
   }
   table.row.apply(table,inputs);
-  let totalValues=Object.values(dataMoney).map(v=>this.getTotal(v)),
-  totalRow=table.row.apply(table,totalValues),
-  lower=table.row(button,'Grand Total',this.getTotal(totalValues));
+  let totalElement=Object.values(dataMoney).map(v=>{
+    let totalValue=this.getTotal(v),
+    span=div('span',{
+      'style':'color:'+(totalValue<0?'#b33':'#591')+';',
+    }).text(totalValue);
+    return span;
+  }),
+  totalRow=table.row.apply(table,totalElement),
+  totalValues=Object.values(dataMoney).map(v=>this.getTotal(v)),
+  totalGrand=this.getTotal(totalValues),
+  totalSpan=div('span',{
+    'style':'color:'+(totalGrand<0?'#b33':'#591')+';',
+  }).text(totalGrand),
+  lower=table.row(button,'Grand Total',totalSpan);
   lower.childNodes[0].setAttribute('colspan','2');
   lower.childNodes[1].setAttribute('colspan','3');
   lower.childNodes[2].setAttribute('colspan','2');

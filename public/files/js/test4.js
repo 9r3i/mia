@@ -1,6 +1,6 @@
 let jam={
-  push:function(){
-    return 'this is not what you think it is';
+  push:function(text=''){
+    return 'this is not what you think it is --> '+text;
   },
 };
 (async function(){
@@ -9,7 +9,7 @@ let jam={
 })();
 function html(){
   return (`
-    <div>${condition()?jam.push():notok()}</div>
+    <div>${condition()?jam.push`testing aja ini mah`:notok()}</div>
   `);
 }
 function condition(){
@@ -18,6 +18,7 @@ function condition(){
 function notok(){
   return 'this is not what i want';
 }
-function ok(){
-  return 'this is ok';
+function ok(text=''){
+  return 'this is ok --> '+text;
 }
+console.log(jam.push`testing aja ini mah`);
