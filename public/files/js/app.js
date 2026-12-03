@@ -36,10 +36,11 @@ card(title='',desc='',status=''){
   decline.clickOn(async function(){
     this.card.remove();
   });
+  confirm.card=card;
   return confirm;
 }
 /* section title */
-sectionTitle(text){
+title(text){
   let h2=this.div('h2',{'class':'section-title'}).text(text);
   if(this.ui){h2.appendTo(this.ui.main);}
   return h2;
@@ -52,24 +53,26 @@ table(){
   table=div('table',{'class':'data-table'},[thead,tbody]),
   wrapper=div('div',{'class':'table-wrapper'},[table]),
   card=div('div',{'class':'table-card'},[wrapper]);
-  table.head=thead;
-  table.body=tbody;
-  table.rowHead=function(){
+  table.thead=thead;
+  table.tbody=tbody;
+  table.header=function(){
     let tr=div('tr');
-    for(let arg of arguments){
-      let th=div('th').append(arg);
-      tr.append(th);
+    for(let i=0;i<arguments.length;i++){
+      let arg=arguments[i],
+      th=div('th').appendTo(tr);
+      th.append(arg);
     }
-    tr.appendTo(this.head);
+    tr.appendTo(this.thead);
     return tr;
   };
   table.row=function(){
     let tr=div('tr');
-    for(let arg of arguments){
-      let td=div('td').append(arg);
-      tr.append(td);
+    for(let i=0;i<arguments.length;i++){
+      let arg=arguments[i],
+      td=div('td').appendTo(tr);
+      td.append(arg);
     }
-    tr.appendTo(this.body);
+    tr.appendTo(this.tbody);
     return tr;
   };
   if(this.ui){card.appendTo(this.ui.main);}
@@ -119,7 +122,7 @@ form(){
     if(required){select.required=true;}
     group.appendTo(this);
     let os=/^[aiueo]/i.test(label[0])?'n':'',
-    opt=div('option',{value:'',disabled:true}).content('Select a'+os+' '+label).appendTo(select);
+    opt=div('option',{value:'',disabled:true,selected:true}).content('Select a'+os+' '+label).appendTo(select);
     if(value==''){opt.selected='selected';}
     for(let key in options){
       let option=options[key];
@@ -173,7 +176,7 @@ form(){
   main.button=function(text=''){
     let reset=div('button',{'class':'btn btn-outline',type:'reset'}).text('Reset'),
     confirm=div('button',{'class':'btn btn-confirm',type:'submit'}).text(text),
-    btns=div('div',{'class':'card-actions'},[reset,submit]);
+    btns=div('div',{'class':'card-actions'},[reset,confirm]);
     btns.appendTo(this);
     return confirm;
   };
@@ -203,6 +206,16 @@ form(){
     };
   };
   if(this.ui){main.appendTo(this.ui.main);}
+  main.submitOn=function(cb){
+    cb=typeof cb==='function'?cb:function(){};
+    this.onsubmit=function(e){
+      e.preventDefault();
+      let fdata=new FormData(this),
+      data=Object.fromEntries(fdata.entries());
+      cb(data,fdata);
+      return false;
+    };
+  };
   return main;
 }
 /* loader */
@@ -222,6 +235,8 @@ loader(){
 /* alert */
 async alert(text=''){
   let pre=this.div('pre').content(JSON.stringify(text,null,2));
+  pre.style.overflowX='hidden';
+  pre.style.maxHeight='50vh';
   text=typeof text==='string'?text:pre;
   let res=await this.confirm('Alert',pre,false);
   await this.sleep(100);
@@ -395,9 +410,11 @@ pro(){
   el.style.left='0px';
   el.style.right='0px';
   el.style.bottom='0px';
+  el.style.overflowX='hidden';
+  el.style.overflowY='auto';
   if(!el.closer){
     closer.innerHTML='+';
-    closer.style.position='absolute';
+    closer.style.position='fixed';
     closer.style.bottom='10px';
     closer.style.right='10px';
     closer.style.transform='rotate(45deg)';

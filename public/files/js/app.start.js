@@ -12,10 +12,55 @@ doc('html').lang='en-US';
 doc().innerHTML='';
 doc().append(ui);
 app.ui.avatar.style.backgroundImage='url("files/upload/9r3i.jpg")';
-//pro({test:'mantap',el:typeof el.list});
+app.ui.title.text('MyApp');
+//pro({test:'mantap',app});
 //await app.alert({test:'mantap',type:typeof doc()});
 //await app.alert('{test:\'mantap\',type:typeof doc()}');
+let data=[
+  {id:1,title:'title',content:'description'},
+  {id:2,title:'title',content:'description'},
+  {id:3,title:'title',content:'description'},
+  {id:4,title:'title',content:'description'},
+  {id:5,title:'title',content:'description'},
+  {id:6,title:'title',content:'description'},
+  {id:7,title:'title',content:'description'},
+];
+app.title('Form Test');
+let form=app.form(),
+post=data[2];
+form.input('title',post.title,'Title','text',true);
+form.textarea('content',post.content,'Description',true);
+form.datetime(null,null,'Date & Time');
+form.select('option',null,'Option',{
+  low:'Lower than before',
+  normal:'As usual',
+  high:'Higher than before',
+});
+form.radio('radio',[
+  {value:'1',text:'One',checked:false},
+  {value:'2',text:'Two',checked:false},
+  {value:'3',text:'Three',checked:true},
+  {value:'4',text:'Four',checked:false},
+],'Radio Check');
+form.checkbox('check',[
+  {value:'1',text:'Hiji',checked:false},
+  {value:'2',text:'Dua',checked:false},
+  {value:'3',text:'Tilu',checked:true},
+  {value:'4',text:'Opat',checked:false},
+  {value:'5',text:'Lima',checked:false},
+],'Check Box');
+form.button('Save');
+form.submitOn(async function(data,fdata){
+  await app.alert({data,fdata});
+});
 
+
+app.title('Table Test');
+let table=app.table();
+table.header('ID','Title','Content','Action');
+for(let d of data){
+  table.row.apply(table,[...Object.values(d),'Action']);
+}
 app.hero('title','description').clickOn(function(){
   this.card.remove();
 });
