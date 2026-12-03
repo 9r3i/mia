@@ -1,15 +1,23 @@
 /* Base reset and root font size (1rem = 16px by default) */
-@font-face{
-  font-family:'Roboto';
-  src:url('files/font/robotolight.ttf');
-}
-
 *,
 *::before,
 *::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+  -webkit-box-sizing:border-box;
+  -moz-box-sizing:border-box;
+  -o-box-sizing:border-box;
+  box-sizing:border-box;
+  font-family:'Roboto',Roboto;
+  -webkit-user-select:none;
+  -moz-user-select:none;
+  -o-user-select:none;
+  -ms-user-select:none;
+  user-select:none;
+  outline:none;
+  -webkit-text-size-adjust:none;
+  text-size-adjust:none;
+  margin:0px;
+  padding:0px;
+  padding:0px;
 }
 
 html {
@@ -28,6 +36,18 @@ body {
   display: flex;
   justify-content: center;
   min-height: 100vh;
+}
+
+pre{
+  font-family:consolas,monospace;
+  font-size:0.6rem;
+  white-space:pre-wrap;
+  background:linear-gradient(#fff 0%,#fed 100%);
+  word-break:break-all;
+  padding:0.5rem;
+  border:0.01rem solid #999;
+  border-left:0.5rem solid #d95;
+  text-align:left;
 }
 
 /* Mobile App Container */
@@ -71,6 +91,9 @@ body {
   justify-content: center;
   font-size: 0.875rem;
   font-weight: 600;
+  overflow:hidden;
+  background-size:cover;
+  background-position:center;
 }
 
 /* Scrollable Main Content (extra bottom padding clears the fixed nav) */
@@ -662,11 +685,11 @@ textarea.form-control {
 }
 
 .app-loader-fadeout {
-  animation: loaderFadeOut 0.65s cubic-bezier(0.22, 1, 0.36, 1) 1.2s forwards;
+  animation: loaderFadeOut 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards;
 }
 
 .app-loader-fadeout .loader-content {
-  animation: loaderContentSlide 0.55s cubic-bezier(0.22, 1, 0.36, 1) 1.15s forwards;
+  animation: loaderContentSlide 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
 }
 
 .loader-content {

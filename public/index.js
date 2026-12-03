@@ -226,6 +226,7 @@ function fileContent(appname='start'){
       'js/space.js',
     ],
     mapp:[
+      'css/robotolight.css',
       'css/app.css',
       'js/app.html.js',
       'js/app.js',

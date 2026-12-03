@@ -1,22 +1,435 @@
 /* App - started at december 2nd 2026 */
 class App{
+/* constructor */
+constructor(){
+  this.ui=null;
+}
 /*  */
 /*  */
 /*  */
-
-/*  */
-
-/*  */
-basicUI(){
-  let ctoggle=this.div('input',{type:'checkbox',id:'confirm-modal-toggle','class':'modal-toggle'}),
-  dtoggle=this.div('input',{type:'checkbox',id:'danger-modal-toggle','class':'modal-toggle'}),
-  main=this.div('div',{'class':'app-shell'},[
-    ctoggle,dtoggle,
-  ]);
+/* hero card */
+hero(title='',desc=''){
+  let div=this.div,
+  h2=div('h2').text(title),
+  span=div('span').text(desc),
+  confirm=div('button',{'class':'btn btn-confirm-light',type:'button'}).text('Confirm'),
+  actions=div('div',{'class':'hero-actions'},[confirm]),
+  card=div('article',{'class':'hero-card'},[h2,span,actions]);
+  if(this.ui){card.appendTo(this.ui.main);}
+  confirm.card=card;
+  return confirm;
+}
+/* card */
+card(title='',desc='',status=''){
+  let div=this.div,
+  h3=div('h3').text(title),
+  p=div('p').text(desc),
+  info=div('div',{'class':'card-info'},[h3,p]),
+  badge=div('span',{'class':'badge'}).text(status),
+  top=div('div',{'class':'card-top'},[info,badge]),
+  decline=div('button',{'class':'btn btn-outline',type:'button'}).text('Decline'),
+  confirm=div('button',{'class':'btn btn-confirm',type:'button'}).text('Confirm'),
+  actions=div('div',{'class':'card-actions'},[decline,confirm]),
+  card=div('article',{'class':'card'},[top,actions]);
+  if(this.ui){card.appendTo(this.ui.main);}
+  decline.card=card;
+  decline.clickOn(async function(){
+    this.card.remove();
+  });
+  return confirm;
+}
+/* section title */
+sectionTitle(text){
+  let h2=this.div('h2',{'class':'section-title'}).text(text);
+  if(this.ui){h2.appendTo(this.ui.main);}
+  return h2;
+}
+/* table */
+table(){
+  let div=this.div,
+  thead=div('thead'),
+  tbody=div('tbody'),
+  table=div('table',{'class':'data-table'},[thead,tbody]),
+  wrapper=div('div',{'class':'table-wrapper'},[table]),
+  card=div('div',{'class':'table-card'},[wrapper]);
+  table.head=thead;
+  table.body=tbody;
+  table.rowHead=function(){
+    let tr=div('tr');
+    for(let arg of arguments){
+      let th=div('th').append(arg);
+      tr.append(th);
+    }
+    tr.appendTo(this.head);
+    return tr;
+  };
+  table.row=function(){
+    let tr=div('tr');
+    for(let arg of arguments){
+      let td=div('td').append(arg);
+      tr.append(td);
+    }
+    tr.appendTo(this.body);
+    return tr;
+  };
+  if(this.ui){card.appendTo(this.ui.main);}
+  return table;
+}
+/* form */
+form(){
+  let div=this.div,
+  main=div('form',{'class':'form-card','action':'#','method':'post'});
+  main.input=function(name='',value='',label='',type='text',required=false){
+    let input=div('input',{
+      name:name,
+      value:value,
+      id:name,
+      placeholder:label+'...',
+      class:'form-control',
+      type:type,
+    }),
+    title=div('label',{'for':name}).text(label),
+    group=div('div',{'class':'form-group'},[title,input]);
+    if(required){input.required=true;}
+    group.appendTo(this);
+    return input;
+  };
+  main.textarea=function(name='',value='',label='',required=false){
+    let textarea=div('textarea',{
+      name:name,
+      id:name,
+      placeholder:label+'...',
+      class:'form-control',
+      row:'3',
+    }).content(value),
+    title=div('label',{'for':name}).text(label),
+    group=div('div',{'class':'form-group'},[title,textarea]);
+    if(required){textarea.required=true;}
+    group.appendTo(this);
+    return textarea;
+  };
+  main.select=function(name='',value='',label='',options={},required=false){
+    let select=div('select',{
+      name:name,
+      id:name,
+      class:'form-control',
+    }),
+    title=div('label',{'for':name}).text(label),
+    group=div('div',{'class':'form-group'},[title,select]);
+    if(required){select.required=true;}
+    group.appendTo(this);
+    let os=/^[aiueo]/i.test(label[0])?'n':'',
+    opt=div('option',{value:'',disabled:true}).content('Select a'+os+' '+label).appendTo(select);
+    if(value==''){opt.selected='selected';}
+    for(let key in options){
+      let option=options[key];
+      opt=div('option',{value:key}).content(option).appendTo(select);
+      if(value==key){opt.selected='selected';}
+    }
+    return select;
+  };
+  main.checkbox=function(name='',values=[],label=''){
+    let legend=div('legend',{'class':'group-label'}).text(label),
+    stack=div('div',{'class':'choice-stack'}),
+    group=div('fieldset',{
+      'class':'form-group fieldset-reset',
+    },[legend,stack]);
+    for(let val of values){
+      let opt=div('input',{
+        value:val.value,
+        name:name,
+        type:'checkbox',
+        class:'choice-input',
+      }),
+      span=div('span').text(val.text),
+      each=div('label',{'class':'choice-check'},[opt,span]);
+      if(val.checked){opt.checked=true;}
+      each.appendTo(stack);
+    }
+    group.appendTo(this);
+    return group;
+  };
+  main.radio=function(name='',values=[],label=''){
+    let legend=div('legend',{'class':'group-label'}).text(label),
+    stack=div('div',{'class':'choice-row'}),
+    group=div('fieldset',{
+      'class':'form-group fieldset-reset',
+    },[legend,stack]);
+    for(let val of values){
+      let opt=div('input',{
+        value:val.value,
+        name:name,
+        type:'radio',
+        class:'choice-input',
+      }),
+      span=div('span').text(val.text),
+      each=div('label',{'class':'choice-pill'},[opt,span]);
+      if(val.checked){opt.checked=true;}
+      each.appendTo(stack);
+    }
+    group.appendTo(this);
+    return group;
+  };
+  main.button=function(text=''){
+    let reset=div('button',{'class':'btn btn-outline',type:'reset'}).text('Reset'),
+    confirm=div('button',{'class':'btn btn-confirm',type:'submit'}).text(text),
+    btns=div('div',{'class':'card-actions'},[reset,submit]);
+    btns.appendTo(this);
+    return confirm;
+  };
+  main.datetime=function(date,time,label=''){
+    let dt=(new Date).toISOString().split('T');
+    date=date||dt[0];
+    time=time||dt[1].substr(0,5);
+    let title=div('label',{'for':'date-time'}).text(label),
+    idate=div('input',{
+      type:'date',
+      name:'date',
+      class:'form-control',
+      value:date,
+    }),
+    itime=div('input',{
+      type:'time',
+      name:'time',
+      class:'form-control',
+      value:time,
+    }),
+    card=div('div',{'class':'card-actions'},[idate,itime]),
+    group=div('div',{'class':'form-group'},[title,card]);
+    group.appendTo(this);
+    return {
+      date:idate,
+      time:itime,
+    };
+  };
+  if(this.ui){main.appendTo(this.ui.main);}
   return main;
 }
+/* loader */
+loader(){
+  if(!this.ui){return;}
+  let el=this.ui.loader,
+  cname='app-loader-fadeout';
+  if(el.classList.contains(cname)){
+    el.classList.remove(cname);
+  }
+  el.dataset.cname=cname;
+  el.remove=function(){
+    this.classList.add(this.dataset.cname);
+  };
+  return el;
+}
+/* alert */
+async alert(text=''){
+  let pre=this.div('pre').content(JSON.stringify(text,null,2));
+  text=typeof text==='string'?text:pre;
+  let res=await this.confirm('Alert',pre,false);
+  await this.sleep(100);
+  return res;
+}
+/* confirm */
+confirm(title,desc,danger=true){
+  return new Promise(resolve=>{
+    return this.confirmCB(title,desc,resolve,danger);
+  });
+}
+/* confirmCB */
+confirmCB(title,desc,cb,danger=true){
+  cb=typeof cb==='function'?cb:function(){};
+  if(!this.ui){return cb(false);}
+  let key=danger?'danger':'confirm',
+  dialog=this.ui.dialog[key];
+  if(typeof desc==='string'){
+    dialog.desc.text(desc);
+  }else if(typeof desc==='object'&&desc!==null
+    &&typeof desc.appendTo==='function'){
+    dialog.desc.innerHTML='';
+    dialog.desc.append(desc);
+  }else{
+    dialog.desc.text('');
+  }
+  dialog.title.text(title||(danger?'Confirm':'Alert'));
+  dialog.toggle.checked=true;
+  dialog.cancel.clickOn(function(){return cb(false);});
+  dialog.bg.clickOn(function(){return cb(false);});
+  dialog.ok.clickOn(function(){return cb(true);});
+}
+/* basic ui */
+basicUI(){
+  let div=this.div,
+  ctoggle=div('input',{type:'checkbox',id:'confirm-modal-toggle','class':'modal-toggle'}),
+  dtoggle=div('input',{type:'checkbox',id:'danger-modal-toggle','class':'modal-toggle'}),
+  loader=div('div',{
+    'class':'app-loader app-loader-fadeout',
+    'role':'status',
+    'aria-live':'polite',
+  },[
+    div('div',{'class':'loader-content'},[
+      div('div',{'class':'loader-ring'},[
+        div('div',{'class':'loader-core'}),
+      ]),
+      div('span',{'class':'loader-text'}).text('Loading...'),
+    ]),
+  ]),
+  title=div('h1').text('9r3i\\mia\\app'),
+  avatar=div('div',{'class':'avatar'}),
+  header=div('header',{'class':'app-header'},[title,avatar]),
+  main=div('main',{'class':'app-content'}),
+  navs={
+    home:div('button',{'class':'nav-btn',type:'button'}).html(this.svg('home')),
+    apps:div('button',{'class':'nav-btn',type:'button'}).html(this.svg('apps')),
+    add:div('button',{'class':'nav-btn-primary',type:'button','aria-label':'Add New'}).html(this.svg('add')),
+    settings:div('button',{'class':'nav-btn',type:'button'}).html(this.svg('settings')),
+    profile:div('button',{'class':'nav-btn',type:'button'}).html(this.svg('profile')),
+  },
+  nav=div('nav',{'class':'bottom-nav','aria-label':'Primary Navigation'},[...Object.values(navs)]),
+  dialog={
+    confirm:{
+      toggle:ctoggle,
+      title:div('h1',{'class':'modal-title',id:'confirm-modal-title'}),
+      desc:div('p',{'class':'modal-desc',id:'confirm-modal-desc'}),
+      cancel:div('label',{'class':'btn btn-outline','for':'confirm-modal-toggle'}),
+      ok:div('label',{'class':'btn btn-confirm','for':'confirm-modal-toggle'}),
+      bg:div('label',{'class':'modal-backdrop','for':'confirm-modal-toggle','aria-label':'Close modal'}),
+    },
+    danger:{
+      toggle:dtoggle,
+      title:div('h1',{'class':'modal-title',id:'danger-modal-title'}),
+      desc:div('p',{'class':'modal-desc',id:'danger-modal-desc'}),
+      cancel:div('label',{'class':'btn btn-outline','for':'danger-modal-toggle'}),
+      ok:div('label',{'class':'btn btn-danger','for':'danger-modal-toggle'}),
+      bg:div('label',{'class':'modal-backdrop','for':'danger-modal-toggle','aria-label':'Close modal'}),
+    },
+  },
+  dialogConfirm=div('div',{
+    'class':'modal-layer modal-confirm-layer',
+    'role':'dialog',
+    'aria-modal':'true',
+    'aria-labelledby':'modal-title',
+  },[
+    dialog.confirm.bg,
+    div('div',{'class':'modal-box'},[
+      div('div',{'class':'modal-icon'}).html(this.svg('confirm')),
+      dialog.confirm.title,dialog.confirm.desc,
+      div('div',{'class':'modal-actions'},[
+        dialog.confirm.cancel,dialog.confirm.ok,
+      ]),
+    ]),
+  ]),
+  dialogDanger=div('div',{
+    'class':'modal-layer modal-danger-layer',
+    role:'dialog',
+    'aria-modal':'true',
+    'aria-labelledby':'modal-title',
+  },[
+    dialog.danger.bg,
+    div('div',{'class':'modal-box'},[
+      div('div',{'class':'modal-icon modal-icon-danger'}).html(this.svg('danger')),
+      dialog.danger.title,dialog.danger.desc,
+      div('div',{'class':'modal-actions'},[
+        dialog.danger.cancel,dialog.danger.ok,
+      ]),
+    ]),
+  ]),
+  temp=div('div',{'class':''}),
+  shell=div('div',{'class':'app-shell'},[
+    ctoggle,dtoggle,loader,header,main,nav,dialogConfirm,dialogDanger,
+  ]);
+  dialog.confirm.ok.text('OK');
+  dialog.confirm.cancel.text('Cancel');
+  dialog.danger.ok.text('Yes');
+  dialog.danger.cancel.text('No');
+  this.ui={
+    ctoggle,dtoggle,loader,
+    header,main,nav,
+    dialogConfirm,dialogDanger,
+    navs,dialog,avatar,title,
+  };
+  return shell;
+}
+/* svg tag -- standalone */
+svg(tag=''){
+  let tags={
+    danger:`<svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6" /><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" /><path d="M10 11v6" /><path d="M14 11v6" /><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" /></svg>`,
+    confirm:`<svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" /></svg>`,
+    home:`<svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /><polyline points="9 22 9 12 15 12 15 22" /></svg><span>Home</span>`,
+    apps:`<svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" /></svg><span>Apps</span>`,
+    settings:`<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" /></svg><span>Settings</span>`,
+    profile:`<svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" /></svg><span>Profile</span>`,
+    add:`<svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" /></svg>`,
+  };
+  return tags.hasOwnProperty(tag)?tags[tag]:'';
+}
+/* sleep -- standalone */
+sleep(ms){
+  return new Promise(resolve=>{
+    setTimeout(resolve,ms);
+  });
+}
+/* html pre dom -- standalone */
+pro(){
+  let res=[];
+  for(let s of arguments){
+    res.push(typeof s==='string'?s:JSON.stringify(s,null,4));
+  }
+  let id='pro-'+(new Date).toISOString().substr(0,10),
+  old=document.getElementById(id),
+  el=old||document.createElement('pre'),
+  closer=document.createElement('div');
+  document.body.append(el);
+  el.id=id;
+  el.innerText=res.join(' -- ');
+  el.style.border='0px none';
+  el.style.padding='5px';
+  el.style.margin='0px';
+  el.style.color='#555';
+  el.style.backgroundColor='#eed';
+  el.style.whiteSpace='pre-wrap';
+  el.style.wordBreak='break-all';
+  el.style.fontSize='13px';
+  el.style.position='fixed';
+  el.style.zIndex='99999';
+  el.style.width='100vw';
+  el.style.height='100vh';
+  el.style.top='0px';
+  el.style.left='0px';
+  el.style.right='0px';
+  el.style.bottom='0px';
+  if(!el.closer){
+    closer.innerHTML='+';
+    closer.style.position='absolute';
+    closer.style.bottom='10px';
+    closer.style.right='10px';
+    closer.style.transform='rotate(45deg)';
+    closer.style.backgroundColor='#b33';
+    closer.style.color='#ddd';
+    closer.style.fontSize='20px';
+    closer.style.fontWeight='bold';
+    closer.style.borderRadius='20px';
+    closer.style.width='20px';
+    closer.style.height='20px';
+    closer.style.padding='1px 0px'
+    closer.style.lineHeight='20px';
+    closer.style.textAlign='center';
+    closer.onclick=function(){
+      this.parentNode.remove();
+    };
+    el.append(closer);
+    el.closer=closer;
+  }
+  return el;
+}
+/* element selector -- standalone */
+doc(tagname='body',all=false){
+  if(tagname=='body'){return document.body;}
+  if(tagname=='head'){return document.head;}
+  if(tagname=='html'){return document.documentElement;}
+  return all
+    ?document.querySelectorAll(tagname)
+    :document.querySelector(tagname);
+}
 /* element creator -- standalone */
-static div(name='div',attr={},children=[]){
+div(name='div',attr={},children=[]){
   name=typeof name==='string'?name.toLowerCase():'div';
   attr=typeof attr==='object'&&attr!==null?attr:{};
   children=Array.isArray(children)?children:[];
@@ -65,4 +478,5 @@ static div(name='div',attr={},children=[]){
   return main;
 }
 }
+
 
