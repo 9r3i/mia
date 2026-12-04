@@ -18,8 +18,10 @@ sleep=ui.sleep,
 basicUI=ui.basicUI();
 doc('html').dataset.size='22';
 doc('html').lang='en-US';
-/* add */
-this.add=async function(query){
+/* --------------- extended path --------------- */
+
+/* --------------- add --------------- */
+this.add=async function(path,query){
   ui.title('Form Test');
   let form=ui.form();
   form.input('title','','Title','text',true);
@@ -49,18 +51,64 @@ this.add=async function(query){
   });
 };
 /* home */
-this.home=async function(query){
+this.home=async function(path,query){
   ui.title('Home');
-  ui.card('title','description','status');
-  ui.card('title','description','status');
-  ui.card('title','description','status');
+  ui.card('title 1','description','status');
+  ui.card('title 2','description','status');
+  ui.card('title 3','description','status');
+  let tdata=[
+    {id:1,title:'title',content:'description'},
+    {id:2,title:'title',content:'description'},
+    {id:3,title:'title',content:'description'},
+    {id:4,title:'title',content:'description yang agak panjang'},
+    {id:5,title:'title',content:'description'},
+    {id:6,title:'title',content:'description'},
+    {id:7,title:'title',content:'description'},
+    {id:8,title:'title',content:'description'},
+    {id:9,title:'title',content:'description'},
+    {id:10,title:'title',content:'description'},
+    {id:11,title:'title',content:'description'},
+    {id:12,title:'title',content:'description'},
+    {id:13,title:'title',content:'description'},
+    {id:14,title:'title',content:'description'},
+    {id:15,title:'title',content:'description'},
+    {id:16,title:'title',content:'description'},
+  ];
+  ui.log({status:true},tdata);
 };
 /* apps */
-this.apps=async function(query){
-  ui.title('Apps');
+this.apps=async function(path,query){
+  let tdata=[
+    {id:1,title:'title',content:'description'},
+    {id:2,title:'title',content:'description'},
+    {id:3,title:'title',content:'description'},
+    {id:4,title:'title',content:'description yang agak panjang'},
+    {id:5,title:'title',content:'description'},
+    {id:6,title:'title',content:'description'},
+    {id:7,title:'title',content:'description'},
+    {id:8,title:'title',content:'description'},
+    {id:9,title:'title',content:'description'},
+    {id:10,title:'title',content:'description'},
+    {id:11,title:'title',content:'description'},
+    {id:12,title:'title',content:'description'},
+    {id:13,title:'title',content:'description'},
+    {id:14,title:'title',content:'description'},
+    {id:15,title:'title',content:'description'},
+    {id:16,title:'title',content:'description'},
+  ];
+  ui.title('Table Test');
+  let table=ui.table();
+  table.header('ID','Title','Content','Action');
+  for(let d of tdata){
+    //let btn=table.status('Pending','pending');
+    //let btn=table.status('Failed','failed');
+    //let btn=table.status('Done','done');
+    let btn=table.button('Edit','edit');
+    table.row.apply(table,[...Object.values(d),btn]);
+  }
 };
 /* settings */
-this.settings=async function(query){
+this.settings=async function(path,query){
   ui.title('Settings');
   /* font size */
   let form=ui.form(),
@@ -79,7 +127,7 @@ this.settings=async function(query){
   /*  */
 };
 /* profile */
-this.profile=async function(query){
+this.profile=async function(path,query){
   ui.title('Profile');
   let button=ui.hero('Welcome',FBUSER.displayName);
   button.text('Logout');
@@ -139,8 +187,12 @@ this.init=async function(){
 };
 /* callback */
 this.route=async function(){
-  let query=location.hash.substr(1).split('?')[0].split('/'),
-  uikey=query[0]==''?'home':query[0],
+  let hurl=location.hash.substr(1).split('?'),
+  path=hurl[0].split('/'),
+  searchString=hurl.length>1?hurl[1]:'',
+  searchQuery=new URLSearchParams(searchString),
+  hQuery=Object.fromEntries(searchQuery),
+  uikey=path[0]==''?'home':path[0],
   navButton=ui.ui.navs.hasOwnProperty(uikey)
     ?ui.ui.navs[uikey]:null;
   doc().innerHTML='';
@@ -160,7 +212,7 @@ this.route=async function(){
       ui.hero(uikey,text).clickOn(function(){this.card.remove();});
       return;
     }
-    return await this[uikey](query.slice(1));
+    return await this[uikey](path.slice(1),hQuery);
   }else{
     let button=ui.google();
     button.appendTo(doc());
@@ -213,52 +265,6 @@ this.onFunctionReadyCB=function(fn,cb,i=0){
 this.secret=function(){
   return 'eyJhcGlLZXkiOiJBSXphU3lDa1J0ODRIVGkyS1MwOFA0S1B3UV9qcVVlQXRQeHYyY00iLCJhdXRoRG9tYWluIjoibWFzamlkLTIwMjUuZmlyZWJhc2VhcHAuY29tIiwiZGF0YWJhc2VVUkwiOiJodHRwczovL21hc2ppZC0yMDI1LWRlZmF1bHQtcnRkYi5hc2lhLXNvdXRoZWFzdDEuZmlyZWJhc2VkYXRhYmFzZS5hcHAiLCJwcm9qZWN0SWQiOiJtYXNqaWQtMjAyNSIsInN0b3JhZ2VCdWNrZXQiOiJtYXNqaWQtMjAyNS5maXJlYmFzZXN0b3JhZ2UuYXBwIiwibWVzc2FnaW5nU2VuZGVySWQiOiI0MjM5Nzg1NTAxOTEiLCJhcHBJZCI6IjE6NDIzOTc4NTUwMTkxOndlYjo0Mzg5MGZmZDk1YmVjMDMyMjJhNTVhIiwibWVhc3VyZW1lbnRJZCI6IkctNDFYM0o3UkdFUCJ9';
 };
-}
+};
 
-
-/* ====================================================== */
-/* */
-
-(async function(){
-
-
-
-/**
-//*/
-
-/**
-let tdata=[
-  {id:1,title:'title',content:'description'},
-  {id:2,title:'title',content:'description'},
-  {id:3,title:'title',content:'description'},
-  {id:4,title:'title',content:'description'},
-  {id:5,title:'title',content:'description'},
-  {id:6,title:'title',content:'description'},
-  {id:7,title:'title',content:'description'},
-  {id:8,title:'title',content:'description'},
-  {id:9,title:'title',content:'description'},
-  {id:10,title:'title',content:'description'},
-  {id:11,title:'title',content:'description'},
-  {id:12,title:'title',content:'description'},
-  {id:13,title:'title',content:'description'},
-  {id:14,title:'title',content:'description'},
-  {id:15,title:'title',content:'description'},
-  {id:16,title:'title',content:'description'},
-];
-ui.title('Table Test');
-let table=ui.table();
-table.header('ID','Title','Content','Action');
-for(let d of tdata){
-  //let btn=table.status('Pending','pending');
-  //let btn=table.status('Failed','failed');
-  //let btn=table.status('Done','done');
-  let btn=table.button('Edit','edit');
-  table.row.apply(table,[...Object.values(d),btn]);
-}
-div('div',{style:'clear:both;'}).appendTo(ui.ui.main);
-//*/
-
-
-
-})();
 

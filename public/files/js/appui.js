@@ -387,6 +387,17 @@ svg(tag=''){
   };
   return tags.hasOwnProperty(tag)?tags[tag]:'';
 }
+/* log -- standalone */
+log(){
+  let res=[],
+  pre=this.div('pre');
+  for(let s of arguments){
+    res.push(typeof s==='string'?s:JSON.stringify(s,null,4));
+  }
+  pre.content(res.join('\r\n---\r\n'));
+  if(this.ui){pre.appendTo(this.ui.main);}
+  return pre;
+}
 /* sleep -- standalone */
 sleep(ms){
   return new Promise(resolve=>{
