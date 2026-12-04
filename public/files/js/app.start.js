@@ -6,7 +6,6 @@ const FBUSER={
   displayName:null,
   photoURL:null,
 };
-(new AppStart).init();
 /* AppStart -- started december 4th 2026 */
 function AppStart(){
 this.version='1.0.0';
@@ -21,19 +20,44 @@ doc('html').dataset.size='22';
 doc('html').lang='en-US';
 /* add */
 this.add=async function(query){
-  ui.title('Add');
+  ui.title('Form Test');
+  let form=ui.form();
+  form.input('title','','Title','text',true);
+  form.textarea('content','','Description',true);
+  form.datetime(null,null,'Date & Time');
+  form.select('option',null,'Option',{
+    low:'Lower than before',
+    normal:'As usual',
+    high:'Higher than before',
+  });
+  form.radio('radio',[
+    {value:'1',text:'One',checked:false},
+    {value:'2',text:'Two',checked:false},
+    {value:'3',text:'Three',checked:true},
+    {value:'4',text:'Four',checked:false},
+  ],'Radio Check');
+  form.checkbox('check',[
+    {value:'1',text:'Hiji',checked:false},
+    {value:'2',text:'Dua',checked:false},
+    {value:'3',text:'Tilu',checked:true},
+    {value:'4',text:'Opat',checked:false},
+    {value:'5',text:'Lima',checked:false},
+  ],'Check Box');
+  form.button('Save');
+  form.submitOn(async function(data,fdata){
+    await ui.alert({data,fdata});
+  });
 };
 /* home */
 this.home=async function(query){
   ui.title('Home');
+  ui.card('title','description','status');
+  ui.card('title','description','status');
+  ui.card('title','description','status');
 };
 /* apps */
 this.apps=async function(query){
   ui.title('Apps');
-  let loader=ui.loader();
-  loader.clickOn(function(){
-    this.remove();
-  });
 };
 /* settings */
 this.settings=async function(query){
@@ -197,58 +221,9 @@ this.secret=function(){
 
 (async function(){
 
-//pro({test:'mantap',app});
-//await ui.alert({test:'mantap',type:typeof doc()});
-//let el=div();await ui.alert(typeof el.tag);
-
-//ui.hero('title','description').clickOn(function(){this.card.remove();});
 
 
 /**
-ui.ui.title.text('Login');
-ui.ui.nav.style.visibility='hidden';
-ui.ui.avatar.style.visibility='hidden';
-let login=ui.form();
-login.input('email','','Email','email',true);
-login.input('password','','Password','password',true);
-login.checkbox('remember',[
-  {value:'true',text:'Remember me',checked:false},
-],'');
-login.button('Login');
-login.submitOn(async function(data,fdata){
-  await ui.alert({data,fdata});
-});
-//*/
-
-
-/**
-ui.title('Form Test');
-let form=ui.form();
-form.input('title','','Title','text',true);
-form.textarea('content','','Description',true);
-form.datetime(null,null,'Date & Time');
-form.select('option',null,'Option',{
-  low:'Lower than before',
-  normal:'As usual',
-  high:'Higher than before',
-});
-form.radio('radio',[
-  {value:'1',text:'One',checked:false},
-  {value:'2',text:'Two',checked:false},
-  {value:'3',text:'Three',checked:true},
-  {value:'4',text:'Four',checked:false},
-],'Radio Check');
-form.checkbox('check',[
-  {value:'1',text:'Hiji',checked:false},
-  {value:'2',text:'Dua',checked:false},
-  {value:'3',text:'Tilu',checked:true},
-  {value:'4',text:'Opat',checked:false},
-  {value:'5',text:'Lima',checked:false},
-],'Check Box');
-form.button('Save');
-form.submitOn(async function(data,fdata){
-  await ui.alert({data,fdata});
-});
 //*/
 
 /**
@@ -283,12 +258,6 @@ for(let d of tdata){
 div('div',{style:'clear:both;'}).appendTo(ui.ui.main);
 //*/
 
-/**
-ui.title('Card Test');
-ui.card('title','description','status');
-ui.card('title','description','status');
-ui.card('title','description','status');
-//*/
 
 
 })();

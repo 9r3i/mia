@@ -4,10 +4,6 @@ class AppUI{
 constructor(){
   this.ui=null;
 }
-/*  */
-
-/*  */
-
 /* button -- login with google */
 google(){
   let button=this.div('button',{type:'button','class':'google-login-btn'}).html(this.svg('google'));

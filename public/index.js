@@ -148,7 +148,7 @@ const GLOBALS={
     }
     if(starter.type=='class'){
       let obj=new window[starter.name](
-        starter.param,
+        starter.hasOwnProperty('param')?starter.param:null,
         starter.hasOwnProperty('param2')?starter.param2:null,
         starter.hasOwnProperty('param3')?starter.param3:null,
         starter.hasOwnProperty('param4')?starter.param4:null,
@@ -167,7 +167,7 @@ const GLOBALS={
     }
     if(starter.type=='function'){
       return window[starter.name](
-        starter.param,
+        starter.hasOwnProperty('param')?starter.param:null,
         starter.hasOwnProperty('param2')?starter.param2:null,
         starter.hasOwnProperty('param3')?starter.param3:null,
         starter.hasOwnProperty('param4')?starter.param4:null,
@@ -397,6 +397,12 @@ function fileContent(appname='start'){
       name:'start',
       param:null,
     },
+    mapp:{
+      type:'class',
+      name:'AppStart',
+      param:null,
+      init:'init',
+    },
   },
   logos={
     fblog:'image/cleanjelly.png',
@@ -451,6 +457,8 @@ function metaContent(){
   meta3.setAttribute('http-equiv','X-UA-Compatible');
   meta3.content='IE=edge,chrome=1';
   document.head.append(meta3);
+  /* html data-size */
+  document.documentElement.dataset.size=22;
   /* set title */
   setTitle();
 }
@@ -624,7 +632,7 @@ body{margin:0rem;}
 }
 
 `
-<!DOCTYPE html><html lang="en-US" dir="ltr"><head>
+<!DOCTYPE html><html lang="en-US" dir="ltr" data-size="22"><head>
   <meta http-equiv="content-type" content="text/html;charset=utf-8" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
