@@ -62,10 +62,10 @@ const GLOBALS={
   metaContent();
   /* get hostname setup hosts */
   let ptrn=/^localhost|127\.0\.0\.1$/,
-  isLocal=location.hostname.match(ptrn)?true:false,
+  isLocal=ptrn.test(location.hostname),
   theHost=[location.hostname,location.port].join(':'),
   hosts=[
-    'http://'+theHost+'/', // --> 0
+    location.protocol+'//'+theHost+'/', // --> 0
     'https://9r3i.github.io/mia/public/', // --> 1
     'https://raw.githubusercontent.com/9r3i/mia/master/public/', // --> 2
     'https://rawfo.vercel.app/9r3i/mia/master/public/', // --> 3
@@ -228,8 +228,8 @@ function fileContent(appname='start'){
     mapp:[
       'css/robotolight.css',
       'css/app.css',
-      'js/mia.js',
-      'js/app.js',
+      'js/firebase.module.js',
+      'js/appui.js',
       'js/app.start.js',
     ],
     start:[

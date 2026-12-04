@@ -801,3 +801,38 @@ textarea.form-control {
     pointer-events: none;
   }
 }
+
+.google-login-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.6rem 1rem;
+  background-color: #ffffff;
+  color: #1f1f1f;
+  border: 0.01rem solid #dadce0;
+  border-radius: 0.3rem;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s ease, box-shadow 0.15s ease;
+  height:2.5rem;
+  margin-top:30vh;
+}
+
+.google-login-btn:hover {
+  background-color: #f8f9fa;
+  box-shadow: 0 0.1rem 0.2rem rgba(0, 0, 0, 0.1);
+}
+
+.google-login-btn:active {
+  background-color: #f1f3f4;
+}
+
+.google-icon {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+}
+
+
