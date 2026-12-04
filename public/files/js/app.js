@@ -14,7 +14,7 @@ hero(title='',desc=''){
   span=div('span').text(desc),
   confirm=div('button',{'class':'btn btn-confirm-light',type:'button'}).text('Confirm'),
   actions=div('div',{'class':'hero-actions'},[confirm]),
-  card=div('article',{'class':'hero-card'},[h2,span,actions]);
+  card=div('section',{'class':'hero-card'},[h2,span,actions]);
   if(this.ui){card.appendTo(this.ui.main);}
   confirm.card=card;
   return confirm;
@@ -74,6 +74,12 @@ table(){
     }
     tr.appendTo(this.tbody);
     return tr;
+  };
+  table.button=function(text='',cname='confirm'){
+    return div('button',{type:'button','class':'btn-table btn-'+cname}).text(text);
+  };
+  table.status=function(text='',stat='done'){
+    return div('span',{'class':'status-'+stat}).text(text);
   };
   if(this.ui){card.appendTo(this.ui.main);}
   return table;
@@ -137,10 +143,11 @@ form(){
     group=div('fieldset',{
       'class':'form-group fieldset-reset',
     },[legend,stack]);
-    for(let val of values){
-      let opt=div('input',{
+    for(let key in values){
+      let val=values[key],
+      opt=div('input',{
         value:val.value,
-        name:name,
+        name:values.length>1?name+'['+key+']':name,
         type:'checkbox',
         class:'choice-input',
       }),
@@ -461,7 +468,7 @@ div(name='div',attr={},children=[]){
     main.append(child);
   }
   /* add object property and method */
-  main.attr=attr;
+  main.tag=name;
   main.html=function(html=''){
     this.innerHTML=html;
     return this;

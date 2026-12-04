@@ -8,28 +8,40 @@ sleep=app.sleep,
 ui=app.basicUI();
 doc('html').dataset.size='22';
 doc('html').lang='en-US';
-//doc().innerHTML=AppHTML.basicUI;
 doc().innerHTML='';
 doc().append(ui);
 app.ui.avatar.style.backgroundImage='url("files/upload/9r3i.jpg")';
 app.ui.title.text('MyApp');
+
 //pro({test:'mantap',app});
 //await app.alert({test:'mantap',type:typeof doc()});
-//await app.alert('{test:\'mantap\',type:typeof doc()}');
-let data=[
-  {id:1,title:'title',content:'description'},
-  {id:2,title:'title',content:'description'},
-  {id:3,title:'title',content:'description'},
-  {id:4,title:'title',content:'description'},
-  {id:5,title:'title',content:'description'},
-  {id:6,title:'title',content:'description'},
-  {id:7,title:'title',content:'description'},
-];
+//let el=div();await app.alert(typeof el.tag);
+
+//app.hero('title','description').clickOn(function(){this.card.remove();});
+
+app.ui.title.text('Login');
+app.ui.nav.style.visibility='hidden';
+app.ui.avatar.style.visibility='hidden';
+let login=app.form();
+login.input('email','','Email','email',true);
+login.input('password','','Password','password',true);
+login.checkbox('remember',[
+  {value:'true',text:'Remember me',checked:false},
+],'');
+login.button('Login');
+login.submitOn(async function(data,fdata){
+  let mp=new mia,
+  urlQuery=mp.buildQuery(data),
+  query=mp.parseQuery(urlQuery);
+  await app.alert({data,fdata,query,urlQuery,mp});
+});
+
+
+/**
 app.title('Form Test');
-let form=app.form(),
-post=data[2];
-form.input('title',post.title,'Title','text',true);
-form.textarea('content',post.content,'Description',true);
+let form=app.form();
+form.input('title','','Title','text',true);
+form.textarea('content','','Description',true);
 form.datetime(null,null,'Date & Time');
 form.select('option',null,'Option',{
   low:'Lower than before',
@@ -53,21 +65,46 @@ form.button('Save');
 form.submitOn(async function(data,fdata){
   await app.alert({data,fdata});
 });
+//*/
 
-
+/**
+let tdata=[
+  {id:1,title:'title',content:'description'},
+  {id:2,title:'title',content:'description'},
+  {id:3,title:'title',content:'description'},
+  {id:4,title:'title',content:'description'},
+  {id:5,title:'title',content:'description'},
+  {id:6,title:'title',content:'description'},
+  {id:7,title:'title',content:'description'},
+  {id:8,title:'title',content:'description'},
+  {id:9,title:'title',content:'description'},
+  {id:10,title:'title',content:'description'},
+  {id:11,title:'title',content:'description'},
+  {id:12,title:'title',content:'description'},
+  {id:13,title:'title',content:'description'},
+  {id:14,title:'title',content:'description'},
+  {id:15,title:'title',content:'description'},
+  {id:16,title:'title',content:'description'},
+];
 app.title('Table Test');
 let table=app.table();
 table.header('ID','Title','Content','Action');
-for(let d of data){
-  table.row.apply(table,[...Object.values(d),'Action']);
+for(let d of tdata){
+  //let btn=table.status('Pending','pending');
+  //let btn=table.status('Failed','failed');
+  //let btn=table.status('Done','done');
+  let btn=table.button('Edit','edit');
+  table.row.apply(table,[...Object.values(d),btn]);
 }
-app.hero('title','description').clickOn(function(){
-  this.card.remove();
-});
-app.card('title','description','status');
-app.card('title','description','status');
-app.card('title','description','status');
+div('div',{style:'clear:both;'}).appendTo(app.ui.main);
+//*/
 
+/**
+app.title('Card Test');
+app.card('title','description','status');
+app.card('title','description','status');
+app.card('title','description','status');
+//*/
 
 
 })();

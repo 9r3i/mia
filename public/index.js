@@ -228,7 +228,7 @@ function fileContent(appname='start'){
     mapp:[
       'css/robotolight.css',
       'css/app.css',
-      'js/app.html.js',
+      'js/mia.js',
       'js/app.js',
       'js/app.start.js',
     ],
@@ -432,7 +432,7 @@ function setTitle(text){
     title=document.createElement('title');
     document.head.append(title);
   }
-  title.innerText='9r3i\\mia\\app@firebase::'+text;
+  title.innerText='9r3i\\mia\\app::'+text;
 }
 /* meta content */
 function metaContent(){
