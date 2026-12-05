@@ -19,9 +19,12 @@ basicUI=ui.basicUI();
 doc('html').dataset.size='22';
 doc('html').lang='en-US';
 /* --------------- extended path --------------- */
-
+this.addPost=async function(query){
+  ui.title('Post Add');
+  
+};
 /* --------------- add --------------- */
-this.add=async function(path,query){
+this.add=async function(query){
   ui.title('Form Test');
   let form=ui.form();
   form.input('title','','Title','text',true);
@@ -51,11 +54,11 @@ this.add=async function(path,query){
   });
 };
 /* home */
-this.home=async function(path,query){
+this.home=async function(query){
   ui.title('Home');
-  ui.card('title 1','description','status');
-  ui.card('title 2','description','status');
-  ui.card('title 3','description','status');
+  //ui.card('title 1','description','status');
+  //ui.card('title 2','description','status');
+  //ui.card('title 3','description','status');
   let tdata=[
     {id:1,title:'title',content:'description'},
     {id:2,title:'title',content:'description'},
@@ -74,10 +77,11 @@ this.home=async function(path,query){
     {id:15,title:'title',content:'description'},
     {id:16,title:'title',content:'description'},
   ];
-  ui.log({status:true},tdata);
+  //ui.log({status:true},tdata);
+  div('a',{href:'#add/post'}).content('add path').appendTo(ui.ui.main);
 };
 /* apps */
-this.apps=async function(path,query){
+this.apps=async function(query){
   let tdata=[
     {id:1,title:'title',content:'description'},
     {id:2,title:'title',content:'description'},
@@ -108,7 +112,7 @@ this.apps=async function(path,query){
   }
 };
 /* settings */
-this.settings=async function(path,query){
+this.settings=async function(query){
   ui.title('Settings');
   /* font size */
   let form=ui.form(),
@@ -127,7 +131,7 @@ this.settings=async function(path,query){
   /*  */
 };
 /* profile */
-this.profile=async function(path,query){
+this.profile=async function(query){
   ui.title('Profile');
   let button=ui.hero('Welcome',FBUSER.displayName);
   button.text('Logout');
@@ -203,16 +207,24 @@ this.route=async function(){
       navs[i].classList.remove('active');
     }
     if(navButton){navButton.classList.add('active');}
-    let photoURL=FBUSER.photoURL; //'files/upload/9r3i.jpg';
+    let npath=path.slice(1).map(v=>{
+      return (v.length>0?v[0].toUpperCase():'_')
+        +(v.length>1?v.substr(1):'');
+    }).join(''),
+    navPath=uikey+npath,
+    photoURL=FBUSER.photoURL; //'files/upload/9r3i.jpg';
     ui.ui.avatar.style.backgroundImage='url("'+photoURL+'")';
-    ui.ui.title.text(this.title+(navButton?'\\'+uikey:''));
+    ui.ui.title.text(this.title+(navButton?'\\'+navPath:''));
     ui.ui.main.innerHTML='';
-    if(!navButton){
+    if(!navButton||typeof this[navPath]!=='function'){
       let text='Error: Page is not available.';
-      ui.hero(uikey,text).clickOn(function(){this.card.remove();});
+      ui.hero(uikey,text).clickOn(function(){
+        this.card.remove();
+        location.replace('#');
+      });
       return;
     }
-    return await this[uikey](path.slice(1),hQuery);
+    return await this[navPath](hQuery);
   }else{
     let button=ui.google();
     button.appendTo(doc());

@@ -184,7 +184,7 @@ body{margin:0rem auto;padding:0rem;}
 a{text-decoration:none;outline:none;color:#37b;}
 pre{white-space:pre-wrap;font-size:0.8rem;}
 .grid{display:grid;gap:0.5rem;grid-template-columns:repeat(3, 1fr);grid-auto-rows:calc(100vw / 4);margin:0rem;padding:1rem;}
-.each{margin:0rem;padding:0.5rem;border:0.01rem solid #ccc;overflow:hidden;background-size:cover;background-position:center;box-shadow:inset 0rem 5rem 5rem rgba(0, 0, 0, 0.5);}
+.each{margin:0rem;padding:0.5rem;border:0.01rem solid #ccc;overflow:hidden;background-size:cover;background-position:center;box-shadow:inset 0rem 5rem 5rem rgba(0, 0, 0, 0.5);border-radius:0.5rem;}
 .each a{font-size:1.2rem;}
 .each *{-webkit-text-stroke:0.3rem rgba(255,255,255,0.9);paint-order:stroke fill;}
 .main{padding:1rem;}

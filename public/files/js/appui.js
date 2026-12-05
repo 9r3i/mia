@@ -300,7 +300,7 @@ basicUI(){
   title=div('h1').text('9r3i\\mia\\app'),
   avatar=div('div',{'class':'avatar'}),
   header=div('header',{'class':'app-header'},[title,avatar]),
-  main=div('main',{'class':'app-content'}),
+  main=div('main',{'class':'app-content content'}),
   navs={
     home:div('button',{'class':'nav-btn',type:'button'}).html(this.svg('home')),
     apps:div('button',{'class':'nav-btn',type:'button'}).html(this.svg('apps')),
