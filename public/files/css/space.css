@@ -30,9 +30,19 @@ select:focus{
   outline:none;
 }
 
+@media(orientation:landscape){
+  html{
+    --size-factor:(0.00188323 * 100vh);
+  }
+}
+@media(orientation:portrait){
+  html{
+    --size-factor:(0.00188323 * 100vw);
+  }
+}
+
 /* html */
 html{
-  --size-factor:(0.00188323 * 100vw);
   font-size:calc(20 * var(--size-factor));
   margin:0rem;
   padding:0rem;

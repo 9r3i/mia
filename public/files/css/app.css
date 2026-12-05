@@ -19,8 +19,19 @@
   padding:0px;
 }
 
+@media (orientation: landscape) {
+  html {
+    --size-factor:(0.00188323 * 100vh);
+  }
+}
+
+@media (orientation: portrait) {
+  html {
+    --size-factor:(0.00188323 * 100vw);
+  }
+}
+
 html {
-  --size-factor:(0.00188323 * 100vw);
   font-size:calc(attr(data-size type(<integer>), 1) * var(--size-factor));
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   background-color: #e5e7eb;
