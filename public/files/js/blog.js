@@ -81,8 +81,12 @@ this.route=async function(){
     return;
   }
   let grid=document.createElement('div'),
+  tagline=document.createElement('h2'),
   i=this.data.length;
+  tagline.innerHTML='The sly eagle doesn\'t kill at whim';
+  tagline.classList.add('tagline');
   grid.classList.add('grid');
+  document.body.append(tagline);
   document.body.append(grid);
   while(i--){
     let post=this.data[i],
@@ -197,6 +201,7 @@ pre{white-space:pre-wrap;font-size:0.8rem;}
 .loader progress{position:absolute;margin-top:5rem;}
 .loader span{animation:bounce 1s infinite;animation-delay:calc(var(--char-index) * 0.05s);color:#15b;}
 @keyframes bounce{0%{font-size:2rem;opacity:0.3;}100%{font-size:3rem;opacity:1;}}
+.tagline{padding:0rem;margin:1rem 0rem 0rem;text-align:center;font-style:italic;color:#555;}
 `;
 };
 /* locode style */
