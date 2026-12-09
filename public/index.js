@@ -50,6 +50,7 @@ const GLOBALS={
     'space',
     'blog',
     'mapp',
+    'worker',
   ],
   loaded:{},
   loadedTotal:0,
@@ -338,6 +339,9 @@ function fileContent(appname='start'){
     ],
     test4:[
       'js/test4.js',
+    ],
+    worker:[
+      'js/worker.test.js',
     ],
   },
   starts={
