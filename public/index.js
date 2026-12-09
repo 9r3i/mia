@@ -457,8 +457,10 @@ function metaContent(){
   meta3.setAttribute('http-equiv','X-UA-Compatible');
   meta3.content='IE=edge,chrome=1';
   document.head.append(meta3);
-  /* html data-size */
+  /* html data-size, lang and direction */
   document.documentElement.dataset.size=22;
+  document.documentElement.lang='en-US';
+  document.documentElement.dir='ltr';
   /* set title */
   setTitle();
 }

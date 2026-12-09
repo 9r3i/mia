@@ -47,6 +47,7 @@ bash server.sh
 * mia:version (client) 1.9.1 (Browser)
 * firebase web sdk (client) 13.4.0
 * mia\space:version 1.0.0-1 (framework)
+* mia\appui:version 1.0.0-1 (mobile-ui)
 * starter v26.11.27.0515
 
 # Sample
