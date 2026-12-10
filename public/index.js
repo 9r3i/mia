@@ -51,6 +51,7 @@ const GLOBALS={
     'blog',
     'mapp',
     'worker',
+    'sse',
   ],
   loaded:{},
   loadedTotal:0,
@@ -342,6 +343,9 @@ function fileContent(appname='start'){
     ],
     worker:[
       'js/worker.test.js',
+    ],
+    sse:[
+      'js/sse.js',
     ],
   },
   starts={

@@ -35,7 +35,7 @@ module.exports=function(port=9301,host='127.0.0.1',root){
 this.production=false;
 /* the version code */
 Object.defineProperty(this,'versionCode',{
-  value:120,
+  value:130,
   writable:false,
 });
 /* the version */
@@ -69,7 +69,7 @@ this.start=function(){
 this.requestListener=async function(req,res){
   let parsed=this.parseURL(req.url),
   file=parsed.file.match(/\/$/)
-    ?parsed.file+'index.html':parsed.file,
+    ?parsed.file+'/index.html':parsed.file,
   accessed=await this.fs
     .access(this.root+file,this.fso.constants.F_OK)
     .then(e=>e?false:true)
@@ -79,6 +79,29 @@ this.requestListener=async function(req,res){
   this.headers(res);
   /* options request */
   if(req.method==='OPTIONS'){return;}
+  /* sse listener request */
+  if(req.method==='GET'&&parsed.query.hasOwnProperty('sse')){
+    res.setHeader('Content-Type','text/event-stream');
+    let length=0;
+    while(true){
+      let content=await this.fs.readFile(
+        this.root+'/files/text/sse.txt',
+      ).then(r=>r).catch(e=>'~'),
+      bytes=new Uint8Array(content),
+      decoder=new TextDecoder('utf-8'),
+      text=decoder.decode(bytes);
+      if(text.length!=length){
+        length=text.length;
+        let output='event: message\r\n'
+          +'data: '+JSON.stringify({
+            time:Date.now(),
+            text:text,
+          })+'\r\n\r\n';
+        res.write(output);
+      }
+    }
+    return;
+  }
 
   /* console report */
   console.log(
@@ -107,6 +130,16 @@ this.requestListener=async function(req,res){
     delete post.exec;
     console.log('post',post);
 
+    /* sse post request */
+    if(exec=='sse'&&key=='9r3i\\mia'
+      &&post.hasOwnProperty('text')){
+      await this.fs.writeFile(
+        this.root+'/files/text/sse.txt',
+        post.text,
+      );
+      result='ok';
+      isGood=true;
+    }
     /* login */
     if(exec=='login'&&key=='9r3i\\mia'
       &&post.hasOwnProperty('username')
@@ -257,7 +290,6 @@ this.headers=function(res){
   res.setHeader('Access-Control-Allow-Credentials','true');
   res.setHeader('Access-Control-Max-Age','86400');
   res.setHeader('X-Powered-By','9r3i\\mia\\js '+this.version);
-  
   /* options request */
   if(res.req.method==='OPTIONS'){
     res.setHeader('Content-Language','en-US');
