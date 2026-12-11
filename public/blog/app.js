@@ -1,0 +1,186 @@
+const API_URL = 'https://loginspacex-default-rtdb.asia-southeast1.firebasedatabase.app/public/posts.json';
+
+const featuredContainer = document.getElementById('featuredContainer');
+const postsGrid = document.getElementById('postsGrid');
+const statusMessage = document.getElementById('statusMessage');
+const searchInput = document.getElementById('searchInput');
+const themeToggle = document.getElementById('themeToggle');
+const resetHome = document.getElementById('resetHome');
+
+const postModal = document.getElementById('postModal');
+const closeModal = document.getElementById('closeModal');
+const modalMeta = document.getElementById('modalMeta');
+const modalTitle = document.getElementById('modalTitle');
+const modalImageWrap = document.getElementById('modalImageWrap');
+const modalImage = document.getElementById('modalImage');
+const modalContent = document.getElementById('modalContent');
+
+let allPosts = [];
+
+// Format "2026-12-09" + "14:29" -> "Dec 9, 2026 · 14:29"
+function formatDateTime(dateStr, timeStr) {
+  if (!dateStr) return '';
+  const dateObj = new Date(`${dateStr}T${timeStr || '00:00'}`);
+  const formattedDate = isNaN(dateObj)
+    ? dateStr
+    : dateObj.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+  return timeStr ? `${formattedDate} · ${timeStr}` : formattedDate;
+}
+
+// Strip HTML tags for clean card previews
+function getPlainExcerpt(htmlContent) {
+  const temp = document.createElement('div');
+  temp.innerHTML = htmlContent || '';
+  return (temp.textContent || temp.innerText || '').replace(/\s+/g, ' ').trim();
+}
+
+// Preserve paragraphs and <pre> code blocks cleanly
+function formatPostBody(rawContent) {
+  if (!rawContent) return '';
+  const normalized = rawContent.replace(/\r\n/g, '\n').trim();
+  const blocks = normalized.split(/\n{2,}/);
+
+  return blocks
+    .map((block) => {
+      if (block.trim().startsWith('<pre>')) {
+        return block;
+      }
+      return `<p>${block}</p>`;
+    })
+    .join('');
+}
+
+function openPostModal(post) {
+  modalMeta.textContent = `By ${post.author || '9r3i'} · ${formatDateTime(post.date, post.time)}`;
+  modalTitle.textContent = post.title;
+
+  if (post.picture) {
+    modalImage.src = post.picture;
+    modalImage.alt = post.title;
+    modalImageWrap.hidden = false;
+  } else {
+    modalImageWrap.hidden = true;
+  }
+
+  modalContent.innerHTML = formatPostBody(post.content);
+  postModal.showModal();
+  document.body.style.overflow = 'hidden';
+}
+
+function closePostModal() {
+  postModal.close();
+  document.body.style.overflow = '';
+}
+
+function renderPosts(posts, isFiltered = false) {
+  featuredContainer.innerHTML = '';
+  postsGrid.innerHTML = '';
+
+  if (!posts.length) {
+    featuredContainer.hidden = true;
+    statusMessage.hidden = false;
+    statusMessage.textContent = 'No matching posts found.';
+    return;
+  }
+
+  statusMessage.hidden = true;
+
+  // Show newest post as wide featured card when not searching
+  const gridPosts = isFiltered ? posts : posts.slice(1);
+  if (!isFiltered && posts[0]) {
+    const latest = posts[0];
+    featuredContainer.hidden = false;
+    featuredContainer.innerHTML = `
+      <article class="featured-card" tabindex="0">
+        <img src="${latest.picture || ''}" alt="${latest.title}" loading="lazy" />
+        <div class="featured-body">
+          <span class="badge">Latest Post</span>
+          <div class="meta-text">By ${latest.author || '9r3i'} · ${formatDateTime(latest.date, latest.time)}</div>
+          <h2>${latest.title}</h2>
+          <p class="card-excerpt">${getPlainExcerpt(latest.content)}</p>
+          <span class="read-more">Read full entry &rarr;</span>
+        </div>
+      </article>
+    `;
+    featuredContainer.querySelector('.featured-card').addEventListener('click', () => openPostModal(latest));
+  } else {
+    featuredContainer.hidden = true;
+  }
+
+  gridPosts.forEach((post) => {
+    const card = document.createElement('article');
+    card.className = 'post-card';
+    card.tabIndex = 0;
+    card.innerHTML = `
+      ${post.picture ? `<img class="card-thumb" src="${post.picture}" alt="${post.title}" loading="lazy" />` : ''}
+      <div class="card-content">
+        <div class="meta-text">${formatDateTime(post.date, post.time)}</div>
+        <h3 class="card-title">${post.title}</h3>
+        <p class="card-excerpt">${getPlainExcerpt(post.content)}</p>
+        <span class="read-more">Read more &rarr;</span>
+      </div>
+    `;
+    card.addEventListener('click', () => openPostModal(post));
+    postsGrid.appendChild(card);
+  });
+}
+
+async function initBlog() {
+  try {
+    const response = await fetch(API_URL);
+    if (!response.ok) throw new Error(`HTTP error ${response.status}`);
+
+    const data = await response.json();
+    // Handle both array and Firebase object maps, filtering out null entries
+    const list = Array.isArray(data) ? data : Object.values(data || {});
+    allPosts = list
+      .filter(Boolean)
+      .sort((a, b) => {
+        const dateA = new Date(`${a.date}T${a.time || '00:00'}`);
+        const dateB = new Date(`${b.date}T${b.time || '00:00'}`);
+        return dateB - dateA;
+      });
+
+    renderPosts(allPosts);
+  } catch (err) {
+    statusMessage.textContent = 'Unable to load blog posts right now. Please try again later.';
+    console.error(err);
+  }
+}
+
+// Search filter
+searchInput.addEventListener('input', (e) => {
+  const query = e.target.value.trim().toLowerCase();
+  if (!query) {
+    renderPosts(allPosts, false);
+    return;
+  }
+  const filtered = allPosts.filter(
+    (p) =>
+      (p.title && p.title.toLowerCase().includes(query)) ||
+      (p.content && p.content.toLowerCase().includes(query))
+  );
+  renderPosts(filtered, true);
+});
+
+// Reset search on brand click
+resetHome.addEventListener('click', (e) => {
+  e.preventDefault();
+  searchInput.value = '';
+  renderPosts(allPosts, false);
+});
+
+// Theme toggle
+themeToggle.addEventListener('click', () => {
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
+});
+
+// Modal close handlers
+closeModal.addEventListener('click', closePostModal);
+postModal.addEventListener('click', (e) => {
+  if (e.target === postModal) closePostModal();
+});
+
+initBlog();
+

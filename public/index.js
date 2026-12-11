@@ -52,6 +52,7 @@ const GLOBALS={
     'mapp',
     'worker',
     'sse',
+    'blogapp',
   ],
   loaded:{},
   loadedTotal:0,
@@ -192,13 +193,22 @@ function onFunctionReady(fn){
 function onFunctionReadyCB(fn,cb,i=0){
   cb=typeof cb==='function'?cb:function(){};
   return setTimeout(e=>{
-    if(window.hasOwnProperty(fn)
-      &&typeof window[fn]==='function'){
+    if((window.hasOwnProperty(fn)
+      &&typeof window[fn]==='function')
+      ||classExist(fn)){
       return cb(true);
     }else if(i>1000){
       return cb(false);
     }return onFunctionReadyCB(fn,cb,i+1);
   },1);
+}
+/* class exist */
+function classExist(cname){
+  try{
+    return typeof new Function(`return ${cname}`)() === "function";
+  }catch{
+    return false;
+  }
 }
 /* file content, logo and starter */
 function fileContent(appname='start'){
@@ -347,6 +357,10 @@ function fileContent(appname='start'){
     sse:[
       'js/sse.js',
     ],
+    blogapp:[
+      'css/blog.app.css',
+      'js/blog.app.js',
+    ],
   },
   starts={
     mblog:{
@@ -409,6 +423,12 @@ function fileContent(appname='start'){
       type:'class',
       name:'AppStart',
       param:null,
+      init:'init',
+    },
+    blogappx:{
+      type:'class',
+      name:'BlogApp',
+      param:'https://loginspacex-default-rtdb.asia-southeast1.firebasedatabase.app/public/posts.json',
       init:'init',
     },
   },
