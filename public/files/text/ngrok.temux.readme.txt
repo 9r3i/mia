@@ -1,0 +1,15 @@
+
+pkg install proot resolv-conf unzip wget
+
+
+wget https://bin.equinox.io/c/bNyj1mQVY4c/ngrok-v3-stable-linux-arm64.zip
+unzip ngrok-v3-stable-linux-arm64.zip
+mv ngrok $PREFIX/bin/
+chmod +x $PREFIX/bin/ngrok
+
+
+ngrok config add-authtoken YOUR_AUTHTOKEN
+
+termux-chroot ngrok http 9301 --url https://YOUR_SUBDOMAIN.ngrok-free.app
+
+
