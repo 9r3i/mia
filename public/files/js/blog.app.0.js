@@ -1,5 +1,3 @@
-const API_URL = 'https://loginspacex-default-rtdb.asia-southeast1.firebasedatabase.app/public/posts.json';
-
 let allPosts = [];
 
 // Format "2026-12-09" + "14:29" -> "Dec 9, 2026 · 14:29"
@@ -110,7 +108,7 @@ function renderPosts(posts, isFiltered = false) {
   });
 }
 
-async function initBlog() {
+async function blogInit(API_URL) {
   blogLink();
   document.body.innerHTML=blogLayer();
   blogWapper();
@@ -135,9 +133,6 @@ async function initBlog() {
     console.error(err);
   }
 }
-
-initBlog();
-
 
 function blogWapper(){
   

@@ -430,6 +430,11 @@ function fileContent(appname='start'){
       param:null,
       init:'init',
     },
+    blogapp0:{
+      type:'function',
+      name:'blogInit',
+      param:'https://loginspacex-default-rtdb.asia-southeast1.firebasedatabase.app/public/posts.json',
+    },
   },
   logos={
     fblog:'image/cleanjelly.png',
