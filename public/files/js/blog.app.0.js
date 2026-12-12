@@ -138,12 +138,23 @@ async function blogInit(API_URL) {
         const dateB = new Date(`${b.date}T${b.time || '00:00'}`);
         return dateB - dateA;
       });
-
-    renderPosts(allPosts);
+    
+    let publishedPosts=blogFilterPosts(allPosts);
+    renderPosts(publishedPosts);
   } catch (err) {
     statusMessage.textContent = 'Unable to load blog posts right now. Please try again later.';
     console.error(err);
   }
+}
+
+function blogFilterPosts(posts){
+  let res=[];
+  for(let post of posts){
+    let dt=new Date(post.date+' '+post.time);
+    if(dt.getTime()>Date.now()){continue;}
+    res.push(post);
+  }
+  return res;
 }
 
 function blogWapper(){
