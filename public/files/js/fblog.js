@@ -1,5 +1,5 @@
 
-;(async function(){
+async function fblogStart(){
   document.body.innerHTML='Loading...';
   /* get ready */
   let ready=await onFunctionReady('pro');
@@ -9,7 +9,7 @@
     MIA.init();
   }
 /* end of statement */
-})();
+}
 
 function onFunctionReady(fn){
   return new Promise(resolve=>{
