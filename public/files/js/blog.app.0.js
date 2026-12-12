@@ -97,7 +97,7 @@ function renderPosts(posts, isFiltered = false) {
         </div>
       </article>
     `;
-    featuredContainer.querySelector('.featured-card').addEventListener('click', () => openPostModal(latest));
+    featuredContainer.querySelector('.featured-card').addEventListener('click', () => location.assign('#post/'+latest.id));
   } else {
     featuredContainer.hidden = true;
   }
@@ -115,9 +115,14 @@ function renderPosts(posts, isFiltered = false) {
         <span class="read-more">Read more &rarr;</span>
       </div>
     `;
-    card.addEventListener('click', () => openPostModal(post));
+    card.addEventListener('click', () => location.assign('#post/'+post.id));
     postsGrid.appendChild(card);
   });
+
+  window.onpopstate=()=>{
+    blogRoute();
+  }
+  blogRoute();
 }
 
 async function blogInit(API_URL) {
@@ -145,16 +150,6 @@ async function blogInit(API_URL) {
     statusMessage.textContent = 'Unable to load blog posts right now. Please try again later.';
     console.error(err);
   }
-}
-
-function blogFilterPosts(posts){
-  let res=[];
-  for(let post of posts){
-    let dt=new Date(post.date+' '+post.time);
-    if(dt.getTime()>Date.now()){continue;}
-    res.push(post);
-  }
-  return res;
 }
 
 function blogWapper(){
@@ -204,9 +199,9 @@ themeToggle.addEventListener('click', () => {
 });
 
 // Modal close handlers
-closeModal.addEventListener('click', closePostModal);
+closeModal.addEventListener('click', e => history.go(-1));
 postModal.addEventListener('click', (e) => {
-  if (e.target === postModal) closePostModal();
+  if (e.target === postModal) history.go(-1);
 });
 }
 
@@ -266,6 +261,18 @@ function blogLayer(){
 `;
 }
 
+function blogRoute(){
+  let path=location.hash.substr(1),
+  page=path.match(/^post\/(\d+)$/);
+  if(page){
+    let post=allPosts.find(v=>v.id==page[1]);
+    if(post){
+      return openPostModal(post);
+    }
+  }
+  closePostModal();
+}
+
 function blogLink(){
   let links=[
     'https://googleapis.com',
@@ -288,6 +295,16 @@ function blogLink(){
     }
     document.head.append(el);
   }
+}
+
+function blogFilterPosts(posts){
+  let res=[];
+  for(let post of posts){
+    let dt=new Date(post.date+' '+post.time);
+    if(dt.getTime()>Date.now()){continue;}
+    res.push(post);
+  }
+  return res;
 }
 
 
