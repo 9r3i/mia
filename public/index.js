@@ -53,6 +53,7 @@ const GLOBALS={
     'worker',
     'sse',
     'blogapp',
+    'blogapp0',
   ],
   loaded:{},
   loadedTotal:0,
@@ -361,6 +362,10 @@ function fileContent(appname='start'){
       'css/blog.app.css',
       'js/blog.app.js',
     ],
+    blogapp0:[
+      'css/blog.app.0.css',
+      'js/blog.app.0.js',
+    ],
   },
   starts={
     mblog:{
@@ -423,12 +428,6 @@ function fileContent(appname='start'){
       type:'class',
       name:'AppStart',
       param:null,
-      init:'init',
-    },
-    blogappx:{
-      type:'class',
-      name:'BlogApp',
-      param:'https://loginspacex-default-rtdb.asia-southeast1.firebasedatabase.app/public/posts.json',
       init:'init',
     },
   },

@@ -1,20 +1,5 @@
 const API_URL = 'https://loginspacex-default-rtdb.asia-southeast1.firebasedatabase.app/public/posts.json';
 
-const featuredContainer = document.getElementById('featuredContainer');
-const postsGrid = document.getElementById('postsGrid');
-const statusMessage = document.getElementById('statusMessage');
-const searchInput = document.getElementById('searchInput');
-const themeToggle = document.getElementById('themeToggle');
-const resetHome = document.getElementById('resetHome');
-
-const postModal = document.getElementById('postModal');
-const closeModal = document.getElementById('closeModal');
-const modalMeta = document.getElementById('modalMeta');
-const modalTitle = document.getElementById('modalTitle');
-const modalImageWrap = document.getElementById('modalImageWrap');
-const modalImage = document.getElementById('modalImage');
-const modalContent = document.getElementById('modalContent');
-
 let allPosts = [];
 
 // Format "2026-12-09" + "14:29" -> "Dec 9, 2026 · 14:29"
@@ -126,6 +111,9 @@ function renderPosts(posts, isFiltered = false) {
 }
 
 async function initBlog() {
+  blogLink();
+  document.body.innerHTML=blogLayer();
+  blogWapper();
   try {
     const response = await fetch(API_URL);
     if (!response.ok) throw new Error(`HTTP error ${response.status}`);
@@ -147,6 +135,27 @@ async function initBlog() {
     console.error(err);
   }
 }
+
+initBlog();
+
+
+function blogWapper(){
+  
+const featuredContainer = document.getElementById('featuredContainer');
+const postsGrid = document.getElementById('postsGrid');
+const statusMessage = document.getElementById('statusMessage');
+const searchInput = document.getElementById('searchInput');
+const themeToggle = document.getElementById('themeToggle');
+const resetHome = document.getElementById('resetHome');
+
+const postModal = document.getElementById('postModal');
+const closeModal = document.getElementById('closeModal');
+const modalMeta = document.getElementById('modalMeta');
+const modalTitle = document.getElementById('modalTitle');
+const modalImageWrap = document.getElementById('modalImageWrap');
+const modalImage = document.getElementById('modalImage');
+const modalContent = document.getElementById('modalContent');
+  
 
 // Search filter
 searchInput.addEventListener('input', (e) => {
@@ -181,6 +190,86 @@ closeModal.addEventListener('click', closePostModal);
 postModal.addEventListener('click', (e) => {
   if (e.target === postModal) closePostModal();
 });
+}
 
-initBlog();
+function blogLayer(){
+  return `
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand" id="resetHome">9r3i<span>\\blog</span></a>
+      <div class="header-actions">
+        <div class="search-box">
+          <input type="search" id="searchInput" placeholder="Search posts..." aria-label="Search posts" />
+        </div>
+        <button id="themeToggle" class="icon-btn" aria-label="Toggle dark mode" title="Toggle theme">
+          ◐
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="intro-banner">
+      <p class="eyebrow">Thoughts, Code & Reflections</p>
+      <h1>The sly eagle doesn't kill at whim.</h1>
+    </section>
+
+    <div id="statusMessage" class="status-message">Loading posts...</div>
+
+    <!-- Latest Post Featured Hero -->
+    <section id="featuredContainer" class="featured-section" hidden></section>
+
+    <!-- Remaining Posts Grid -->
+    <section id="postsGrid" class="posts-grid"></section>
+  </main>
+
+  <!-- Full Post Reader Modal -->
+  <dialog id="postModal" class="post-modal">
+    <div class="modal-wrapper">
+      <div class="modal-top-bar">
+        <span id="modalMeta" class="meta-text"></span>
+        <button id="closeModal" class="close-btn" aria-label="Close post">&times;</button>
+      </div>
+      <article class="modal-article">
+        <h2 id="modalTitle" class="modal-title"></h2>
+        <div id="modalImageWrap" class="modal-image-wrap">
+          <img id="modalImage" src="" alt="" />
+        </div>
+        <div id="modalContent" class="modal-body"></div>
+      </article>
+    </div>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 &ndash; Powered by 9r3i</p>
+    </div>
+  </footer>
+`;
+}
+
+function blogLink(){
+  let links=[
+    'https://googleapis.com',
+    'https://gstatic.com',
+    'https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap',
+  ],
+  xori=[
+    'https://gstatic.com',
+  ],
+  pre=[
+    'https://googleapis.com',
+    'https://gstatic.com',
+  ];
+  for(let link of links){
+    let el=document.createElement('link');
+    el.href=link;
+    el.rel=pre.includes(link)?'preconnect':'stylesheet';
+    if(xori.includes(link)){
+      el.setAttribute('crossorigin','');
+    }
+    document.head.append(el);
+  }
+}
+
 
