@@ -6,8 +6,15 @@ function formatDateTime(dateStr, timeStr) {
   const dateObj = new Date(`${dateStr}T${timeStr || '00:00'}`);
   const formattedDate = isNaN(dateObj)
     ? dateStr
-    : dateObj.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-  return timeStr ? `${formattedDate} · ${timeStr}` : formattedDate;
+    : dateObj.toLocaleDateString('en-US', {
+      weekday:'long',
+      year:'numeric',
+      month:'long',
+      day:'numeric',
+      hour:'numeric',
+      minute:'numeric',
+    });
+  return formattedDate;
 }
 
 // Strip HTML tags for clean card previews
@@ -34,7 +41,7 @@ function formatPostBody(rawContent) {
 }
 
 function openPostModal(post) {
-  modalMeta.textContent = `By ${post.author || '9r3i'} · ${formatDateTime(post.date, post.time)}`;
+  modalMeta.textContent = `Authored by ${post.author || '9r3i'} on ${formatDateTime(post.date, post.time)}`;
   modalTitle.textContent = post.title;
 
   if (post.picture) {
@@ -78,7 +85,7 @@ function renderPosts(posts, isFiltered = false) {
         <img src="${latest.picture || ''}" alt="${latest.title}" loading="lazy" />
         <div class="featured-body">
           <span class="badge">Latest Post</span>
-          <div class="meta-text">By ${latest.author || '9r3i'} · ${formatDateTime(latest.date, latest.time)}</div>
+          <div class="meta-text">Authored by ${latest.author || '9r3i'} on ${formatDateTime(latest.date, latest.time)}</div>
           <h2>${latest.title}</h2>
           <p class="card-excerpt">${getPlainExcerpt(latest.content)}</p>
           <span class="read-more">Read full entry &rarr;</span>
