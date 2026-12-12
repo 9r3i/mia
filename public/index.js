@@ -364,6 +364,8 @@ function fileContent(appname='start'){
     ],
     blogapp0:[
       'css/blog.app.0.css',
+      'css/atom-one-dark.css',
+      'js/highlight.min.js',
       'js/blog.app.0.js',
     ],
   },

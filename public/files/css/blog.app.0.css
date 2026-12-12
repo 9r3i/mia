@@ -25,6 +25,18 @@
   --shadow: 0 0.5rem 1.875rem rgba(0, 0, 0, 0.3);
 }
 
+@media (orientation: landscape) {
+  html {
+    --size-factor:(0.00188323 * 100vh);
+  }
+}
+
+@media (orientation: portrait) {
+  html {
+    --size-factor:(0.00188323 * 100vw);
+  }
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -32,7 +44,6 @@
 }
 
 html {
-  --size-factor:(0.00188323 * 100vw);
   font-size:calc(16 * var(--size-factor));
 }
 

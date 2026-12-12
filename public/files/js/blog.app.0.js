@@ -55,6 +55,11 @@ function openPostModal(post) {
   modalContent.innerHTML = formatPostBody(post.content);
   postModal.showModal();
   document.body.style.overflow = 'hidden';
+  setTimeout(()=>{
+    if(typeof hljs!=='undefined'&&hljs&&hljs.highlightAll){
+      hljs.highlightAll();
+    }
+  },100);
 }
 
 function closePostModal() {
