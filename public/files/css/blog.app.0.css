@@ -55,6 +55,10 @@ body {
   transition: background-color 0.25s ease, color 0.25s ease;
 }
 
+pre code{
+  background-color:transparent !important;
+}
+
 .container {
   max-width: 70rem;
   margin: 0 auto;
