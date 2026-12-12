@@ -129,6 +129,8 @@ async function blogInit(API_URL) {
   blogLink();
   document.body.innerHTML=blogLayer();
   blogWapper();
+  const isDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  document.documentElement.setAttribute('data-theme', !isDark ? 'light' : 'dark');
   try {
     const response = await fetch(API_URL);
     if (!response.ok) throw new Error(`HTTP error ${response.status}`);
