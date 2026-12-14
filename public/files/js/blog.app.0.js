@@ -1,6 +1,5 @@
 let allPosts = [];
 
-// Format "2026-12-09" + "14:29" -> "Dec 9, 2026 · 14:29"
 function formatDateTime(dateStr, timeStr) {
   if (!dateStr) return '';
   const dateObj = new Date(`${dateStr}T${timeStr || '00:00'}`);
@@ -17,14 +16,14 @@ function formatDateTime(dateStr, timeStr) {
   return formattedDate;
 }
 
-// Strip HTML tags for clean card previews
+/* Strip HTML tags for clean card previews */
 function getPlainExcerpt(htmlContent) {
   const temp = document.createElement('div');
   temp.innerHTML = htmlContent || '';
   return (temp.textContent || temp.innerText || '').replace(/\s+/g, ' ').trim();
 }
 
-// Preserve paragraphs and <pre> code blocks cleanly
+/* Preserve paragraphs and <pre> code blocks cleanly */
 function formatPostBody(rawContent) {
   if (!rawContent) return '';
   const normalized = rawContent.replace(/\r\n/g, '\n').trim();
@@ -80,7 +79,7 @@ function renderPosts(posts, isFiltered = false) {
 
   statusMessage.hidden = true;
 
-  // Show newest post as wide featured card when not searching
+  /* Show newest post as wide featured card when not searching */
   const gridPosts = isFiltered ? posts : posts.slice(1);
   if (!isFiltered && posts[0]) {
     const latest = posts[0];
@@ -136,7 +135,7 @@ async function blogInit(API_URL) {
     if (!response.ok) throw new Error(`HTTP error ${response.status}`);
 
     const data = await response.json();
-    // Handle both array and Firebase object maps, filtering out null entries
+    /* Handle both array and Firebase object maps, filtering out null entries */
     const list = Array.isArray(data) ? data : Object.values(data || {});
     allPosts = list
       .filter(Boolean)
@@ -155,56 +154,94 @@ async function blogInit(API_URL) {
 }
 
 function blogWapper(){
+  const featuredContainer = document.getElementById('featuredContainer'),
+    postsGrid = document.getElementById('postsGrid'),
+    statusMessage = document.getElementById('statusMessage'),
+    searchInput = document.getElementById('searchInput'),
+    themeToggle = document.getElementById('themeToggle'),
+    resetHome = document.getElementById('resetHome'),
+    postModal = document.getElementById('postModal'),
+    closeModal = document.getElementById('closeModal'),
+    modalMeta = document.getElementById('modalMeta'),
+    modalTitle = document.getElementById('modalTitle'),
+    modalImageWrap = document.getElementById('modalImageWrap'),
+    modalImage = document.getElementById('modalImage'),
+    modalContent = document.getElementById('modalContent');
   
-const featuredContainer = document.getElementById('featuredContainer');
-const postsGrid = document.getElementById('postsGrid');
-const statusMessage = document.getElementById('statusMessage');
-const searchInput = document.getElementById('searchInput');
-const themeToggle = document.getElementById('themeToggle');
-const resetHome = document.getElementById('resetHome');
-
-const postModal = document.getElementById('postModal');
-const closeModal = document.getElementById('closeModal');
-const modalMeta = document.getElementById('modalMeta');
-const modalTitle = document.getElementById('modalTitle');
-const modalImageWrap = document.getElementById('modalImageWrap');
-const modalImage = document.getElementById('modalImage');
-const modalContent = document.getElementById('modalContent');
-  
-
-// Search filter
-searchInput.addEventListener('input', (e) => {
-  const query = e.target.value.trim().toLowerCase();
-  if (!query) {
-    renderPosts(allPosts, false);
-    return;
-  }
-  const filtered = allPosts.filter(
-    (p) =>
+  searchInput.addEventListener('input', (e) => {
+    const query = e.target.value.trim().toLowerCase();
+    if (!query) {
+      renderPosts(allPosts, false);
+      return;
+    }
+    const filtered = allPosts.filter((p) =>
       (p.title && p.title.toLowerCase().includes(query)) ||
       (p.content && p.content.toLowerCase().includes(query))
-  );
-  renderPosts(filtered, true);
-});
+    );
+    renderPosts(filtered, true);
+  });
+  
+  resetHome.addEventListener('click', (e) => {
+    e.preventDefault();
+    searchInput.value = '';
+    renderPosts(allPosts, false);
+  });
 
-// Reset search on brand click
-resetHome.addEventListener('click', (e) => {
-  e.preventDefault();
-  searchInput.value = '';
-  renderPosts(allPosts, false);
-});
+  themeToggle.addEventListener('click', () => {
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    document.documentElement.setAttribute('data-theme', !isDark ? 'light' : 'dark');
+  });
 
-// Theme toggle
-themeToggle.addEventListener('click', () => {
-  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-  document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
-});
+  closeModal.addEventListener('click', e => history.go(-1));
+  postModal.addEventListener('click', (e) => {
+    if (e.target === postModal) history.go(-1);
+  });
+}
 
-// Modal close handlers
-closeModal.addEventListener('click', e => history.go(-1));
-postModal.addEventListener('click', (e) => {
-  if (e.target === postModal) history.go(-1);
-});
+function blogRoute(){
+  let path=location.hash.substr(1),
+  page=path.match(/^post\/(\d+)$/);
+  if(page){
+    let post=allPosts.find(v=>v.id==page[1]);
+    if(post){
+      return openPostModal(post);
+    }
+  }
+  closePostModal();
+}
+
+function blogLink(){
+  let links=[
+    'https://googleapis.com',
+    'https://gstatic.com',
+    'https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap',
+  ],
+  xori=[
+    'https://gstatic.com',
+  ],
+  pre=[
+    'https://googleapis.com',
+    'https://gstatic.com',
+  ];
+  for(let link of links){
+    let el=document.createElement('link');
+    el.href=link;
+    el.rel=pre.includes(link)?'preconnect':'stylesheet';
+    if(xori.includes(link)){
+      el.setAttribute('crossorigin','');
+    }
+    document.head.append(el);
+  }
+}
+
+function blogFilterPosts(posts){
+  let res=[];
+  for(let post of posts){
+    let dt=new Date(post.date+' '+post.time);
+    if(dt.getTime()>Date.now()){continue;}
+    res.push(post);
+  }
+  return res;
 }
 
 function blogLayer(){
@@ -261,52 +298,6 @@ function blogLayer(){
     </div>
   </footer>
 `;
-}
-
-function blogRoute(){
-  let path=location.hash.substr(1),
-  page=path.match(/^post\/(\d+)$/);
-  if(page){
-    let post=allPosts.find(v=>v.id==page[1]);
-    if(post){
-      return openPostModal(post);
-    }
-  }
-  closePostModal();
-}
-
-function blogLink(){
-  let links=[
-    'https://googleapis.com',
-    'https://gstatic.com',
-    'https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap',
-  ],
-  xori=[
-    'https://gstatic.com',
-  ],
-  pre=[
-    'https://googleapis.com',
-    'https://gstatic.com',
-  ];
-  for(let link of links){
-    let el=document.createElement('link');
-    el.href=link;
-    el.rel=pre.includes(link)?'preconnect':'stylesheet';
-    if(xori.includes(link)){
-      el.setAttribute('crossorigin','');
-    }
-    document.head.append(el);
-  }
-}
-
-function blogFilterPosts(posts){
-  let res=[];
-  for(let post of posts){
-    let dt=new Date(post.date+' '+post.time);
-    if(dt.getTime()>Date.now()){continue;}
-    res.push(post);
-  }
-  return res;
 }
 
 
