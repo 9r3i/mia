@@ -7,6 +7,8 @@
   font-weight:normal;
   font-style:normal;
   color:#333;
+  -webkit-box-sizing:content-box;
+  box-sizing:content-box;
 }
 /* body content tags */
 body{
@@ -55,7 +57,8 @@ a{color:#37b;text-decoration:none;}a:hover{color:#7b3;}
 .explorer-dialog-head{
   position:fixed;
   z-index:8;
-  top:20px;left:20px;
+  top:20px;
+  left:20px;
   width:calc(100% - 42px);
   height:20px;
   border:1px solid #999;
@@ -72,6 +75,7 @@ a{color:#37b;text-decoration:none;}a:hover{color:#7b3;}
   cursor:default;
 }
 .explorer-dialog-head i{
+  font-size:13px;
   margin:0px 9px 0px 7px;
   cursor:default;
 }
@@ -141,6 +145,7 @@ a{color:#37b;text-decoration:none;}a:hover{color:#7b3;}
   -webkit-user-select:none;
   -moz-user-select:none;
   cursor:default;
+  text-align:center;
 }
 .explorer-dialog div.explorer-image-navigation table td:hover{
   background-color:#eed;
@@ -191,6 +196,17 @@ a{color:#37b;text-decoration:none;}a:hover{color:#7b3;}
 }
 .audio-logo{
   padding:7px 10px 20px;
+  height:100px;
+  line-height:100px;
+  vertical-align:middle;
+}
+.audio-logo-video{
+  padding:7px 10px 20px;
+  line-height:100px;
+  vertical-align:middle;
+}
+.audio-logo-video video{
+  max-height:calc(100vh - 193px);
 }
 .audio-logo i{
   font-size:64px;
@@ -595,10 +611,11 @@ a{color:#37b;text-decoration:none;}a:hover{color:#7b3;}
   display:inline-block;
   margin:0px;
   overflow:hidden;
-  padding:0px 5px;
+  padding:2px 5px;
   cursor:default;
 }
 #explorer_content div.row div.icon{
+  height:17px;
   width:17px;
   text-align:center;
 }
@@ -660,6 +677,7 @@ a{color:#37b;text-decoration:none;}a:hover{color:#7b3;}
   line-height:100px;
   vertical-align:middle;
   text-align:center;
+  padding:30px 0px;
 }
 #explorer_content .content-loader img{
   max-width:100%;

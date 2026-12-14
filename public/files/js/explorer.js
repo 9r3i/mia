@@ -1787,7 +1787,7 @@ function explorerVideo(f,x,url){
   au.oncontextmenu=absorbEvent;
   var el=ce('div');
   el.classList.add('audio-player');
-  el.innerHTML='<div class="audio-logo" id="audio-logo"></div>'
+  el.innerHTML='<div class="audio-logo-video" id="audio-logo"></div>'
     +'<div class="audio-indicator" id="audio-indicator">'
     +'<div id="audio-progress" class="audio-progress"></div>'
     +'</div>'
