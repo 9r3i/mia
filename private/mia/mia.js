@@ -35,7 +35,7 @@ module.exports=function(port=9301,host='127.0.0.1',root){
 this.production=false;
 /* the version code */
 Object.defineProperty(this,'versionCode',{
-  value:130,
+  value:131,
   writable:false,
 });
 /* the version */
@@ -313,8 +313,9 @@ this.result=function(res,text,code=200,mime='text/plain'){
 /* parse form-data */
 this.parseFormData=function(req){
   return new Promise(resolve=>{
-    let ctype=req.headers["content-type"];
-    let boundary="--"+ctype.split("; ")[1].replace("boundary=","");
+    let ctype=req.headers["content-type"],
+      bsplit=ctype.split("; ");
+    let boundary=bsplit.length>1?"--"+bsplit[1].replace("boundary=",""):'';
     let body=[];
     req.on('data',r=>body.push(r)).on('end',async ()=>{
       let ptrn=/^[\r\n]+Content\-Disposition: form\-data; name="(.*)"[\r\n]+/i;

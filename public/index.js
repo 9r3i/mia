@@ -54,6 +54,7 @@ const GLOBALS={
     'sse',
     'blogapp',
     'blogapp0',
+    'explorer',
   ],
   loaded:{},
   loadedTotal:0,
@@ -368,6 +369,18 @@ function fileContent(appname='start'){
       'js/highlight.min.js',
       'js/blog.app.0.js',
     ],
+    explorer:[
+      'css/consola.css',
+      'css/segoeuil.css',
+      'css/explorer.css',
+      'css/fontawesome-webfont.css',
+      'css/fontawesome.min.css',
+      'js/header-1.5.1.min.js',
+      'js/events-1.0.0.min.js',
+      'js/rcd-1.0.0.min.js',
+      'js/gload.js',
+      'js/explorer.js',
+    ],
   },
   starts={
     mblog:{
@@ -440,6 +453,11 @@ function fileContent(appname='start'){
     fblog:{
       type:'function',
       name:'fblogStart',
+      param:null,
+    },
+    explorer:{
+      type:'function',
+      name:'explorerInit',
       param:null,
     },
   },
