@@ -54,7 +54,7 @@ PAGES=[
     {ns:'test4',name:'Test Four',icon:''},
     {ns:'space',name:'Space',icon:'image/space.png'},
     {ns:'blog',name:'Blog',icon:'image/user.png'},
-    {ns:'mapp',name:'Mobile App',icon:''},
+    {ns:'mapp',name:'Mobile UI',icon:''},
     {ns:'worker',name:'Worker',icon:''},
     {ns:'sse',name:'SSE',icon:''},
     {ns:'blogapp',name:'Blog App',icon:''},

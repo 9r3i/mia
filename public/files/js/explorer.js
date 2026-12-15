@@ -15,10 +15,11 @@
  * upgrade:
  * - version 2.3.0 - fixed bugs
  * - version 2.3.1 - dom problem
+ * - version 2.3.2 - mia migration and adjustment - 261215
  */
 var W,D,WINDOW_EVENTS,RCD,
 /* ini setup */
-EXPLORER_VERSION='2.3.1',
+EXPLORER_VERSION='2.3.2',
 INI=null,
 DRIVES=null,
 ICONS=null,

@@ -103,8 +103,8 @@ const GLOBALS={
   /* initialize boot and files */
   let app=new boot(fhost),
   {files,starter,icon}=fileContent(appname),
-  logo=fhost+icon;
-  let {progress,span}=splashContent(logo);
+  logo=fhost+icon,
+  {progress,span}=splashContent(logo);
   /* load files */
   app.interval=2;
   let loaded=await app.bulk(files,async e=>{

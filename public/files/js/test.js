@@ -162,3 +162,5 @@ function likeJSON(obj,limit,space,pad){
     rtext+=(' ').repeat(pad*space)+'"['+(typeof obj)+']"\r\n';
   }return rtext;
 };
+
+
