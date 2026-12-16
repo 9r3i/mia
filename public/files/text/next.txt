@@ -1,9 +1,8 @@
 target
 - ChatSSE
-- Assessment App
 - iboot.js
-- boot.js
-- idb.js
+  - boot.js
+  - idb.js
 - 
 - 
 - 

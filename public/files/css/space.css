@@ -1076,7 +1076,7 @@ button i,.button i{
   display:inline-block;
   vertical-align:top;
   margin-left:0.5rem;
-  max-width:15.5rem;
+  max-width:calc(100vw - 10.5rem);
   background-color:transparent;
 }
 .profile-data tr td:nth-child(2){
