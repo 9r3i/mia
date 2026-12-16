@@ -143,6 +143,7 @@ const GLOBALS={
     return;
   }
   /* starter */
+  if(!true){return;}
   if(starter){
     /* check if ready */
     let ready=await onFunctionReady(starter.name);
@@ -625,8 +626,12 @@ body{margin:0rem;}
   display:flex;
   align-items:center;
   justify-content:center;
-  height:100vh;
-  width:100vw;
+  min-height:100vh;
+  min-width:100vw;
+  top:0rem;
+  bottom:0rem;
+  left:0rem;
+  right:0rem;
   margin:0rem;
   padding:0rem;
   font-family:system-ui;
