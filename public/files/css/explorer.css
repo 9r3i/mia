@@ -401,7 +401,7 @@ a{color:#37b;text-decoration:none;}a:hover{color:#7b3;}
 }
 
 
-/* ----- tnav ----- */
+/* ----- tnav -- top navigator ----- */
 #tnav{
   /* transition:all 0.1s ease 0s; */
   background-color:#fff;
@@ -618,6 +618,7 @@ a{color:#37b;text-decoration:none;}a:hover{color:#7b3;}
   height:17px;
   width:17px;
   text-align:center;
+  padding-top:2px;
 }
 #explorer_content div.row div.name{
   width:250px;
@@ -721,7 +722,7 @@ a{color:#37b;text-decoration:none;}a:hover{color:#7b3;}
   border-left:1px solid #bbb;
   border-bottom:1px solid #bbb;
   position:absolute;
-  margin-left:-1px;
+  margin-left:-0.7px;
   margin-top:-4px;
   width:9px;
   display:inline-block;

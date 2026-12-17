@@ -1,8 +1,22 @@
 target
-- ChatSSE
-- iboot.js
-  - boot.js
-  - idb.js
+- boot-loader -- [iboot.js] --> names?
+  - boot.js -- combined
+  - idb.js -- combined
+  - index.js -- combined? -- needs ui, css and all html setup
+  - ux only -- no ui -- too hard, because i code with phone
+  - module oriented?
+  - names: ???
+  - compiler: ???
+  - 
+  - 
+  - 
+- mia is getting bigger --> [ALERT]
+  - maintenance
+  - choose?
+  - 
+- maintenance on eva:9303 [DONE]
+  - compare and focusing to ai-core
+- ChatSSE --> replaced with chat using rtdb [DONE]
 - 
 - 
 - 
