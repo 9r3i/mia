@@ -17,7 +17,85 @@ target
 - maintenance on eva:9303 [DONE]
   - compare and focusing to ai-core
 - ChatSSE --> replaced with chat using rtdb [DONE]
+- new free image hosting
+  - https://freeimage.host/api/1/upload?key=6d207e02198a847aa98d0a2a901485a5&format=json&source=https://i.mdel.net/i/db/2023/8/2021924/2021924-500w.jpg
 - 
 - 
-- 
+
+
+-----------------------------------------------------
+-----------------------------------------------------
+
+
+-----------------------------------------------------
+There is no verified level-by-level EXP table for every individual rank from 1 to 60 published yet—official and community guides (such as ESO-UI's Adventure Rank Guide) currently report the data in rank brackets from 1 to 50 (totaling ~243,500 EXP), while exact per-rank figures for 50 to 60 remain unconfirmed. [1] (https://eso-ui.com/news/monster-hunter-outlanders-level-up-fast/)
+
+Adventure Rank EXP Requirements (Ranks 1–60)
+
+
+Adventure Rank Bracket	EXP Required per Level	Key Milestone / Unlock
+Ranks 1–5	500 – 800 EXP	Starting progression (Ecological Rank 1)
+Ranks 5–10	900 – 1,300 EXP	Core systems & early story chapters
+Ranks 10–15	1,400 – 1,800 EXP	AR 15: Ecological Rank 2 (Barroth Ascension)
+Ranks 15–20	4,000 – 4,600 EXP	AR 20: Ecological Rank 3 (Anjanath Ascension, Rarity 4 gear)
+Ranks 20–25	4,000 – 4,600 EXP	AR 25: Ecological Rank 4 (Keepsake/Buddy cap 50)
+Ranks 25–30	6,000 – 8,000 EXP	AR 30: Ecological Rank 5 (Radiant Barroth Ascension)
+Ranks 30–35	8,000 EXP	AR 35: Ecological Rank 6 (Keepsake cap 70)
+Ranks 35–40	8,000 EXP	AR 40: Ecological Rank 7 (Radiant Paolumu Ascension)
+Ranks 40–42	8,000 EXP	Late-game progression wall
+Ranks 42–45	1,600 – 5,900 EXP	AR 45: Ecological Rank 8 (Radiant Tobi-Kadachi Ascension)
+Ranks 45–50	6,300 – 12,000 EXP	AR 50: Ecological Rank 9 (~243,500 cumulative EXP from AR 1)
+Ranks 50–60	Unconfirmed (12,000+ est.)	AR 55: Ecological Rank 10 (Buddy cap 80, Difficulty V Hunts) / AR 60 Cap
+
+Adventure Rank EXP Requirements (Ranks 1–60)Export to Sheets
+Note: Exact per-level numbers for Ranks 50–60 have not been datamined or published on major wikis yet, though late-tier scaling places them at or above the 12,000 EXP ceiling seen at Rank 50. [1] (https://eso-ui.com/news/monster-hunter-outlanders-level-up-fast/)
+If you let me know which specific rank you are currently at, I can check if there is an Ecological Rank Ascension wall coming up next so you can pre-farm the required materials.
+
+-----------------------------------------------------
+
++------------------------+-----------------------------+----+
+| Adventure Rank Bracket | EXP Required per Level      | ER |
++------------------------+-----------------------------+----+
+| Ranks 1-5              | 500 - 800 EXP               | E1 |
+| Ranks 5-10             | 900 - 1,300 EXP             |    |
+| Ranks 10-15            | 1,400 - 1,800 EXP           | E2 |
+| Ranks 15-20            | 4,000 - 4,600 EXP           | E3 |
+| AR 20: Anjanath Ascension, Rarity 4 gear             |    |
+| Ranks 20-25            | 4,000 - 4,600 EXP           | E4 |
+| AR 25: Keepsake/Buddy cap 50)                        |    |
+| Ranks 25-30            | 6,000 - 8,000 EXP           | E5 |
+| AR 30: Radiant Barroth Ascension                     |    |
+| Ranks 30-35            | 8,000 EXP                   | E6 |
+| AR 35: Keepsake cap 70                               |    |
+| Ranks 35-40            | 8,000 EXP                   | E7 |
+| AR 40: Radiant Paolumu Ascension                     |    |
+| Ranks 40-42            | 8,000 EXP                   |    |
+| Late-game progression wall                           |    |
+| Ranks 42-45            | 1,600 - 5,900 EXP           | E8 |
+| AR 45: Radiant Tobi-Kadachi Ascension                |    |
+| Ranks 45-50            | 6,300 - 12,000 EXP          | E9 |
+| AR 50: ~243,500 cumulative EXP from AR 1             |    |
+| Ranks 50-60            | Unconfirmed (12,000+ est.)  |    |
++------------------------+-----------------------------+----+
+
+
+-----------------------------------------------------
+
+| Adventure Rank Bracket | EXP Required per Level      | Key Milestone / Unlock                                                |
+|------------------------|-----------------------------|-----------------------------------------------------------------------|
+| Ranks 1-5              | 500 - 800 EXP               | Starting progression (Ecological Rank 1)                              |
+| Ranks 5-10             | 900 - 1,300 EXP             | Core systems & early story chapters                                   |
+| Ranks 10-15            | 1,400 - 1,800 EXP           | AR 15: Ecological Rank 2 (Barroth Ascension)                          |
+| Ranks 15-20            | 4,000 - 4,600 EXP           | AR 20: Ecological Rank 3 (Anjanath Ascension, Rarity 4 gear)          |
+| Ranks 20-25            | 4,000 - 4,600 EXP           | AR 25: Ecological Rank 4 (Keepsake/Buddy cap 50)                      |
+| Ranks 25-30            | 6,000 - 8,000 EXP           | AR 30: Ecological Rank 5 (Radiant Barroth Ascension)                  |
+| Ranks 30-35            | 8,000 EXP                   | AR 35: Ecological Rank 6 (Keepsake cap 70)                            |
+| Ranks 35-40            | 8,000 EXP                   | AR 40: Ecological Rank 7 (Radiant Paolumu Ascension)                  |
+| Ranks 40-42            | 8,000 EXP                   | Late-game progression wall                                            |
+| Ranks 42-45            | 1,600 - 5,900 EXP           | AR 45: Ecological Rank 8 (Radiant Tobi-Kadachi Ascension)             |
+| Ranks 45-50            | 6,300 - 12,000 EXP          | AR 50: Ecological Rank 9 (~243,500 cumulative EXP from AR 1)          |
+| Ranks 50-60            | Unconfirmed (12,000+ est.)  | AR 55: Ecological Rank 10 (Buddy cap 80, Difficulty V Hunts) / AR 60  |
+
+-----------------------------------------------------
+-----------------------------------------------------
 

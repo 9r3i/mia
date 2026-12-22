@@ -1,16 +1,43 @@
 
-
+/**
+let img=new Image;
+img.src='http://127.0.0.1:9307/?generate=image&client_name='
+  +encodeURIComponent('Abu Ayyub Al Anshary');
+document.body.innerHTML='';
+document.body.append(img);
+//*/
+/**/
 (async function(){
   document.body.innerHTML='';
+  let params=new URLSearchParams({
+    
+  }),
+  search=params.toString();
   pro('loading...');
-  let host='https://9r3i.github.io/mia/public/',
-  file='files/js/hblog.js',
-  res=await fetch(host+file).then(r=>r.text()).catch(e=>'error:'+JSON.stringify(e));
+  let host='https://freeimage.host/api/1/upload?key=6d207e02198a847aa98d0a2a901485a5&format=json&source=',
+  file='https://i.mdel.net/i/db/2023/8/2021924/2021924-500w.jpg',
+  certBase='https://certificate-base.vercel.app/?generate=text&client_name=Abu%20Ayyub%20Al%20Anshary',
+  //res=await fetch(certBase).then(r=>r.text()).catch(e=>'error:'+JSON.stringify(e));
+  certHost='https://certificate-base.vercel.app/',
+  res=await certificateFetch(certHost,{
+    generate:'text',
+    client_name:'Abu Ayyub Al Anshary',
+  });
   pro('loaded!');
   pro('size',res.length);
-  pro(res);
-  
+  div('img',{src:res,style:'max-width:100%;'}).appendTo(document.body);
+  //pro(res);
 })();
+
+
+/* ===================[ fetch ]=================== */
+async function certificateFetch(host='',data={}){
+  let params=new URLSearchParams(data),
+  search=params.toString(),
+  url=host+'?'+search,
+  res=await fetch(url).then(r=>r.text()).catch(e=>null);
+  return res;
+}
 
 /* ===================[ basic ]=================== */
 const BASIC={};
@@ -62,6 +89,7 @@ function div(name='div',attr={},children=[]){
     main.append(child);
   }
   /* add object property and method */
+  main.tag=name;
   main.attr=attr;
   main.html=function(html=''){
     this.innerHTML=html;
