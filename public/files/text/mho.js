@@ -1,4 +1,7 @@
-/* MHOutlanders */
+/* MHOutlanders -- garena version -- asia/pacific
+ * started download and playing on fryday, december 18th 2026
+ * as 9r3i
+ */
 async function gravatarUrl(email, size = 128) {
   const normalized = email.trim().toLowerCase();
   const data = new TextEncoder().encode(normalized);
@@ -21,7 +24,7 @@ let power_each_monster=[
     "category": "Regular",
     "weakness": "Fire",
     "weak_points": ["Head", "Belly"],
-    "recommended_power_benchmarks": "779 - 1,100 (1★–2★) | Scales with Free Hunt star tier"
+    "recommended_power_benchmarks": "779 - 1,100 (1*–2*) | Scales with Free Hunt star tier"
   },
   {
     "first_story_encounter": "Chapter 1",
@@ -29,7 +32,7 @@ let power_each_monster=[
     "category": "Regular",
     "weakness": "Water",
     "weak_points": ["Head"],
-    "recommended_power_benchmarks": "1,200 - 1,700 (2★) | Scales with Free Hunt star tier"
+    "recommended_power_benchmarks": "1,200 - 1,700 (2*) | Scales with Free Hunt star tier"
   },
   {
     "first_story_encounter": "Chapter 1",
@@ -37,7 +40,7 @@ let power_each_monster=[
     "category": "Regular",
     "weakness": "Thunder",
     "weak_points": ["Head"],
-    "recommended_power_benchmarks": "1,800 - 2,300 (3★) | Scales with Free Hunt star tier"
+    "recommended_power_benchmarks": "1,800 - 2,300 (3*) | Scales with Free Hunt star tier"
   },
   {
     "first_story_encounter": "Chapter 1",
@@ -45,7 +48,7 @@ let power_each_monster=[
     "category": "Regular",
     "weakness": "Fire",
     "weak_points": ["Head"],
-    "recommended_power_benchmarks": "1,800 - 2,300 (3★) | Scales with Free Hunt star tier"
+    "recommended_power_benchmarks": "1,800 - 2,300 (3*) | Scales with Free Hunt star tier"
   },
   {
     "first_story_encounter": "Chapter 2",
@@ -53,7 +56,7 @@ let power_each_monster=[
     "category": "Regular",
     "weakness": "Thunder",
     "weak_points": ["Head"],
-    "recommended_power_benchmarks": "1,200 - 1,700 (2★ Story)"
+    "recommended_power_benchmarks": "1,200 - 1,700 (2* Story)"
   },
   {
     "first_story_encounter": "Chapter 2",
@@ -61,7 +64,7 @@ let power_each_monster=[
     "category": "Regular",
     "weakness": "Water",
     "weak_points": ["Forelegs"],
-    "recommended_power_benchmarks": "1,200 - 1,700 (2★ Ecological Rank 2)"
+    "recommended_power_benchmarks": "1,200 - 1,700 (2* Ecological Rank 2)"
   },
   {
     "first_story_encounter": "Chapter 2",
@@ -69,7 +72,7 @@ let power_each_monster=[
     "category": "Regular",
     "weakness": "Water",
     "weak_points": ["Head", "Throat (Enraged)"],
-    "recommended_power_benchmarks": "1,800 - 2,300 (3★ Story / Ecological Rank 3)"
+    "recommended_power_benchmarks": "1,800 - 2,300 (3* Story / Ecological Rank 3)"
   },
   {
     "first_story_encounter": "Chapter 2",
@@ -77,7 +80,7 @@ let power_each_monster=[
     "category": "Radiant Species",
     "weakness": "Thunder",
     "weak_points": ["Head", "Tail (Enraged)"],
-    "recommended_power_benchmarks": "2,400 - 2,900 (4★ Chapter 2) | 6,397 - 14,360 (Weekly Radiant Hunt)"
+    "recommended_power_benchmarks": "2,400 - 2,900 (4* Chapter 2) | 6,397 - 14,360 (Weekly Radiant Hunt)"
   },
   {
     "first_story_encounter": "Chapter 3",
@@ -85,7 +88,7 @@ let power_each_monster=[
     "category": "Radiant Species",
     "weakness": "Fire",
     "weak_points": ["Head", "Forearms", "Glowing Belly"],
-    "recommended_power_benchmarks": "2,400 - 2,900 (4★ Story / Free Hunt I)"
+    "recommended_power_benchmarks": "2,400 - 2,900 (4* Story / Free Hunt I)"
   },
   {
     "first_story_encounter": "Chapter 3",
@@ -93,7 +96,7 @@ let power_each_monster=[
     "category": "Radiant Species",
     "weakness": "Thunder",
     "weak_points": ["Head", "Tail"],
-    "recommended_power_benchmarks": "2,500 - 2,900 (4★ Story) | 6,179+ (9★ Free Hunt III)"
+    "recommended_power_benchmarks": "2,500 - 2,900 (4* Story) | 6,179+ (9* Free Hunt III)"
   },
   {
     "first_story_encounter": "Chapter 3",
@@ -101,7 +104,7 @@ let power_each_monster=[
     "category": "Regular",
     "weakness": "Water / Fire / Ice",
     "weak_points": ["Tail"],
-    "recommended_power_benchmarks": "2,900 (5★ Story) | 6,179 (Difficulty III Free Hunt) | 8,000+ (11★ IV)"
+    "recommended_power_benchmarks": "2,900 (5* Story) | 6,179 (Difficulty III Free Hunt) | 8,000+ (11* IV)"
   },
   {
     "first_story_encounter": "Chapter 3",
@@ -109,7 +112,7 @@ let power_each_monster=[
     "category": "Radiant Species",
     "weakness": "Water",
     "weak_points": ["Head", "Throat (Enraged)"],
-    "recommended_power_benchmarks": "2,900 (5★ Story) | 6,397 - 14,360 (10★ Free Hunt / Radiant Hunt)"
+    "recommended_power_benchmarks": "2,900 (5* Story) | 6,397 - 14,360 (10* Free Hunt / Radiant Hunt)"
   },
   {
     "first_story_encounter": "Chapter 4",
@@ -117,7 +120,7 @@ let power_each_monster=[
     "category": "Radiant Species",
     "weakness": "Water",
     "weak_points": ["Head"],
-    "recommended_power_benchmarks": "3,524 (6★ Story) | 6,179 (Difficulty III Free Hunt)"
+    "recommended_power_benchmarks": "3,524 (6* Story) | 6,179 (Difficulty III Free Hunt)"
   },
   {
     "first_story_encounter": "Chapter 4",
@@ -125,7 +128,7 @@ let power_each_monster=[
     "category": "Radiant Species",
     "weakness": "Water",
     "weak_points": ["Forelegs"],
-    "recommended_power_benchmarks": "3,524 (6★ Story / Free Hunt II) | 6,179+ (9★)"
+    "recommended_power_benchmarks": "3,524 (6* Story / Free Hunt II) | 6,179+ (9*)"
   },
   {
     "first_story_encounter": "Chapter 4",
@@ -133,7 +136,7 @@ let power_each_monster=[
     "category": "Radiant Species",
     "weakness": "Thunder",
     "weak_points": ["Head"],
-    "recommended_power_benchmarks": "4,775 (6★–7★ Story)"
+    "recommended_power_benchmarks": "4,775 (6*–7* Story)"
   },
   {
     "first_story_encounter": "Chapter 4",
@@ -141,7 +144,7 @@ let power_each_monster=[
     "category": "Regular",
     "weakness": "Dragon",
     "weak_points": ["Head"],
-    "recommended_power_benchmarks": "4,775 (6★–7★ Story)"
+    "recommended_power_benchmarks": "4,775 (6*–7* Story)"
   },
   {
     "first_story_encounter": "Chapter 4",
@@ -149,7 +152,7 @@ let power_each_monster=[
     "category": "Regular",
     "weakness": "Dragon",
     "weak_points": ["Head"],
-    "recommended_power_benchmarks": "4,790 (7★ Story)"
+    "recommended_power_benchmarks": "4,790 (7* Story)"
   },
   {
     "first_story_encounter": "Chapter 5",
@@ -282,97 +285,97 @@ let power_each_monster=[
 ],
 power_each_star=[
   {
-    "star": "1★",
+    "star": "1*",
     "difficulty_tier": "Difficulty I",
     "recommended_power": "779 - 1,100",
-    "example_hunts": ["Entry 1★ Hunt Request", "Early Great Jagras"]
+    "example_hunts": ["Entry 1* Hunt Request", "Early Great Jagras"]
   },
   {
-    "star": "2★",
+    "star": "2*",
     "difficulty_tier": "Difficulty I",
     "recommended_power": "1,200 - 1,700",
     "example_hunts": ["Ecological Rank 2 Barroth", "Early Kulu-Ya-Ku"]
   },
   {
-    "star": "3★",
+    "star": "3*",
     "difficulty_tier": "Difficulty I",
     "recommended_power": "1,800 - 2,300",
     "example_hunts": ["Anjanath (Chapter 2)", "Pukei-Pukei"]
   },
   {
-    "star": "4★",
+    "star": "4*",
     "difficulty_tier": "Difficulty I",
     "recommended_power": "2,400 - 2,900",
     "example_hunts": ["Radiant Great Jagras I", "Radiant Rathian (Chapter 2)"]
   },
   {
-    "star": "5★",
+    "star": "5*",
     "difficulty_tier": "Difficulty II",
     "recommended_power": "2,900 - 3,400",
     "example_hunts": ["Tobi-Kadachi", "Radiant Anjanath"]
   },
   {
-    "star": "6★",
+    "star": "6*",
     "difficulty_tier": "Difficulty II",
     "recommended_power": "3,524 - 4,775",
     "example_hunts": ["Radiant Barroth II", "Radiant Kulu-Ya-Ku", "Radiant Jyuratodus"]
   },
   {
-    "star": "7★",
+    "star": "7*",
     "difficulty_tier": "Difficulty II",
     "recommended_power": "4,775 - 5,100",
     "example_hunts": ["Rathian", "Rathalos"]
   },
   {
-    "star": "8★",
+    "star": "8*",
     "difficulty_tier": "Difficulty III",
     "recommended_power": "5,200 - 6,179",
-    "example_hunts": ["Radiant Anjanath (8★)", "Difficulty III Free Hunts"]
+    "example_hunts": ["Radiant Anjanath (8*)", "Difficulty III Free Hunts"]
   },
   {
-    "star": "9★",
+    "star": "9*",
     "difficulty_tier": "Difficulty III",
     "recommended_power": "6,179 - 6,800",
     "example_hunts": ["Radiant Pukei-Pukei III", "Ecological Rank Radiant Barroth"]
   },
   {
-    "star": "10★",
+    "star": "10*",
     "difficulty_tier": "Difficulty III / Endgame",
     "recommended_power": "6,397 - 7,800",
     "example_hunts": ["Radiant Anjanath III", "Base Weekly Radiant Hunt"]
   },
   {
-    "star": "11★",
+    "star": "11*",
     "difficulty_tier": "Difficulty IV / Endgame",
     "recommended_power": "8,000 - 9,500",
     "example_hunts": ["Tobi-Kadachi IV", "Difficulty IV Free Hunts"]
   },
   {
-    "star": "12★",
+    "star": "12*",
     "difficulty_tier": "Difficulty IV - V / Endgame",
     "recommended_power": "9,500 - 11,000",
     "example_hunts": ["High-tier Radiant Monsters", "Difficulty V Free Hunts"]
   },
   {
-    "star": "13★",
+    "star": "13*",
     "difficulty_tier": "Difficulty V - VI / Endgame",
     "recommended_power": "11,000 - 12,500",
     "example_hunts": ["Difficulty VI Free Hunts", "Apex & Elder Hunts"]
   },
   {
-    "star": "14★",
+    "star": "14*",
     "difficulty_tier": "Endgame",
     "recommended_power": "12,500 - 14,360",
     "example_hunts": ["Weekly Radiant Hunt (Max Advanced Challenges)"]
   },
   {
-    "star": "15★",
+    "star": "15*",
     "difficulty_tier": "Endgame (Ecological Rank 10)",
     "recommended_power": "13,500 - 15,000+",
     "example_hunts": ["Ecological Rank 10 Field Hunts (AR 55+)"]
   },
   {
-    "star": "16★",
+    "star": "16*",
     "difficulty_tier": "Endgame (Ecological Rank 10 Cap)",
     "recommended_power": "14,500 - 16,000+",
     "example_hunts": ["Max Cap Field Monsters (AR 55+)"]
@@ -381,92 +384,92 @@ power_each_star=[
 power={
   "star_tier_scaling": [
     {
-      "star_range": "1★ - 4★",
+      "star_range": "1* - 4*",
       "progression_stage": "Early Game",
       "difficulty_tier": "Difficulty I",
       "recommended_power_range": "779 - 2,900",
-      "notes": "Starts at 779 for entry-level 1★ hunts and climbs toward ~2,500–2,900 for 4★ hunts like Radiant Great Jagras."
+      "notes": "Starts at 779 for entry-level 1* hunts and climbs toward ~2,500–2,900 for 4* hunts like Radiant Great Jagras."
     },
     {
-      "star_range": "5★ - 7★",
+      "star_range": "5* - 7*",
       "progression_stage": "Mid Game",
       "difficulty_tier": "Difficulty II",
       "recommended_power_range": "2,900 - 4,790",
-      "notes": "Varies by species (e.g., 5★ Tobi-Kadachi at 2,900, 6★ Radiant Barroth at 3,524, Rathalos at 4,790)."
+      "notes": "Varies by species (e.g., 5* Tobi-Kadachi at 2,900, 6* Radiant Barroth at 3,524, Rathalos at 4,790)."
     },
     {
-      "star_range": "8★ - 10★",
+      "star_range": "8* - 10*",
       "progression_stage": "Late Mid-Game",
       "difficulty_tier": "Difficulty III",
       "recommended_power_range": "5,200 - 7,500+",
       "notes": "Difficulty III Free Hunts start around 6,179; entry-level weekly Radiant Hunts start at 6,397."
     },
     {
-      "star_range": "11★ - 16★",
+      "star_range": "11* - 16*",
       "progression_stage": "Endgame",
       "difficulty_tier": "Difficulty IV - VI & Apex",
       "recommended_power_range": "8,000 - 16,000+",
-      "notes": "Top weekly Radiant Hunts reach 14,360; Ecological Rank 10 (AR 55) unlocks up to 16★ field hunts."
+      "notes": "Top weekly Radiant Hunts reach 14,360; Ecological Rank 10 (AR 55) unlocks up to 16* field hunts."
     }
   ],
   "monster_benchmarks": [
     {
-      "monster_or_hunt": "Entry 1★ Hunt Request",
-      "star_rating": "1★",
+      "monster_or_hunt": "Entry 1* Hunt Request",
+      "star_rating": "1*",
       "difficulty_tier": "Difficulty I",
       "recommended_power": 779
     },
     {
       "monster_or_hunt": "Tobi-Kadachi",
-      "star_rating": "5★",
+      "star_rating": "5*",
       "difficulty_tier": "Difficulty II",
       "recommended_power": 2900
     },
     {
       "monster_or_hunt": "Radiant Anjanath",
-      "star_rating": "5★",
+      "star_rating": "5*",
       "difficulty_tier": "Difficulty II",
       "recommended_power": 2900
     },
     {
       "monster_or_hunt": "Radiant Barroth",
-      "star_rating": "6★",
+      "star_rating": "6*",
       "difficulty_tier": "Difficulty II",
       "recommended_power": 3524
     },
     {
       "monster_or_hunt": "Rathian",
-      "star_rating": "6★ - 7★",
+      "star_rating": "6* - 7*",
       "difficulty_tier": "Difficulty II",
       "recommended_power": 4775
     },
     {
       "monster_or_hunt": "Radiant Jyuratodus",
-      "star_rating": "6★ - 7★",
+      "star_rating": "6* - 7*",
       "difficulty_tier": "Difficulty II",
       "recommended_power": 4775
     },
     {
       "monster_or_hunt": "Rathalos",
-      "star_rating": "7★",
+      "star_rating": "7*",
       "difficulty_tier": "Difficulty II",
       "recommended_power": 4790
     },
     {
       "monster_or_hunt": "Difficulty III Free Hunts (Tobi-Kadachi / Radiant Kulu-Ya-Ku)",
-      "star_rating": "8★ - 10★",
+      "star_rating": "8* - 10*",
       "difficulty_tier": "Difficulty III",
       "recommended_power": 6179
     },
     {
       "monster_or_hunt": "Weekly Radiant Hunt (Base to Max Advanced Challenges)",
-      "star_rating": "10★ - 14★",
+      "star_rating": "10* - 14*",
       "difficulty_tier": "Endgame",
       "recommended_power": "6,397 - 14,360"
     },
     {
       "monster_or_hunt": "Ecological Rank 10 Field Hunts",
-      "star_rating": "15★ - 16★",
+      "star_rating": "15* - 16*",
       "difficulty_tier": "Endgame",
       "recommended_power": "13,000 - 16,000+"
     }
@@ -680,5 +683,45 @@ Chapter 3 | The Engraved End | AR 22 | Ecological Rank 3 (Trusted Leader II) | R
 Chapter 4 | Toward the Light | AR 29 (to unlock Ch. 5) | Ecological Rank 4 (Trusted Leader III) | Radiant Kulu-Ya-Ku, Radiant Barroth, Radiant Jyuratodus, Rathian, Rathalos
 Chapter 5 | To the End of the Sands | AR 32 (to unlock Ch. 6) | Trusted Leader IV | Diablos, Radiant Great Girros, Radobaan, Radiant Tobi-Kadachi, Odogaron
 Chapter 6 | Crimson Dusk | AR 40 (post-story Ruger Aidal Apex) | Elite Hunter tiers | Tzitzi-Ya-Ku, Paolumu, Legiana, Pink Rathian, Ruger Aidal
+
+
+27 --> 69,900
+31 --> 4 x 8000 = 32,000 + 69,900 = 101,900
+
+--> 101,900 / 3,935,100 * 100 = 2.5961122
+--> 3,935,100 / 101,900 = 38.6172718351
+--> 101,900 / 6 = 16,983.333333333
+--> 3,935,100 / 16,983.333333333 = 231.7036310153
+--> 
+
+Reaching Adventure Rank 60 in Monster Hunter Outlanders requires 3,935,100 total Adventure EXP from Rank 1 (including a massive spike starting at Rank 56 added in the November 21 update).
+Note: You can earn up to 3,600 EXP daily from Daily Adventure Requests plus 200 EXP per 20 Energy spent on Hunt Requests. [1] (https://eso-ui.com/news/monster-hunter-outlanders-level-up-fast/)
+To keep this concise, here is the breakdown grouped by progression tiers rather than a massive 60-row list. The full level-by-level breakdown is available on the MHO Builds EXP Chart.
+
+Early & Mid-Game Ranks (1 to 42)
+
+• Ranks 1 to 14: Costs start at 500 EXP (Rank 1 → 2) and rise by 100 each level up to 1,800 EXP (Rank 14 → 15), totaling 16,100 EXP.
+• Ranks 15 to 24: Each rank requires 4,000 EXP per level, except for jumps to 4,600 EXP at Ranks 15 → 16, 16 → 17, and 21 → 22 (reaching 57,900 cumulative EXP at Rank 25).
+• Ranks 25 to 26: Both levels require 6,000 EXP each (69,900 total EXP at Rank 27).
+• Ranks 27 to 41: Every single rank in this 15-level stretch costs a flat 8,000 EXP per level (reaching 189,900 total EXP at Rank 42).
+
+Late-Game Ranks (42 to 55)
+
+• Ranks 42 to 49: Costs temporarily dip to 1,600 EXP (Rank 42 → 43) and climb irregularly through 4,200, 5,900, 6,300, 6,100, 6,600, 10,900, and 12,000 EXP (Rank 49 → 50), hitting 243,500 total EXP at Rank 50.
+• Ranks 50 to 55: Requirements range from 11,700 EXP to 17,600 EXP per rank (peaking at Rank 52 → 53), reaching 335,100 total EXP at Rank 56.
+
+Endgame Cap Spike (56 to 60)
+
+• Rank 56 → 57: 72,000 EXP (407,100 cumulative)
+• Rank 57 → 58: 288,000 EXP (695,100 cumulative)
+• Rank 58 → 59: 1,080,000 EXP (1,775,100 cumulative)
+• Rank 59 → 60: 2,160,000 EXP (3,935,100 cumulative)
+
+
+You can also check the ESO-UI Leveling Guide for rank gates and Ecological Rank milestones tied to these levels.
+If you are calculating how long it will take to hit a specific milestone, let me know:
+• Your current Adventure Rank
+• Your target Adventure Rank (e.g., Rank 40 for story completion or Rank 55 for Ecological Rank 10)
+I can calculate the exact EXP gap and estimated days needed.
 
 `;

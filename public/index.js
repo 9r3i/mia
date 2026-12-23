@@ -599,7 +599,7 @@ function splashContent(logo){
   style=document.createElement('style'),
   img=new Image;
   document.body.innerHTML='';
-  document.body.append(style);
+  document.head.append(style);
   document.body.append(splash);
   splash.append(span);
   splash.append(progressBar);
@@ -620,6 +620,10 @@ function splashContent(logo){
 /* splash content css */
 function splashContentCSS(){
   return `
+html{
+  -webkit-overscroll-behavior:none;
+  overscroll-behavior:none;
+}
 body{margin:0rem;}
 /* splash */
 .splash{
