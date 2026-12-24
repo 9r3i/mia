@@ -60,6 +60,7 @@ PAGES=[
     {ns:'blogapp',name:'Blog App',icon:''},
     {ns:'blogapp0',name:'Blog Zero',icon:''},
     {ns:'explorer',name:'Explorer',icon:'image/explorer.png'},
+    {ns:'mho',name:'MHO Table',icon:''},
   ],
   aloaded=[],
   grid=app.element('div',{'class':'grid'}).appendTo(content);

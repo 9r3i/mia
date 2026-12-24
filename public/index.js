@@ -55,6 +55,7 @@ const GLOBALS={
     'blogapp',
     'blogapp0',
     'explorer',
+    'mho',
   ],
   loaded:{},
   loadedTotal:0,
@@ -382,6 +383,9 @@ function fileContent(appname='start'){
       'js/gload.js',
       'js/explorer.js',
     ],
+    mho:[
+      'js/mho.js',
+    ],
   },
   starts={
     mblog:{
@@ -599,7 +603,7 @@ function splashContent(logo){
   style=document.createElement('style'),
   img=new Image;
   document.body.innerHTML='';
-  document.head.append(style);
+  document.body.append(style);
   document.body.append(splash);
   splash.append(span);
   splash.append(progressBar);
