@@ -18,6 +18,7 @@
     chapters,
     undergarments,
     fish,
+    rank,
   }=mhoTableData(),
   header_monster=Object.keys(power_each_monster[0]),
   header_star=Object.keys(power_each_star[0]),
@@ -33,6 +34,8 @@
   proTable(power.monster_benchmarks,header_power_benchmark,proStyle);
   proTable(undergarments.undergarments,header_undergarments,proStyle);
   proTable(fish,Object.keys(fish[0]),proStyle);
+  proTable(rank,Object.keys(rank[0]),proStyle);
+  proTable(expData(),['rank','exp','note'],proStyle);
 })();
 
 
@@ -1141,6 +1144,105 @@ fish=[
     ],
     "notes": "Starry nights only"
   }
+],
+rank=[
+  {
+    "ecological_rank": 1,
+    "adventurer_rank_req": null,
+    "keepsake_cap": 30,
+    "buddy_cap": 20,
+    "monster_star_cap": 1,
+    "hunt_requests_unlocked": []
+  },
+  {
+    "ecological_rank": 2,
+    "adventurer_rank_req": 15,
+    "keepsake_cap": 30,
+    "buddy_cap": 30,
+    "monster_star_cap": 2,
+    "hunt_requests_unlocked": []
+  },
+  {
+    "ecological_rank": 3,
+    "adventurer_rank_req": 20,
+    "keepsake_cap": 40,
+    "buddy_cap": 40,
+    "monster_star_cap": 4,
+    "hunt_requests_unlocked": [
+      "Difficulty II"
+    ]
+  },
+  {
+    "ecological_rank": 4,
+    "adventurer_rank_req": 25,
+    "keepsake_cap": 50,
+    "buddy_cap": 50,
+    "monster_star_cap": 6,
+    "hunt_requests_unlocked": [
+      "Difficulty III"
+    ]
+  },
+  {
+    "ecological_rank": 5,
+    "adventurer_rank_req": 30,
+    "keepsake_cap": 60,
+    "buddy_cap": 60,
+    "monster_star_cap": 8,
+    "hunt_requests_unlocked": [
+      "Difficulty IV",
+      "Visage Diff. III"
+    ]
+  },
+  {
+    "ecological_rank": 6,
+    "adventurer_rank_req": 35,
+    "keepsake_cap": 70,
+    "buddy_cap": 60,
+    "monster_star_cap": 10,
+    "hunt_requests_unlocked": [
+      "Difficulty V"
+    ]
+  },
+  {
+    "ecological_rank": 7,
+    "adventurer_rank_req": 40,
+    "keepsake_cap": 70,
+    "buddy_cap": 70,
+    "monster_star_cap": 11,
+    "hunt_requests_unlocked": [
+      "Difficulty V (Buddy mats)"
+    ]
+  },
+  {
+    "ecological_rank": 8,
+    "adventurer_rank_req": 45,
+    "keepsake_cap": 80,
+    "buddy_cap": 70,
+    "monster_star_cap": 12,
+    "hunt_requests_unlocked": [
+      "Visage Diff. IV"
+    ]
+  },
+  {
+    "ecological_rank": 9,
+    "adventurer_rank_req": 50,
+    "keepsake_cap": 80,
+    "buddy_cap": 70,
+    "monster_star_cap": 13,
+    "hunt_requests_unlocked": [
+      "Visage Diff. V"
+    ]
+  },
+  {
+    "ecological_rank": 10,
+    "adventurer_rank_req": 55,
+    "keepsake_cap": 80,
+    "buddy_cap": 80,
+    "monster_star_cap": 16,
+    "hunt_requests_unlocked": [
+      "Difficulty V: Marathon Hunt"
+    ]
+  }
 ];
   return {
     coins,
@@ -1150,6 +1252,7 @@ fish=[
     chapters,
     undergarments,
     fish,
+    rank,
   };
 }
 
@@ -1161,75 +1264,102 @@ fish=[
 | Ranks 5-10             | 900 - 1,300 EXP             |    |
 | Ranks 10-15            | 1,400 - 1,800 EXP           | E2 |
 | Ranks 15-20            | 4,000 - 4,600 EXP           | E3 |
-| AR 20: Anjanath Ascension, Rarity 4 gear             |    |
 | Ranks 20-25            | 4,000 - 4,600 EXP           | E4 |
-| AR 25: Keepsake/Buddy cap 50)                        |    |
 | Ranks 25-30            | 6,000 - 8,000 EXP           | E5 |
-| AR 30: Radiant Barroth Ascension                     |    |
 | Ranks 30-35            | 8,000 EXP                   | E6 |
-| AR 35: Keepsake cap 70                               |    |
 | Ranks 35-40            | 8,000 EXP                   | E7 |
-| AR 40: Radiant Paolumu Ascension                     |    |
 | Ranks 40-42            | 8,000 EXP                   |    |
-| Late-game progression wall                           |    |
 | Ranks 42-45            | 1,600 - 5,900 EXP           | E8 |
-| AR 45: Radiant Tobi-Kadachi Ascension                |    |
 | Ranks 45-50            | 6,300 - 12,000 EXP          | E9 |
-| AR 50: ~243,500 cumulative EXP from AR 1             |    |
 | Ranks 50-60            | Unconfirmed (12,000+ est.)  |    |
 +------------------------+-----------------------------+----+
-
-
-+----------------------+--------------------+------------------------------------------------------------------------+
-| Radiant Monster      | Elemental Weakness | Priority Target / Tip                                                  |
-+----------------------+--------------------+------------------------------------------------------------------------+
-| Radiant Great Jagras | Fire               | Focus on its belly when inflated.                                      |
-| Radiant Kulu-Ya-Ku   | Water              | Hit the Radiantite crystal held in its foreclaws to disarm it.         |
-| Radiant Pukei-Pukei  | Thunder            | Use blunt weapons and watch for expanded poison attacks.               |
-| Radiant Barroth      | Fire               | Aim for the head and dodge double-charges during Radiant Rage.         |
-| Radiant Rathian      | Thunder            | Sever the tail early to stop explosive venom crystals.                 |
-| Radiant Diablos      | Ice                | Use Disruptor Ultimates when it burrows during frenzy.                 |
-| Radiant Rathalos     | Thunder            | Aim for the head and interrupt breath attacks before deposits explode. |
-+----------------------+--------------------+------------------------------------------------------------------------+
-
-
-27 --> 69,900
-31 --> 4 x 8000 = 32,000 + 69,900 = 101,900
-
---> 101,900 / 3,935,100 * 100 = 2.5961122
---> 3,935,100 / 101,900 = 38.6172718351
---> 101,900 / 6 = 16,983.333333333
---> 3,935,100 / 16,983.333333333 = 231.7036310153
---> 
-
 Reaching Adventure Rank 60 in Monster Hunter Outlanders requires 3,935,100 total Adventure EXP from Rank 1 (including a massive spike starting at Rank 56 added in the November 21 update).
-Note: You can earn up to 3,600 EXP daily from Daily Adventure Requests plus 200 EXP per 20 Energy spent on Hunt Requests. [1] (https://eso-ui.com/news/monster-hunter-outlanders-level-up-fast/)
-To keep this concise, here is the breakdown grouped by progression tiers rather than a massive 60-row list. The full level-by-level breakdown is available on the MHO Builds EXP Chart.
 
-Early & Mid-Game Ranks (1 to 42)
-
-• Ranks 1 to 14: Costs start at 500 EXP (Rank 1 → 2) and rise by 100 each level up to 1,800 EXP (Rank 14 → 15), totaling 16,100 EXP.
-• Ranks 15 to 24: Each rank requires 4,000 EXP per level, except for jumps to 4,600 EXP at Ranks 15 → 16, 16 → 17, and 21 → 22 (reaching 57,900 cumulative EXP at Rank 25).
-• Ranks 25 to 26: Both levels require 6,000 EXP each (69,900 total EXP at Rank 27).
-• Ranks 27 to 41: Every single rank in this 15-level stretch costs a flat 8,000 EXP per level (reaching 189,900 total EXP at Rank 42).
-
-Late-Game Ranks (42 to 55)
-
-• Ranks 42 to 49: Costs temporarily dip to 1,600 EXP (Rank 42 → 43) and climb irregularly through 4,200, 5,900, 6,300, 6,100, 6,600, 10,900, and 12,000 EXP (Rank 49 → 50), hitting 243,500 total EXP at Rank 50.
-• Ranks 50 to 55: Requirements range from 11,700 EXP to 17,600 EXP per rank (peaking at Rank 52 → 53), reaching 335,100 total EXP at Rank 56.
-
-Endgame Cap Spike (56 to 60)
-
-• Rank 56 → 57: 72,000 EXP (407,100 cumulative)
-• Rank 57 → 58: 288,000 EXP (695,100 cumulative)
-• Rank 58 → 59: 1,080,000 EXP (1,775,100 cumulative)
-• Rank 59 → 60: 2,160,000 EXP (3,935,100 cumulative)
-
-
-You can also check the ESO-UI Leveling Guide for rank gates and Ecological Rank milestones tied to these levels.
-If you are calculating how long it will take to hit a specific milestone, let me know:
-• Your current Adventure Rank
-• Your target Adventure Rank (e.g., Rank 40 for story completion or Rank 55 for Ecological Rank 10)
-I can calculate the exact EXP gap and estimated days needed.
-
+let res='',cost=500;
+for(let i=1;i<15;i++){
+  res+="  ['"+i+"-"+(i+1)+"',"+(cost+(100*(i-1)))+"],\n";
+}console.log(res);
 `;
+function expData(){
+  let exp=[
+  /* early game */
+  ['1-2',500],
+  ['2-3',600],
+  ['3-4',700],
+  ['4-5',800],
+  ['5-6',900],
+  ['6-7',1000],
+  ['7-8',1100],
+  ['8-9',1200],
+  ['9-10',1300],
+  ['10-11',1400],
+  ['11-12',1500],
+  ['12-13',1600],
+  ['13-14',1700],
+  ['14-15',1800],
+  ['15-16',4600], // --
+  ['16-17',4600], // --
+  ['18-19',4000],
+  ['19-20',4000],
+  ['20-21',4000],
+  ['21-22',4600], // --
+  ['22-23',4000],
+  ['23-24',4000],
+  ['24-25',4000],
+  ['25-26',6000],
+  ['26-27',6000],
+  /* mid game */
+  ['27-28',8000],
+  ['28-29',8000],
+  ['29-30',8000],
+  ['30-31',8000],
+  ['31-32',8000],
+  ['32-33',8000],
+  ['33-34',8000],
+  ['34-35',8000],
+  ['35-36',8000],
+  ['36-37',8000],
+  ['37-38',8000],
+  ['38-39',8000],
+  ['39-40',8000],
+  ['40-41',8000],
+  ['41-42',8000],
+  /* late game */
+  ['42-43',1600],
+  ['43-44',4200],
+  ['44-45',5900],
+  ['45-46',6300],
+  ['46-47',6100],
+  ['47-48',6600],
+  ['48-49',10900],
+  ['49-50',12000],
+  ['50-51',11700],
+  ['51-52',12500], /* -- */
+  ['52-53',13800], /* -- */
+  ['53-54',15200], /* -- */
+  ['54-55',16000], /* -- */
+  ['55-56',17600],
+  /* end game */
+  ['56-57',72000],
+  ['57-58',288000],
+  ['58-59',1080000],
+  ['59-60',2160000],
+],
+res=[];
+for(let val of exp){
+  let k=val[0],
+    v=val[1],
+    n='early game';
+  if(v>70000){
+    n='end game';
+  }
+  else if(parseInt(k)>41){
+    n='late game';
+  }
+  else if(parseInt(k)>26){
+    n='mid game';
+  }
+  res.push([k,v,n]);
+}
+  return res;
+}
