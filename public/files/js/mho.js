@@ -19,6 +19,7 @@
     undergarments,
     fish,
     rank,
+    characters,
   }=mhoTableData(),
   header_monster=Object.keys(power_each_monster[0]),
   header_star=Object.keys(power_each_star[0]),
@@ -35,6 +36,7 @@
   proTable(undergarments.undergarments,header_undergarments,proStyle);
   proTable(fish,Object.keys(fish[0]),proStyle);
   proTable(rank,Object.keys(rank[0]),proStyle);
+  proTable(characters,Object.keys(characters[0]),proStyle);
   proTable(expData(),['rank','exp','note'],proStyle);
 })();
 
@@ -1243,6 +1245,135 @@ rank=[
       "Difficulty V: Marathon Hunt"
     ]
   }
+],
+characters=[
+  {
+    "adventurer": "Fated Adventurer",
+    "rarity": "SSR",
+    "class_role": "Any",
+    "weapon": "Any (all 8 weapon types)",
+    "element": "Any"
+  },
+  {
+    "adventurer": "Yumia",
+    "rarity": "SSR",
+    "class_role": "Assault",
+    "weapon": "Charge Blade",
+    "element": "Dragon"
+  },
+  {
+    "adventurer": "Vitrana",
+    "notes": "Season 1 Phase 2",
+    "rarity": "SSR",
+    "class_role": "Assault",
+    "weapon": "Lance",
+    "element": "Ice"
+  },
+  {
+    "adventurer": "Freya",
+    "rarity": "SSR",
+    "class_role": "Disruptor",
+    "weapon": "Great Sword",
+    "element": "Fire"
+  },
+  {
+    "adventurer": "Pyro",
+    "rarity": "SSR",
+    "class_role": "Assault",
+    "weapon": "Great Sword",
+    "element": "Dragon"
+  },
+  {
+    "adventurer": "Midori",
+    "rarity": "SSR",
+    "class_role": "Assault",
+    "weapon": "Long Sword",
+    "element": "Fire"
+  },
+  {
+    "adventurer": "Keres",
+    "rarity": "SSR",
+    "class_role": "Disruptor",
+    "weapon": "Dual Blades",
+    "element": "Dragon"
+  },
+  {
+    "adventurer": "Haze",
+    "rarity": "SSR",
+    "class_role": "Support",
+    "weapon": "Dual Blades",
+    "element": "Thunder"
+  },
+  {
+    "adventurer": "Arkaya",
+    "rarity": "SSR",
+    "class_role": "Support",
+    "weapon": "Lance",
+    "element": "Dragon"
+  },
+  {
+    "adventurer": "Rhodes",
+    "rarity": "SSR",
+    "class_role": "Assault",
+    "weapon": "Hammer",
+    "element": "Ice"
+  },
+  {
+    "adventurer": "Pepper",
+    "rarity": "SSR",
+    "class_role": "Disruptor",
+    "weapon": "Heavy Bowgun",
+    "element": "Water"
+  },
+  {
+    "adventurer": "Stylia",
+    "rarity": "SSR",
+    "class_role": "Support",
+    "weapon": "Bow",
+    "element": "Ice"
+  },
+  {
+    "adventurer": "Luka",
+    "rarity": "SSR",
+    "class_role": "Assault",
+    "weapon": "Bow",
+    "element": "Thunder"
+  },
+  {
+    "adventurer": "Ryunosuke",
+    "rarity": "SR",
+    "class_role": "Support",
+    "weapon": "Long Sword",
+    "element": "Fire"
+  },
+  {
+    "adventurer": "Raya",
+    "rarity": "SR",
+    "class_role": "Disruptor",
+    "weapon": "Dual Blades",
+    "element": "Fire"
+  },
+  {
+    "adventurer": "Ouyang Varen",
+    "rarity": "SR",
+    "class_role": "Assault",
+    "weapon": "Lance",
+    "element": "Thunder"
+  },
+  {
+    "adventurer": "Luxheart",
+    "rarity": "SR",
+    "class_role": "Disruptor",
+    "weapon": "Heavy Bowgun",
+    "element": "Thunder"
+  },
+  {
+    "adventurer": "Madelyn",
+    "rarity": "SR",
+    "class_role": "Support",
+    "weapon": "Bow",
+    "element": "Water"
+  }
 ];
   return {
     coins,
@@ -1253,6 +1384,7 @@ rank=[
     undergarments,
     fish,
     rank,
+    characters,
   };
 }
 
@@ -1363,3 +1495,5 @@ for(let val of exp){
 }
   return res;
 }
+
+
