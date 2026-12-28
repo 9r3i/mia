@@ -20,6 +20,7 @@
     fish,
     rank,
     characters,
+    buddy,
   }=mhoTableData(),
   header_monster=Object.keys(power_each_monster[0]),
   header_star=Object.keys(power_each_star[0]),
@@ -37,6 +38,7 @@
   proTable(fish,Object.keys(fish[0]),proStyle);
   proTable(rank,Object.keys(rank[0]),proStyle);
   proTable(characters,Object.keys(characters[0]),proStyle);
+  proTable(buddy,Object.keys(buddy[0]),proStyle);
   proTable(expData(),['rank','exp','note'],proStyle);
 })();
 
@@ -1374,6 +1376,315 @@ characters=[
     "weapon": "Bow",
     "element": "Water"
   }
+],
+buddy=[
+  {
+    "adventurer": "Midori",
+    "role": "Assault",
+    "element": "Fire",
+    "best_buddy": {
+      "name": "Kojiro",
+      "rarity": "SSR"
+    },
+    "top_backups": [
+      {
+        "name": "Banako",
+        "rarity": "SR"
+      }
+    ]
+  },
+  {
+    "adventurer": "Yumia",
+    "role": "Assault",
+    "element": "Dragon",
+    "best_buddy": {
+      "name": "Thornwind",
+      "rarity": "SSR"
+    },
+    "top_backups": [
+      {
+        "name": "Daisho",
+        "rarity": "SSR"
+      },
+      {
+        "name": "Icarus",
+        "rarity": "SR"
+      }
+    ]
+  },
+  {
+    "adventurer": "Pyro",
+    "role": "Assault",
+    "element": "Dragon",
+    "best_buddy": {
+      "name": "Daisho",
+      "rarity": "SSR"
+    },
+    "top_backups": [
+      {
+        "name": "Banako",
+        "rarity": "SR"
+      },
+      {
+        "name": "Icarus",
+        "rarity": "SR"
+      }
+    ]
+  },
+  {
+    "adventurer": "Luka",
+    "role": "Assault",
+    "element": "Thunder",
+    "best_buddy": {
+      "name": "Pipa",
+      "rarity": "SSR"
+    },
+    "top_backups": [
+      {
+        "name": "Banako",
+        "rarity": "SR"
+      },
+      {
+        "name": "Tidal Claw",
+        "rarity": "SR"
+      }
+    ]
+  },
+  {
+    "adventurer": "Rhodes",
+    "role": "Assault",
+    "element": "Ice",
+    "best_buddy": {
+      "name": "Ro",
+      "rarity": "SSR"
+    },
+    "top_backups": [
+      {
+        "name": "Banako",
+        "rarity": "SR"
+      }
+    ]
+  },
+  {
+    "adventurer": "Vitrana",
+    "role": "Assault",
+    "element": "Ice",
+    "best_buddy": {
+      "name": "Ro",
+      "rarity": "SSR"
+    },
+    "top_backups": [
+      {
+        "name": "Banako",
+        "rarity": "SR"
+      }
+    ]
+  },
+  {
+    "adventurer": "Ouyang Varen",
+    "role": "Assault",
+    "element": null,
+    "best_buddy": {
+      "name": "Fortie",
+      "rarity": "SR"
+    },
+    "top_backups": [
+      {
+        "name": "Icarus",
+        "rarity": "SR"
+      },
+      {
+        "name": "Tidal Claw",
+        "rarity": "SR"
+      }
+    ]
+  },
+  {
+    "adventurer": "Freya",
+    "role": "Disruptor",
+    "element": "Fire",
+    "best_buddy": {
+      "name": "Aryo",
+      "rarity": "SSR"
+    },
+    "top_backups": [
+      {
+        "name": "Nako",
+        "rarity": "SR"
+      },
+      {
+        "name": "Barim",
+        "rarity": "SR"
+      }
+    ]
+  },
+  {
+    "adventurer": "Keres",
+    "role": "Disruptor",
+    "element": "Dragon",
+    "best_buddy": {
+      "name": "Devu",
+      "rarity": "SSR"
+    },
+    "top_backups": [
+      {
+        "name": "Nako",
+        "rarity": "SR"
+      },
+      {
+        "name": "Barim",
+        "rarity": "SR"
+      }
+    ]
+  },
+  {
+    "adventurer": "Pepper",
+    "role": "Disruptor",
+    "element": "Water",
+    "best_buddy": {
+      "name": "Hoppy",
+      "rarity": "SSR"
+    },
+    "top_backups": [
+      {
+        "name": "Nako",
+        "rarity": "SR"
+      },
+      {
+        "name": "Barim",
+        "rarity": "SR"
+      }
+    ]
+  },
+  {
+    "adventurer": "Raya",
+    "role": "Disruptor",
+    "element": null,
+    "best_buddy": {
+      "name": "Barim",
+      "rarity": "SR"
+    },
+    "top_backups": [
+      {
+        "name": "Nako",
+        "rarity": "SR"
+      },
+      {
+        "name": "Falee Hendsom",
+        "rarity": "SR"
+      }
+    ]
+  },
+  {
+    "adventurer": "Luxheart",
+    "role": "Disruptor",
+    "element": null,
+    "best_buddy": {
+      "name": "Barim",
+      "rarity": "SR"
+    },
+    "top_backups": [
+      {
+        "name": "Nako",
+        "rarity": "SR"
+      },
+      {
+        "name": "Falee Hendsom",
+        "rarity": "SR"
+      }
+    ]
+  },
+  {
+    "adventurer": "Arkaya",
+    "role": "Support",
+    "element": "Dragon",
+    "best_buddy": {
+      "name": "Nailu",
+      "rarity": "SSR"
+    },
+    "top_backups": [
+      {
+        "name": "Ravinge",
+        "rarity": "SR"
+      },
+      {
+        "name": "Blademaster",
+        "rarity": "SR"
+      }
+    ]
+  },
+  {
+    "adventurer": "Stylia",
+    "role": "Support",
+    "element": "Ice",
+    "best_buddy": {
+      "name": "Elwin",
+      "rarity": "SSR"
+    },
+    "top_backups": [
+      {
+        "name": "Ravinge",
+        "rarity": "SR"
+      },
+      {
+        "name": "Blademaster",
+        "rarity": "SR"
+      }
+    ]
+  },
+  {
+    "adventurer": "Haze",
+    "role": "Support",
+    "element": "Thunder",
+    "best_buddy": {
+      "name": "Pheasant",
+      "rarity": "SSR"
+    },
+    "top_backups": [
+      {
+        "name": "Ravinge",
+        "rarity": "SR"
+      },
+      {
+        "name": "Blademaster",
+        "rarity": "SR"
+      }
+    ]
+  },
+  {
+    "adventurer": "Madelyn",
+    "role": "Support",
+    "element": null,
+    "best_buddy": {
+      "name": "Ravinge",
+      "rarity": "SR"
+    },
+    "top_backups": [
+      {
+        "name": "Blademaster",
+        "rarity": "SR"
+      },
+      {
+        "name": "Ario",
+        "rarity": "SR"
+      }
+    ]
+  },
+  {
+    "adventurer": "Ryunosuke",
+    "role": "Support",
+    "element": "Fire",
+    "best_buddy": {
+      "name": "Ario",
+      "rarity": "SR"
+    },
+    "top_backups": [
+      {
+        "name": "Ravinge",
+        "rarity": "SR"
+      }
+    ]
+  }
 ];
   return {
     coins,
@@ -1385,27 +1696,20 @@ characters=[
     fish,
     rank,
     characters,
+    buddy,
   };
 }
 
 `
-+------------------------+-----------------------------+----+
-| Adventure Rank Bracket | EXP Required per Level      | ER |
-+------------------------+-----------------------------+----+
-| Ranks 1-5              | 500 - 800 EXP               | E1 |
-| Ranks 5-10             | 900 - 1,300 EXP             |    |
-| Ranks 10-15            | 1,400 - 1,800 EXP           | E2 |
-| Ranks 15-20            | 4,000 - 4,600 EXP           | E3 |
-| Ranks 20-25            | 4,000 - 4,600 EXP           | E4 |
-| Ranks 25-30            | 6,000 - 8,000 EXP           | E5 |
-| Ranks 30-35            | 8,000 EXP                   | E6 |
-| Ranks 35-40            | 8,000 EXP                   | E7 |
-| Ranks 40-42            | 8,000 EXP                   |    |
-| Ranks 42-45            | 1,600 - 5,900 EXP           | E8 |
-| Ranks 45-50            | 6,300 - 12,000 EXP          | E9 |
-| Ranks 50-60            | Unconfirmed (12,000+ est.)  |    |
-+------------------------+-----------------------------+----+
-Reaching Adventure Rank 60 in Monster Hunter Outlanders requires 3,935,100 total Adventure EXP from Rank 1 (including a massive spike starting at Rank 56 added in the November 21 update).
+
+Best Assault Buddies by Setup
+
+• Kojiro (Fire / Rupture): Top pick for Fire Assault builds and Long Sword or Heavy Bowgun (Sticky/Slicing ammo) setups that keep Rupture uptime high, plus extra affinity/elemental value.
+• Thornwind (Dragon / Charge Blade): Strong Dragon option when you're spending Charge Blade phials (also works alongside Heavy Bowgun pairings noted in community guides).
+• Daisho (Dragon / Parry & Heavy Weapons): Solid choice for Dragon Great Sword or Long Sword Fated Adventurer builds that lean into parries and support effects.
+• Pipa (Thunder / Piercing): Fits Thunder Fated Adventurer setups using Bow or piercing Heavy Bowgun.
+• Ro (Ice / Charged Attacks): Best match when your Fated Adventurer leans into charged Great Sword or Hammer hits.
+
 
 let res='',cost=500;
 for(let i=1;i<15;i++){
