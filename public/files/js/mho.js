@@ -1715,6 +1715,25 @@ let res='',cost=500;
 for(let i=1;i<15;i++){
   res+="  ['"+i+"-"+(i+1)+"',"+(cost+(100*(i-1)))+"],\n";
 }console.log(res);
+
+
+----------[ 261230-0221 ]----------
+master angler    0.45%
+radiant guarmand 1.96%
+first soak       2.51%
+-----------------------------------
+12 days
+9 adventurers
+459 hunts
+109 archievements
+-----------------------------------
+13230 main power
+11775 Yumia
+10221 Pepper
+10022 Raya
+ 8140 Luxheart
+-----------------------------------
+
 `;
 function expData(){
   let exp=[
