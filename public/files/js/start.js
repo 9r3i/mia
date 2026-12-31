@@ -13,7 +13,7 @@ HOSTS=[
   'https://9r3i.github.io/mia/public/files/', // --> 6
 ],
 HKEY=6,
-HOST=HOSTS[HKEY],
+HOST=GLOBALS.host||HOSTS[HKEY],
 DBNAME='starter',
 APPNAME='9r3i\\mia\\app@firebase::start',
 LOCK=new Audio(HOST+'audio/car-lock.mp3'),
@@ -90,9 +90,9 @@ PAGES=[
     let icon=new Image,
     name=app.element('div',{'class':'grid-each-name'}).text(ap.name);
     icon.onerror=function(){
-      this.src='files/image/thumb.jpg';
+      this.src=HOST+'files/image/thumb.jpg';
     };
-    icon.src='files/'+ap.icon;
+    icon.src=HOST+'files/'+ap.icon;
     gap.append(icon);
     gap.append(name);
     aloaded.push(ap.ns);

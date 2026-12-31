@@ -39,7 +39,7 @@
   proTable(rank,Object.keys(rank[0]),proStyle);
   proTable(characters,Object.keys(characters[0]),proStyle);
   proTable(buddy,Object.keys(buddy[0]),proStyle);
-  proTable(expData(),['rank','exp','note'],proStyle);
+  proTable(expData(50),['rank','exp','note','exp-go','days'],proStyle);
 })();
 
 
@@ -1735,7 +1735,7 @@ first soak       2.51%
 -----------------------------------
 
 `;
-function expData(){
+function expData(car=1){
   let exp=[
   /* early game */
   ['1-2',500],
@@ -1800,11 +1800,15 @@ function expData(){
   ['58-59',1080000],
   ['59-60',2160000],
 ],
-res=[];
+res=[],
+c=0;
 for(let val of exp){
   let k=val[0],
     v=val[1],
     n='early game';
+  if(parseInt(k)>=parseInt(car)){
+    c+=v;
+  }
   if(v>70000){
     n='end game';
   }
@@ -1814,9 +1818,14 @@ for(let val of exp){
   else if(parseInt(k)>26){
     n='mid game';
   }
-  res.push([k,v,n]);
+  let days=Math.ceil(c/4800);
+  res.push([k,v,n,c,days]);
 }
   return res;
+}
+
+function togo(days=1){
+  
 }
 
 

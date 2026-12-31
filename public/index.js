@@ -66,12 +66,17 @@ const GLOBALS={
 /* anonymous async function */
 (async function(){
   metaContent();
+  /* get index.js tag */
+  let iname='index.js',
+  itag=document.getElementById(iname),
+  isrc=itag?itag.src:iname;
+  iurl=new URL(isrc.match(/^http/)?isrc:location.href);
   /* get hostname setup hosts */
   let ptrn=/^localhost|127\.0\.0\.1$/,
-  isLocal=ptrn.test(location.hostname),
-  theHost=[location.hostname,location.port].join(':'),
+  isLocal=ptrn.test(iurl.hostname),
+  theHost=[iurl.hostname,iurl.port].join(':'),
   hosts=[
-    location.protocol+'//'+theHost+'/', // --> 0
+    iurl.protocol+'//'+theHost+'/', // --> 0
     'https://9r3i.github.io/mia/public/', // --> 1
     'https://raw.githubusercontent.com/9r3i/mia/master/public/', // --> 2
     'https://rawfo.vercel.app/9r3i/mia/master/public/', // --> 3
@@ -95,8 +100,7 @@ const GLOBALS={
   /* setup app name */
   let search=location.search.substr(1).split('&'),
   match=search[0].match(/^app=([a-z0-9]+)$/),
-  appname=match?match[1]:'start',
-  itag=document.getElementById('index.js');
+  appname=match?match[1]:'start';
   if(itag&&itag.dataset.app){
     appname=itag.dataset.app;
   }
