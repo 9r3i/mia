@@ -21,6 +21,7 @@
     rank,
     characters,
     buddy,
+    ailments,
   }=mhoTableData(),
   header_monster=Object.keys(power_each_monster[0]),
   header_star=Object.keys(power_each_star[0]),
@@ -39,6 +40,7 @@
   proTable(rank,Object.keys(rank[0]),proStyle);
   proTable(characters,Object.keys(characters[0]),proStyle);
   proTable(buddy,Object.keys(buddy[0]),proStyle);
+  proTable(ailments,Object.keys(ailments[0]),proStyle);
   proTable(expData(50),['rank','exp','note','exp-go','days'],proStyle);
 })();
 
@@ -1685,6 +1687,197 @@ buddy=[
       }
     ]
   }
+],
+ailments=[
+    {
+      "name": "Poison",
+      "type": "Abnormal Ailment",
+      "large_monsters": [
+        "Pukei-Pukei",
+        "Radiant Pukei-Pukei",
+        "Rathian",
+        "Radiant Rathian",
+        "Pink Rathian",
+        "Radiant Pink Rathian",
+        "Rathalos",
+        "Radiant Rathalos",
+        "Azure Rathalos"
+      ],
+      "small_monsters": [
+        "Vespoid",
+        "Radiant Vespoid"
+      ],
+      "effect_on_hunter": "Steady HP drain over time",
+      "counters": [
+        "Antidote",
+        "Poison Resistance"
+      ]
+    },
+    {
+      "name": "Paralysis",
+      "type": "Abnormal Ailment",
+      "large_monsters": [
+        "Great Girros",
+        "Radiant Great Girros"
+      ],
+      "small_monsters": [
+        "Girros",
+        "Radiant Girros",
+        "Vespoid",
+        "Radiant Vespoid"
+      ],
+      "effect_on_hunter": "Immobilizes hunter in place",
+      "counters": [
+        "Paralysis Resistance",
+        "Get knocked away by ally/monster"
+      ]
+    },
+    {
+      "name": "Sleep",
+      "type": "Abnormal Ailment",
+      "large_monsters": [
+        "Radobaan",
+        "Radiant Radobaan",
+        "Uragaan"
+      ],
+      "small_monsters": [],
+      "effect_on_hunter": "Puts hunter to sleep (vulnerable to hits)",
+      "counters": [
+        "Energy Drink (while swaying)",
+        "Sleep Resistance"
+      ]
+    },
+    {
+      "name": "Bleeding",
+      "type": "Abnormal Ailment",
+      "large_monsters": [
+        "Odogaron",
+        "Radiant Odogaron"
+      ],
+      "small_monsters": [],
+      "effect_on_hunter": "HP drains when moving, dodging, or attacking",
+      "counters": [
+        "Aeso Jerky",
+        "Crouch still briefly"
+      ]
+    },
+    {
+      "name": "Stun / Flash Daze",
+      "type": "Abnormal Ailment",
+      "large_monsters": [
+        "Tzitzi-Ya-Ku",
+        "Radiant Tzitzi-Ya-Ku",
+        "Any monster (after repeated hits)"
+      ],
+      "small_monsters": [],
+      "effect_on_hunter": "Locks movement and actions",
+      "counters": [
+        "Stun Resistance",
+        "Mash Basic Attack"
+      ]
+    },
+    {
+      "name": "Fireblight",
+      "type": "Elemental Blight",
+      "large_monsters": [
+        "Anjanath",
+        "Radiant Anjanath",
+        "Rathian",
+        "Radiant Rathian",
+        "Pink Rathian",
+        "Radiant Pink Rathian",
+        "Rathalos",
+        "Radiant Rathalos",
+        "Azure Rathalos",
+        "Radiant Tzitzi-Ya-Ku",
+        "Lavasioth",
+        "Uragaan"
+      ],
+      "small_monsters": [],
+      "effect_on_hunter": "Burns HP over time",
+      "counters": [
+        "Nulberry",
+        "Dodge-roll repeatedly (1 roll in water)"
+      ]
+    },
+    {
+      "name": "Waterblight",
+      "type": "Elemental Blight",
+      "large_monsters": [
+        "Jyuratodus",
+        "Radiant Jyuratodus",
+        "Barroth",
+        "Radiant Barroth"
+      ],
+      "small_monsters": [],
+      "effect_on_hunter": "Slows stamina recovery",
+      "counters": [
+        "Nulberry",
+        "Dodge-roll repeatedly"
+      ]
+    },
+    {
+      "name": "Thunderblight",
+      "type": "Elemental Blight",
+      "large_monsters": [
+        "Tobi-Kadachi",
+        "Radiant Tobi-Kadachi",
+        "Zinogre"
+      ],
+      "small_monsters": [],
+      "effect_on_hunter": "Greatly increases stun susceptibility",
+      "counters": [
+        "Nulberry",
+        "Dodge-roll repeatedly"
+      ]
+    },
+    {
+      "name": "Iceblight",
+      "type": "Elemental Blight",
+      "large_monsters": [
+        "Legiana",
+        "Radiant Legiana",
+        "Kushala Daora"
+      ],
+      "small_monsters": [],
+      "effect_on_hunter": "Increases stamina consumption",
+      "counters": [
+        "Nulberry",
+        "Dodge-roll repeatedly"
+      ]
+    },
+    {
+      "name": "Blast / Explosive",
+      "type": "Hazard / Ailment",
+      "large_monsters": [
+        "Dodogama",
+        "Uragaan",
+        "Radiant Rathian",
+        "Radiant Rathalos"
+      ],
+      "small_monsters": [],
+      "effect_on_hunter": "Detonates for heavy burst & knockback",
+      "counters": [
+        "Dodge-roll to shake off",
+        "Blast Resistance"
+      ]
+    },
+    {
+      "name": "Radiant Effects",
+      "type": "Hazard / Special",
+      "large_monsters": [
+        "All Radiant Monsters",
+        "Ruger Aidal"
+      ],
+      "small_monsters": [
+        "All Radiant Small Monsters"
+      ],
+      "effect_on_hunter": "Radiantite crystal hazards & buildup",
+      "counters": [
+        "Light-Resistant Undergarment",
+        "Radiant-counter skills"
+      ]
+    }
 ];
   return {
     coins,
@@ -1697,6 +1890,7 @@ buddy=[
     rank,
     characters,
     buddy,
+    ailments,
   };
 }
 
